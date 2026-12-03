@@ -1,0 +1,56 @@
+Disease,Precaution_1,Precaution_2,Precaution_3,Precaution_4
+Drug Reaction,stop irritation,consult nearest hospital,stop taking drug,follow up
+Malaria,Consult nearest hospital,avoid oily food,avoid non veg food,keep mosquitos out
+Allergy,apply calamine,cover area with bandage,,use ice to compress itching
+Hypothyroidism,reduce stress,exercise,eat healthy,get proper sleep
+Psoriasis,wash hands with warm soapy water,stop bleeding using pressure,consult doctor,salt baths
+GERD,avoid fatty spicy food,avoid lying down after eating,maintain healthy weight,exercise
+Chronic cholestasis,cold baths,anti itch medicine,consult doctor,eat healthy
+hepatitis A,Consult nearest hospital,wash hands through,avoid fatty spicy food,medication
+Osteoarthristis,acetaminophen,consult nearest hospital,follow up,salt baths
+(vertigo) Paroymsal  Positional Vertigo,lie down,avoid sudden change in body,avoid abrupt head movment,relax
+Hypoglycemia,lie down on side,check in pulse,drink sugary drinks,consult doctor
+Acne,bath twice,avoid fatty spicy food,drink plenty of water,avoid too many products
+Diabetes ,have balanced diet,exercise,consult doctor,follow up
+Impetigo,soak affected area in warm water,use antibiotics,remove scabs with wet compressed cloth,consult doctor
+Hypertension ,meditation,salt baths,reduce stress,get proper sleep
+Peptic ulcer diseae,avoid fatty spicy food,consume probiotic food,eliminate milk,limit alcohol
+Dimorphic hemmorhoids(piles),avoid fatty spicy food,consume witch hazel,warm bath with epsom salt,consume alovera juice
+Common Cold,drink vitamin c rich drinks,take vapour,avoid cold food,keep fever in check
+Chicken pox,use neem in bathing ,consume neem leaves,take vaccine,avoid public places
+Cervical spondylosis,use heating pad or cold pack,exercise,take otc pain reliver,consult doctor
+Hyperthyroidism,eat healthy,massage,use lemon balm,take radioactive iodine treatment
+Urinary tract infection,drink plenty of water,increase vitamin c intake,drink cranberry juice,take probiotics
+Varicose veins,lie down flat and raise the leg high,use oinments,use vein compression,dont stand still for long
+AIDS,avoid open cuts,wear ppe if possible,consult doctor,follow up
+Paralysis (brain hemorrhage),massage,eat healthy,exercise,consult doctor
+Typhoid,eat high calorie vegitables,antiboitic therapy,consult doctor,medication
+Hepatitis B,consult nearest hospital,vaccination,eat healthy,medication
+Fungal infection,bath twice,use detol or neem in bathing water,keep infected area dry,use clean cloths
+Hepatitis C,Consult nearest hospital,vaccination,eat healthy,medication
+Migraine,meditation,reduce stress,use poloroid glasses in sun,consult doctor
+Bronchial Asthma,switch to loose cloothing,take deep breaths,get away from trigger,seek help
+Alcoholic hepatitis,stop alcohol consumption,consult doctor,medication,follow up
+Jaundice,drink plenty of water,consume milk thistle,eat fruits and high fiberous food,medication
+Hepatitis E,stop alcohol consumption,rest,consult doctor,medication
+Dengue,drink papaya leaf juice,avoid fatty spicy food,keep mosquitos away,keep hydrated
+Hepatitis D,consult doctor,medication,eat healthy,follow up
+Heart attack,call ambulance,chew or swallow asprin,keep calm,
+Pneumonia,consult doctor,medication,rest,follow up
+Arthritis,exercise,use hot and cold therapy,try acupuncture,massage
+Gastroenteritis,stop eating solid food for while,try taking small sips of water,rest,ease back into eating
+Tuberculosis,cover mouth,consult doctor,medication,rest
+Irritable Bowel Syndrome,Follow a high-fiber or low-FODMAP diet under dietary supervision,"Avoid trigger foods such as carbonated drinks, caffeine, and fatty meals",Manage stress through regular exercise and relaxation techniques,Stay well hydrated with plenty of water throughout the day
+Acute Sinusitis,Use warm saline nasal rinses twice daily,Inhale steam to moisturize sinus cavities and relieve congestion,Drink plenty of fluids to help thin out mucus secretions,Consult an ENT specialist if facial pain persists beyond 10 days
+Acute Tonsillitis & Pharyngitis,Gargle with warm salt water several times a day,"Rest your voice and avoid dry, dusty, or smoky environments","Eat soft, soothing foods and drink warm herbal teas",Seek medical evaluation to determine if antibiotic treatment is required
+Iron Deficiency Anemia,"Incorporate iron-rich foods like red meat, lentils, spinach, and liver","Pair iron sources with vitamin C (citrus, peppers) to enhance absorption",Avoid drinking black tea or coffee immediately with meals,Perform complete blood count (CBC) and serum ferritin testing
+Renal Colic & Kidney Stones,Drink 2.5 to 3 liters of fresh water daily to dilute urine,Seek urgent urological consultation for ultrasound and pain relief,Reduce excessive dietary sodium and high-oxalate foods,Catch passed stones in a strainer for laboratory composition analysis
+Acute Gastritis,Avoid NSAID painkillers (like ibuprofen) without stomach protection,"Eat smaller, more frequent meals rather than heavy dinners","Limit spicy, heavily fried foods and acidic citrus juices",Consult a gastroenterologist for H. pylori screening if symptoms persist
+Otitis Media,Keep the affected ear completely dry during bathing,Do NOT insert cotton swabs or sharp objects into the ear canal,"Apply a warm, dry compress to the outside of the ear for comfort",Have an ENT doctor examine the tympanic membrane with an otoscope
+Conjunctivitis,Wash hands thoroughly with soap before and after touching eyes,Avoid rubbing the eyes to prevent spreading the infection,Discontinue contact lens use until fully cleared by an ophthalmologist,"Use clean, separate towels and pillowcases daily"
+Sciatica & Lumbar Disc,Avoid heavy lifting and bending forward at the waist,Maintain correct spinal posture when sitting and use lumbar support,Perform gentle hamstring and back mobility stretches as tolerated,Consult an orthopedic or spine specialist for MRI imaging if pain persists
+Gout,"Limit high-purine foods including red meat, organ meats, and seafood",Avoid sugary fructose-sweetened drinks and alcoholic beverages,Drink plenty of water to help flush excess uric acid through kidneys,Check serum uric acid levels and consult a rheumatologist
+Heat Exhaustion,Move immediately to an air-conditioned room or cool shaded area,Sip cool water or electrolyte-balanced fluids slowly,Loosen tight clothing and apply cool damp cloths to skin,"Seek emergency care immediately if confusion, fainting, or vomiting occurs"
+Food Poisoning,Sip oral rehydration salts (ORS) frequently to replace electrolytes,"Avoid solid food during acute vomiting, then reintroduce bland foods (BRAT)",Do NOT use anti-motility drugs without professional physician approval,Seek emergency evaluation if unable to keep fluids down or blood appears
+Anxiety & Panic Attack,"Practice diaphragmatic slow box-breathing (inhale 4s, hold 4s, exhale 4s)",Remind yourself that panic attacks are temporary and not life-threatening,"Limit caffeine, energy drinks, and stimulant intake",Consult a licensed psychiatrist or psychologist for cognitive behavioral guidance
+Acute Bronchitis,Get plenty of rest and drink warm herbal fluids to soothe bronchi,Use a cool-mist humidifier in your bedroom,"Avoid exposure to tobacco smoke, dust, and cold damp air",Consult a pulmonologist if cough lasts more than 3 weeks or wheezing occurs

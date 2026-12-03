@@ -1,0 +1,60 @@
+﻿name,specialty,hospital_or_clinic,address,city,phone,rating,source_url,notes
+د. محمد عبد الرحمن,Internal Medicine,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+د. سامي الشريف,Internal Medicine,مستشفى طنطا التعليمي,شارع الجلاء، طنطا,Tanta,0403339900,4.2,,Sample data
+Dr. Hany Mostafa,Internal Medicine,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.6,,Sample data
+د. نوال فتحي,Internal Medicine,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,3.9,,Sample data
+د. أحمد سليمان,Cardiology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.7,https://www.tanta.edu.eg/hospital,Sample data
+د. هدى المصري,Cardiology,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.4,,Sample data
+Dr. Karim Naguib,Cardiology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.8,,Sample data
+د. علاء الدين طه,Cardiology,المستشفى العسكري,شارع النيل، طنطا,Tanta,0403350000,4.5,,Sample data
+د. محمود السيد,Neurology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.6,https://www.tanta.edu.eg/hospital,Sample data
+د. رانيا عمر,Neurology,مستشفى طنطا التعليمي,شارع الجلاء، طنطا,Tanta,0403339900,4.3,,Sample data
+Dr. Walid Fahmy,Neurology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.7,,Sample data
+د. خالد عوض,Gastroenterology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+د. منى عبد الله,Gastroenterology,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.2,,Sample data
+Dr. Sameh Lotfy,Gastroenterology,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.0,,Sample data
+د. إيمان رشاد,Pulmonology,مستشفى صدر طنطا,شارع البستان، طنطا,Tanta,0403325252,4.8,,Sample data
+د. عمرو حلمي,Pulmonology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.3,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Dalia Shehab,Pulmonology,مستشفى صدر طنطا,شارع البستان، طنطا,Tanta,0403325252,4.6,,Sample data
+د. نادية حسن,Dermatology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.4,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Tarek Samir,Dermatology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.7,,Sample data
+د. شيرين كمال,Dermatology,عيادة خاصة,شارع الحرية، طنطا,Tanta,01001234567,4.5,,Sample data
+د. أسامة رضا,Orthopedics,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.6,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Ibrahim Aziz,Orthopedics,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.3,,Sample data
+د. ليلى منصور,Orthopedics,المستشفى العسكري,شارع النيل، طنطا,Tanta,0403350000,4.5,,Sample data
+د. هاني جمال,Psychiatry,مستشفى الأمراض النفسية,شارع المحطة، طنطا,Tanta,0403307070,4.2,,Sample data
+Dr. Yasmin Saad,Psychiatry,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+د. رامز فؤاد,Urology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.7,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Sherif Nour,Urology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.4,,Sample data
+د. مريم خليل,Urology,مستشفى طنطا التعليمي,شارع الجلاء، طنطا,Tanta,0403339900,4.1,,Sample data
+د. هشام عطا,Endocrinology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Asmaa Badr,Endocrinology,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.3,,Sample data
+د. طارق حافظ,ENT,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.6,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Heba Ragab,ENT,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.4,,Sample data
+د. إسلام أحمد,ENT,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.2,,Sample data
+د. نهاد علي,Ophthalmology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.7,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Adel Wahba,Ophthalmology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.5,,Sample data
+د. إنجي صبري,Rheumatology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.4,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Marwan Hassan,Rheumatology,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.2,,Sample data
+د. جيهان فريد,Pediatrics,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.8,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Omar Badawy,Pediatrics,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.5,,Sample data
+د. سماح ناصر,Pediatrics,مستشفى طنطا التعليمي,شارع الجلاء، طنطا,Tanta,0403339900,4.6,,Sample data
+د. عبير محمود,Obstetrics & Gynecology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.7,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Layla Kamal,Obstetrics & Gynecology,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.4,,Sample data
+د. غادة سعيد,Obstetrics & Gynecology,مستشفى الحياة,شارع عرابي، طنطا,Tanta,0403301010,4.5,,Sample data
+د. وليد العيسوي,General Surgery,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.6,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Nour Abdelfattah,General Surgery,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.3,,Sample data
+د. أميرة زهران,General Surgery,المستشفى العسكري,شارع النيل، طنطا,Tanta,0403350000,4.5,,Sample data
+د. رضا الغزالي,Nephrology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Enas Morsy,Nephrology,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.2,,Sample data
+د. مجدي البرعي,Vascular Surgery,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.4,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Yasser Hamdan,Vascular Surgery,مستشفى الشفاء,شارع الجيش، طنطا,Tanta,0403302020,4.6,,Sample data
+د. هناء عبد المجيد,Oncology,مستشفى الأورام,شارع البستان، طنطا,Tanta,0403318888,4.7,,Sample data
+Dr. Bassem Khalil,Oncology,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.5,https://www.tanta.edu.eg/hospital,Sample data
+د. أحمد عبد الحكيم,Dentistry,عيادة طب الأسنان,شارع الجيش، طنطا,Tanta,01012345678,4.3,,Sample data
+Dr. Reem Fahim,Dentistry,مستشفى طنطا التعليمي,شارع الجلاء، طنطا,Tanta,0403339900,4.1,,Sample data
+د. ياسر الشيخ,Emergency Medicine,مستشفى طنطا الجامعي,شارع البحر، طنطا,Tanta,0403317600,4.9,https://www.tanta.edu.eg/hospital,Sample data
+Dr. Doaa Hamam,Emergency Medicine,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.7,,Sample data
+د. وائل عمران,Emergency Medicine,المستشفى العسكري,شارع النيل، طنطا,Tanta,0403350000,4.8,,Sample data
+د. حسن البيومي,General Practice,عيادة طب عام,شارع الحرية، طنطا,Tanta,01023456789,4.0,,Sample data
+Dr. Azza Mansour,General Practice,مستشفى المحافظة,شارع سعد زغلول، طنطا,Tanta,0403330000,4.2,,Sample data

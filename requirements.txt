@@ -1,0 +1,45 @@
+# Medical Guide - Pinned Dependencies for Graduation Project
+# ============================================================
+
+# Core ML & Scientific Computing
+scikit-learn==1.9.1
+pandas==3.1.0
+openpyxl==3.1.5
+numpy==2.5.4
+scipy==1.18.1
+joblib==1.6.0
+
+# Document OCR & 2-Stage Radiology Pipeline
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+torchxrayvision==1.5.7
+opencv-python==5.1.0.95
+google-genai==2.22.0
+rapidfuzz==3.14.6
+Pillow==13.0.0
+python-dotenv==1.2.3
+
+# Enterprise FastAPI Backend & Authentication
+fastapi==0.162.0
+uvicorn==0.54.0
+sqlalchemy==2.1.6
+pydantic==2.13.5
+pydantic-core==2.46.5
+pyjwt==2.15.1
+passlib==1.7.4
+bcrypt==5.0.0
+email-validator==2.3.0
+httpx==0.28.1
+python-multipart==0.0.32
+
+# Scientific Visualization & Metrics
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Testing & Quality Assurance
+pytest==9.2.0
+
+# Optional Streamlit Fallback Interface
+streamlit==1.66.1

@@ -1,0 +1,194 @@
+drug_key,name_en,name_ar,category
+paracetamol,Paracetamol,باراسيتامول,Analgesic / Antipyretic
+panadol,Panadol,بنادول,Analgesic / Antipyretic
+ibuprofen,Ibuprofen,إيبوبروفين,NSAID
+brufen,Brufen,بروفين,NSAID
+omeprazole,Omeprazole,أوميبرازول,Proton Pump Inhibitor
+pantoloc,Pantoloc,بانتولوك,Proton Pump Inhibitor
+pantoprazole,Pantoprazole,بانتوبرازول,Proton Pump Inhibitor
+amoxicillin,Amoxicillin,أموكسيسيلين,Antibiotic
+augmentin,Augmentin,أوجمنتين,Antibiotic
+azithromycin,Azithromycin,أزيثرومايسين,Antibiotic
+zithrokan,Zithrokan,زيثروكان,Antibiotic
+concor,Concor,كونكور,Beta Blocker
+bisoprolol,Bisoprolol,بيسوبرولول,Beta Blocker
+aspirin,Aspirin,أسبرين,Antiplatelet
+cardipirin,Cardipirin,كارديبرين,Antiplatelet
+atorvastatin,Atorvastatin,أتورفاستاتين,Statin / Lipid Lowering
+lipitor,Lipitor,ليبيتور,Statin / Lipid Lowering
+metformin,Metformin,ميتفورمين,Antidiabetic
+cidophage,Cidophage,سيدوفاج,Antidiabetic
+gaviscon,Gaviscon,جافيسكون,Antacid
+domperidone,Domperidone,دومبيريدون,Antiemetic / Prokinetic
+motilium,Motilium,موتيليوم,Antiemetic / Prokinetic
+ceftriaxone,Ceftriaxone,سفترياكسون,Antibiotic
+ciprofloxacin,Ciprofloxacin,سيبروفلوكساسين,Antibiotic
+ketofan,Ketofan,كيتوفان,NSAID
+cataflam,Cataflam,كاتافلام,NSAID
+voltaren,Voltaren,فولتارين,NSAID
+amaryl,Amaryl,أماريل,Antidiabetic
+glimepiride,Glimepiride,جليميبيريد,Antidiabetic
+plavix,Plavix,بلافيكس,Antiplatelet
+clopidogrel,Clopidogrel,كلوبيدوجريل,Antiplatelet
+ezetimibe,Ezetimibe,إيزيتيميب,Lipid Lowering
+captopril,Captopril,كابتوبريل,ACE Inhibitor
+capoten,Capoten,كابوتن,ACE Inhibitor
+enalapril,Enalapril,إنالابريل,ACE Inhibitor
+amlasc,Amlodipine,أملوديبين,Calcium Channel Blocker
+amlodipine,Amlodipine,أملوديبين,Calcium Channel Blocker
+norvasc,Norvasc,نورفاسك,Calcium Channel Blocker
+lasix,Lasix,لازيكس,Diuretic
+furosemide,Furosemide,فوروسيميد,Diuretic
+prednisolone,Prednisolone,بريدنيزولون,Corticosteroid
+solupred,Solupred,سولوبريد,Corticosteroid
+dexamethasone,Dexamethasone,ديكساميثازون,Corticosteroid
+antinal,Antinal,أنتينال,Intestinal Antiseptic
+nifuroxazide,Nifuroxazide,نيفوروكسازيد,Intestinal Antiseptic
+flagyl,Flagyl,فلاجيل,Antiprotozoal / Antibacterial
+metronidazole,Metronidazole,ميترونيدازول,Antiprotozoal / Antibacterial
+spasmocanulase,Spasmocanulase,سبازموكانوليز,Antispasmodic
+colona,Colona,كولونا,Antispasmodic
+mebeverine,Mebeverine,ميبيفيرين,Antispasmodic
+duspatalin,Duspatalin,ديوسباتالين,Antispasmodic
+gast-reg,Gast-Reg,جاست ريج,GI Motility Regulator
+trimebutine,Trimebutine,تريميبوتين,GI Motility Regulator
+controloc,Controloc,كونترولوك,Proton Pump Inhibitor
+nexium,Nexium,نيكسيوم,Proton Pump Inhibitor
+esomeprazole,Esomeprazole,إيزوميبرازول,Proton Pump Inhibitor
+zantac,Zantac,زانتاك,H2 Blocker
+famotidine,Famotidine,فاموتيدين,H2 Blocker
+antodine,Antodine,أنتودين,H2 Blocker
+strepsils,Strepsils,ستربسلز,Throat Lozenge
+otrivin,Otrivin,أوتريفين,Nasal Decongestant
+xylometazoline,Xylometazoline,زايلوميتازولين,Nasal Decongestant
+123,123,وان تو ثري,Cold & Flu
+comtrex,Comtrex,كومتركس,Cold & Flu
+congestion,Congestal,كونجستال,Cold & Flu
+flumox,Flumox,فلوموكس,Antibiotic
+curam,Curam,كيورام,Antibiotic
+hibiotic,Hibiotic,هاي بيوتك,Antibiotic
+megamox,Megamox,ميجاموكس,Antibiotic
+tavanic,Tavanic,تافانيك,Antibiotic
+levofloxacin,Levofloxacin,ليفوفلوكساسين,Antibiotic
+clarithromycin,Clarithromycin,كلاريثرومايسين,Antibiotic
+klacid,Klacid,كلاسيد,Antibiotic
+doxycycline,Doxycycline,دوكسيسيكلين,Antibiotic
+vibramycin,Vibramycin,فيبراميسين,Antibiotic
+cefixime,Cefixime,سيفيكسيم,Antibiotic
+suprax,Suprax,سوبراكس,Antibiotic
+cefotaxime,Cefotaxime,سيفوتاكسيم,Antibiotic
+claforan,Claforan,كلافوران,Antibiotic
+ventolin,Ventolin,فنتولين,Bronchodilator
+salbutamol,Salbutamol,سالبوتامول,Bronchodilator
+atarax,Atarax,أتاراكس,Antihistamine
+hydroxyzine,Hydroxyzine,هيدروكسيزين,Antihistamine
+zyrtec,Zyrtec,زيرتك,Antihistamine
+cetirizine,Cetirizine,سيتريزين,Antihistamine
+claritine,Claritine,كلاريتين,Antihistamine
+loratadine,Loratadine,لوراتادين,Antihistamine
+fexofenadine,Fexofenadine,فيكسوفينادين,Antihistamine
+telfast,Telfast,تلفاست,Antihistamine
+levocetirizine,Levocetirizine,ليفوسيتريزين,Antihistamine
+xyzal,Xyzal,زيزال,Antihistamine
+betaserc,Betaserc,بيتاسيرك,Antivertigo
+betahistine,Betahistine,بيتاهيستين,Antivertigo
+stugeron,Stugeron,ستوجيرون,Antivertigo
+cinnarizine,Cinnarizine,سيناريزين,Antivertigo
+neuroton,Neuroton,نيوروتون,Vitamin B Complex
+neurobion,Neurobion,نيوروبيون,Vitamin B Complex
+milga,Milga,ميلجا,Vitamin B Complex
+alpha chymotrypsin,Alpha Chymotrypsin,ألفاكيموتريبسين,Anti-inflammatory Enzyme
+alphintern,Alphintern,ألفنترن,Anti-inflammatory Enzyme
+ambroxol,Ambroxol,أمبروكسول,Mucolytic
+mucosolvan,Mucosolvan,موكوسولفان,Mucolytic
+bisolvon,Bisolvon,بيسولفون,Mucolytic
+bromhexine,Bromhexine,برومهيكسين,Mucolytic
+acetylcysteine,Acetylcysteine,أسيتيل سيستئين,Mucolytic
+fluimucil,Fluimucil,فلويموسيل,Mucolytic
+selgon,Selgon,سيلجون,Antitussive
+pipazethate,Pipazethate,بيبيزيثات,Antitussive
+codiphan,Codiphan,كوديفان,Antitussive
+dextromethorphan,Dextromethorphan,ديكستروميثورفان,Antitussive
+tussikan,Tussikan,توسيكان,Cough Syrup
+bronchophane,Bronchophane,برونكوفان,Cough Syrup
+opran,Opran,أوبران,Analgesic
+tramadol,Tramadol,ترامادول,Controlled Analgesic
+gabapentin,Gabapentin,جابابنتين,Anticonvulsant / Neuropathic Pain
+conventin,Conventin,كونفنتين,Neuropathic Pain
+gaptin,Gaptin,جابتين,Neuropathic Pain
+pregabalin,Pregabalin,بريجابالين,Neuropathic Pain
+lyrica,Lyrica,ليريكا,Neuropathic Pain
+depakin,Depakine,ديباكين,Anticonvulsant
+valproate,Valproate,فالبروات,Anticonvulsant
+tegretol,Tegretol,تجريتول,Anticonvulsant
+carbamazepine,Carbamazepine,كاربامازيبين,Anticonvulsant
+pancreatin,Pancreatin,بانكرياتين,Digestive Enzymes
+digestin,Digestin,دايجستين,Digestive Enzymes
+spasmodigestin,Spasmodigestin,سباسمودايجستين,Digestive Enzymes
+lactulose,Lactulose,لاكتيلوز,Laxative
+duphalac,Duphalac,دوفلاك,Laxative
+senna,Senna,سنا,Laxative
+senokot,Senokot,سينوكوت,Laxative
+picosulfate,Sodium Picosulfate,بيكوسلفات الصوديوم,Laxative
+skilax,Skilax,سكيلاكس,Laxative
+loperamide,Loperamide,لوبيراميد,Antidiarrheal
+imodium,Imodium,إيموديوم,Antidiarrheal
+smecta,Smecta,سميكتا,Antidiarrheal
+diosmectite,Diosmectite,ديوسميكتيت,Antidiarrheal
+streptoquin,Streptoquin,ستربتوكين,Antidiarrheal
+visceralgine,Visceralgine,فيسرالجين,Antispasmodic
+tiemonium,Tiemonium,تيمونيوم,Antispasmodic
+buscopan,Buscopan,بسكوبان,Antispasmodic
+hyoscine,Hyoscine,هيوسين,Antispasmodic
+analfin,Analfin,أنالفين,Analgesic
+ketolac,Ketolac,كيتولاك,NSAID
+ketorolac,Ketorolac,كيتورولاك,NSAID
+feldene,Feldene,فيلدين,NSAID
+piroxicam,Piroxicam,بيروكسيكام,NSAID
+meloxicam,Meloxicam,ميلوكسيكام,NSAID
+mobic,Mobic,موبيك,NSAID
+celebrex,Celebrex,سيليبريكس,NSAID
+celecoxib,Celecoxib,سيليكوكسيب,NSAID
+arcoxia,Arcoxia,أركوكسيا,NSAID
+etoricoxib,Etoricoxib,إيتوريكوكسيب,NSAID
+parafon,Parafon,بارافون,Muscle Relaxant
+chlorzoxazone,Chlorzoxazone,كلورزوكسازون,Muscle Relaxant
+myofen,Myofen,مايوفين,Muscle Relaxant
+dimra,Dimra,ديمرا,Muscle Relaxant
+mark-fast,Mark-Fast,مارك فاست,Muscle Relaxant
+flexilax,Flexilax,فليكسيلاكس,Muscle Relaxant
+tizanidine,Tizanidine,تيزانيدين,Muscle Relaxant
+sirdalud,Sirdalud,سيردالود,Muscle Relaxant
+baclofen,Baclofen,باكلوفين,Muscle Relaxant
+lioresal,Lioresal,ليوريزال,Muscle Relaxant
+muscadol,Muscadol,مسكادول,Muscle Relaxant / Analgesic
+orphenadrine,Orphenadrine,أورفينادرين,Muscle Relaxant
+norgesic,Norgesic,نورجيسيك,Muscle Relaxant / Analgesic
+daflon,Daflon,دافلوون,Vasoprotective
+diosmin,Diosmin,ديوسمين,Vasoprotective
+hesperidin,Hesperidin,هيسبيريدين,Vasoprotective
+hemoclar,Hemoclar,هيموكلار,Topical Anti-hematoma
+reparil,Reparil,ريباريل,Anti-edema
+escine,Escin,إيسين,Anti-edema
+chophytol,Chophytol,شوفيتول,Hepatoprotective / Choleretic
+artichoke,Artichoke Extract,مستخلص الخرشوف,Hepatoprotective
+silymarin,Silymarin,سيليمارين,Hepatoprotective
+legalon,Legalon,ليجالون,Hepatoprotective
+ursogall,Ursogall,أورسوجال,Bile Acid Derivative
+ursodeoxycholic acid,Ursodeoxycholic Acid,حمض أورسوديوكسيكوليك,Bile Acid Derivative
+ursofalk,Ursofalk,أورسوفالك,Bile Acid Derivative
+livano,Livano,ليفانو,Hepatoprotective
+hepato-forte,Hepato-Forte,هيباتوفورت,Hepatoprotective
+essentiale,Essentiale Forte,إيسنشال فورت,Hepatoprotective
+phospholipids,Essential Phospholipids,فسفوليبيدات أساسية,Hepatoprotective
+rowachol,Rowachol,رواكول,Biliary Antispasmodic
+rowatinex,Rowatinex,رواتينكس,Renal Antispasmodic
+cystone,Cystone,سيستون,Herbal Urological
+prospan,Prospan,بروسبان,Herbal Cough Syrup
+ivy leaves,Ivy Leaves Extract,مستخلص أوراق اللبلاب,Herbal Cough Syrup
+bronchicum,Bronchicum,برونكيكام,Herbal Cough Syrup
+thyme,Thyme Extract,مستخلص الزعتر,Herbal Cough Syrup
+guava,Guava Leaf Extract,مستخلص ورق الجوافة,Herbal Cough Syrup
+pentamix,Pentamix,بنتامكس,Herbal Cough Syrup
+sinecod,Sinecod,سينيكود,Antitussive
+butamirate,Butamirate,بوتاميرات,Antitussive

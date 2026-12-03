@@ -1,0 +1,29 @@
+analyte_key,aliases,display_name_en,display_name_ar,unit,low,high,related_specialty,source
+hb,hb|hgb|hemoglobin|haemoglobin,Hemoglobin (Hb),الهيموجلوبين,g/dL,13.0,17.0,Internal Medicine,WHO & Mayo Clinic Reference Intervals
+wbc,wbc|white blood cells|leukocytes,WBC (White Blood Cells),كرات الدم البيضاء,x10^3/uL,4.0,11.0,Internal Medicine,Standard Hematology Guidelines
+rbc,rbc|red blood cells|erythrocytes,RBC (Red Blood Cells),كرات الدم الحمراء,x10^6/uL,4.3,5.9,Internal Medicine,Standard Hematology Guidelines
+platelets,platelets|plt|thrombocytes,Platelets Count,الصفائح الدموية,x10^3/uL,150.0,450.0,Internal Medicine,Standard Hematology Guidelines
+hematocrit,hct|hematocrit|pcv,Hematocrit (Hct),حجم الخلايا المكدسة,%,39.0,50.0,Internal Medicine,Standard Hematology Guidelines
+fbs,fbs|fasting blood sugar|fasting glucose|fasting blood glucose,Fasting Blood Glucose (FBS),سكر الدم الصائم,mg/dL,70.0,100.0,Endocrinology & Diabetes,ADA 2024 Standards of Care
+rbs,rbs|random blood sugar|random glucose,Random Blood Glucose (RBS),سكر الدم العشوائي,mg/dL,70.0,140.0,Endocrinology & Diabetes,ADA 2024 Standards of Care
+hba1c,hba1c|glycated hemoglobin|hemoglobin a1c|a1c,Hemoglobin A1c (HbA1c),السكر التراكمي,%,4.0,5.6,Endocrinology & Diabetes,ADA 2024 Standards of Care
+creatinine,creatinine|cr|serum creatinine,Serum Creatinine,الكرياتينين,mg/dL,0.6,1.2,Nephrology,NKF KDOQI Clinical Guidelines
+bun,bun|blood urea nitrogen|urea,Blood Urea Nitrogen (BUN),نيتروجين اليوريا في الدم,mg/dL,7.0,20.0,Nephrology,Standard Nephrology Guidelines
+uric_acid,uric acid|serum uric acid|urate,Serum Uric Acid,حمض اليوريك (النقرس),mg/dL,3.5,7.2,Internal Medicine,ACR Guidelines
+alt,alt|sgpt|alanine aminotransferase,ALT (SGPT),إنزيم الكبد ALT,U/L,7.0,56.0,Gastroenterology,ACG Clinical Guidelines
+ast,ast|sgot|aspartate aminotransferase,AST (SGOT),إنزيم الكبد AST,U/L,10.0,40.0,Gastroenterology,ACG Clinical Guidelines
+alp,alp|alkaline phosphatase,Alkaline Phosphatase (ALP),الفوسفاتاز القلوي,U/L,44.0,147.0,Gastroenterology,ACG Clinical Guidelines
+bilirubin_total,total bilirubin|t bilirubin|t bili|t.bili|t. bili,Total Bilirubin,البيليروبين الكلي,mg/dL,0.2,1.2,Gastroenterology,ACG Clinical Guidelines
+bilirubin_direct,direct bilirubin|d bilirubin|d bili|d.bili|d. bili,Direct Bilirubin,البيليروبين المباشر,mg/dL,0.0,0.3,Gastroenterology,ACG Clinical Guidelines
+total_protein,total protein|protein total,Total Protein,البروتين الكلي,g/dL,6.0,8.3,Internal Medicine,Standard Clinical Pathology
+albumin,albumin|alb,Serum Albumin,الألبومين,g/dL,3.5,5.2,Internal Medicine,Standard Clinical Pathology
+cholesterol,cholesterol|total cholesterol|tc,Total Cholesterol,الكوليسترول الكلي,mg/dL,0.0,200.0,Cardiology,NCEP ATP III Guidelines
+triglycerides,triglycerides|tg,Triglycerides,الدهون الثلاثية,mg/dL,0.0,150.0,Cardiology,NCEP ATP III Guidelines
+hdl,hdl|hdl cholesterol|hdl-c,HDL Cholesterol,الكوليسترول عالي الكثافة (النافع),mg/dL,40.0,100.0,Cardiology,NCEP ATP III Guidelines
+ldl,ldl|ldl cholesterol|ldl-c,LDL Cholesterol,الكوليسترول منخفض الكثافة (الضار),mg/dL,0.0,100.0,Cardiology,NCEP ATP III Guidelines
+sodium,sodium|na|serum sodium,Serum Sodium,الصوديوم,mEq/L,135.0,145.0,Nephrology,Standard Electrolyte Guidelines
+potassium,potassium|k|serum potassium,Serum Potassium,البوتاسيوم,mEq/L,3.5,5.1,Nephrology,Standard Electrolyte Guidelines
+calcium,calcium|ca|total calcium,Total Calcium,الكالسيوم الكلي,mg/dL,8.5,10.5,Endocrinology & Diabetes,Endocrine Society Guidelines
+tsh,tsh|thyroid stimulating hormone,TSH (Thyroid Stimulating Hormone),هرمون الغدة الدرقية TSH,uIU/mL,0.4,4.0,Endocrinology & Diabetes,ATA Guidelines
+crp,crp|c-reactive protein,C-Reactive Protein (CRP),البروتين التفاعلي C,mg/L,0.0,5.0,Internal Medicine,AHA / CDC Guidelines
+esr,esr|erythrocyte sedimentation rate,ESR (Erythrocyte Sedimentation Rate),معدل ترسب كرات الدم الحمراء,mm/hr,0.0,20.0,Internal Medicine,Standard Hematology Guidelines

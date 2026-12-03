@@ -1,0 +1,10 @@
+{
+  "center": {
+    "lat": 30.7865,
+    "lng": 31.0004,
+    "radius_km": 7.0
+  },
+  "source": "OpenStreetMap Overpass API",
+  "count": 0,
+  "facilities": []
+}

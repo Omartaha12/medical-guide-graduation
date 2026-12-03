@@ -1,0 +1,4 @@
+name,specialty,hospital_or_clinic,address,phone,rating,source_url,is_sample,verified_by,date_collected
+د. محمد عبد الرحمن,Internal Medicine,مستشفى طنطا الجامعي,شارع البحر، طنطا,0403317600,4.5,https://www.tanta.edu.eg/hospital,False,Ahmed Ali,2026-10-25
+Dr. Sara Mahmoud,Cardiology,مستشفى الشفاء,شارع الجيش، طنطا,0403302020,4.7,,False,Fatma Omar,2026-10-25
+د. وائل عمران,Emergency Medicine,المستشفى العسكري,شارع النيل، طنطا,0403350000,4.5,,False,Omar Mostafa,2026-10-25

@@ -1,0 +1,56 @@
+disease,specialty,urgency,notes
+(vertigo) Paroymsal  Positional Vertigo,ENT,Important,DRAFT - needs doctor review: Benign paroxysmal positional vertigo (BPPV)
+AIDS,Internal Medicine,Important,DRAFT - needs doctor review: Chronic immunodeficiency management (Important)
+Acne,Dermatology,Normal,"DRAFT - needs doctor review: Common skin condition, outpatient"
+Alcoholic hepatitis,Gastroenterology,Important,DRAFT - needs doctor review: Liver inflammation
+Allergy,Internal Medicine,Normal,DRAFT - needs doctor review: Allergic evaluation; acute anaphylaxis escalates via emergency keywords
+Arthritis,Rheumatology,Important,DRAFT - needs doctor review: Chronic joint inflammation
+Bronchial Asthma,Pulmonology,Important,DRAFT - needs doctor review: Asthma episode; acute attacks escalate via emergency keywords
+Cervical spondylosis,Orthopedics,Normal,DRAFT - needs doctor review: Degenerative neck wear and tear
+Chicken pox,Dermatology,Important,DRAFT - needs doctor review: Contagious viral infection
+Chronic cholestasis,Gastroenterology,Important,DRAFT - needs doctor review: Chronic bile flow reduction
+Common Cold,General Practice,Normal,DRAFT - needs doctor review: Self-limiting viral URI
+Dengue,Internal Medicine,Important,DRAFT - needs doctor review: Vector-borne febrile illness (Important)
+Diabetes ,Internal Medicine,Normal,Clinical profile for Diabetes 
+Dimorphic hemmorhoids(piles),General Surgery,Normal,DRAFT - needs doctor review: Vascular anal condition
+Drug Reaction,Dermatology,Important,DRAFT - needs doctor review: Adverse cutaneous drug reaction (Important)
+Fungal infection,Dermatology,Normal,DRAFT - needs doctor review: Superficial mycosis
+GERD,Gastroenterology,Normal,DRAFT - needs doctor review: Gastroesophageal reflux disease
+Gastroenteritis,Gastroenterology,Normal,DRAFT - needs doctor review: Acute stomach/bowel inflammation
+Heart attack,Cardiology,Emergency,"DRAFT - needs doctor review: Acute myocardial infarction, immediate ER required"
+Hepatitis B,Gastroenterology,Important,DRAFT - needs doctor review: Viral hepatitis
+Hepatitis C,Gastroenterology,Important,DRAFT - needs doctor review: Chronic viral liver infection
+Hepatitis D,Gastroenterology,Important,DRAFT - needs doctor review: Viral superinfection
+Hepatitis E,Gastroenterology,Important,DRAFT - needs doctor review: Acute enteric viral hepatitis
+Hypertension ,Internal Medicine,Normal,Clinical profile for Hypertension 
+Hyperthyroidism,Endocrinology,Important,DRAFT - needs doctor review: Overactive thyroid
+Hypoglycemia,Endocrinology,Emergency,"DRAFT - needs doctor review: Dangerously low blood sugar, immediate attention"
+Hypothyroidism,Endocrinology,Normal,DRAFT - needs doctor review: Outpatient hormonal therapy
+Impetigo,Dermatology,Normal,DRAFT - needs doctor review: Bacterial skin infection
+Jaundice,Gastroenterology,Important,DRAFT - needs doctor review: Hyperbilirubinemia; underlying cause investigation
+Malaria,Internal Medicine,Important,DRAFT - needs doctor review: Parasitic infection (Important)
+Migraine,Neurology,Normal,DRAFT - needs doctor review: Primary neurovascular headache disorder
+Osteoarthristis,Orthopedics,Normal,DRAFT - needs doctor review: Degenerative joint disease
+Paralysis (brain hemorrhage),Neurology,Emergency,"DRAFT - needs doctor review: Acute stroke/intracranial hemorrhage, immediate ER"
+Peptic ulcer diseae,Gastroenterology,Important,DRAFT - needs doctor review: Gastric/duodenal ulceration
+Pneumonia,Pulmonology,Important,DRAFT - needs doctor review: Acute lower respiratory infection
+Psoriasis,Dermatology,Normal,DRAFT - needs doctor review: Chronic autoimmune skin condition
+Tuberculosis,Pulmonology,Important,DRAFT - needs doctor review: Chronic mycobacterial infection
+Typhoid,Internal Medicine,Important,DRAFT - needs doctor review: Salmonella enterica bacteremia (Important)
+Urinary tract infection,Urology,Normal,DRAFT - needs doctor review: Uncomplicated lower UTI
+Varicose veins,Vascular Surgery,Normal,DRAFT - needs doctor review: Chronic peripheral venous insufficiency
+hepatitis A,Gastroenterology,Important,DRAFT - needs doctor review: Acute enteric viral hepatitis
+Irritable Bowel Syndrome,Gastroenterology,Normal,"Common functional bowel disorder characterized by cramps, bloating, gas, and alternating bowel habits."
+Acute Sinusitis,ENT,Normal,"Inflammation of nasal passages and sinuses leading to facial pressure, nasal obstruction, and headache."
+Acute Tonsillitis & Pharyngitis,ENT,Normal,Acute viral or bacterial infection of tonsils and pharynx presenting with painful swallowing and fever.
+Iron Deficiency Anemia,Internal Medicine,Normal,"Low hemoglobin and ferritin causing pallor, fatigue, dizziness, and exertional shortness of breath."
+Renal Colic & Kidney Stones,Urology,Important,Severe spasmodic unilateral flank/back pain radiating to groin with urinary urgency or hematuria.
+Acute Gastritis,Gastroenterology,Normal,"Acute inflammation of stomach lining triggered by NSAIDs, spicy food, or H. pylori, causing epigastric pain."
+Otitis Media,ENT,Normal,"Middle ear infection causing severe throbbing earache, temporary muffled hearing, and mild fever."
+Conjunctivitis,Ophthalmology,Normal,"Infection or allergy of conjunctiva causing ocular redness, watery discharge, and gritty foreign body sensation."
+Sciatica & Lumbar Disc,Orthopedics,Normal,Radicular pain traveling from lower back through hip and down the leg caused by sciatic nerve compression.
+Gout,Rheumatology,Important,"Acute monoarthritis caused by uric acid crystal deposits, commonly attacking the big toe or ankle with severe swelling."
+Heat Exhaustion,Emergency Medicine,Important,"Thermoregulatory failure due to high environmental heat and dehydration, presenting with profuse sweating, dizziness, and cramps."
+Food Poisoning,Gastroenterology,Important,"Acute food-borne bacterial/toxin ingestion causing sudden explosive vomiting, watery diarrhea, and cramping."
+Anxiety & Panic Attack,Psychiatry,Normal,"Acute surge of intense fear accompanied by tachycardia, hyperventilation, sweating, and subjective shortness of breath."
+Acute Bronchitis,Pulmonology,Normal,"Acute lower respiratory inflammation of bronchi following a viral cold, characterized by persistent productive cough."

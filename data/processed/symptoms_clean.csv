@@ -1,0 +1,530 @@
+﻿symptoms_text,disease,specialty,urgency
+I have a headache and fever,Flu,General Practice,Normal
+"I have fever, chills, and body aches",Flu,General Practice,Normal
+I feel very tired and have high temperature,Flu,General Practice,Normal
+"I have runny nose, sore throat, and fever",Flu,General Practice,Normal
+My whole body aches and I have a temperature,Flu,General Practice,Normal
+عندي صداع وسخونه,Flu,General Practice,Normal
+عندي حمي وقشعريره والم في الجسم,Flu,General Practice,Normal
+اشعر بتعب شديد وارتفاع في الحراره,Flu,General Practice,Normal
+عندي رشح والم في الحلق وحمي,Flu,General Practice,Normal
+جسمي كله يؤلمني وعندي حراره,Flu,General Practice,Normal
+chest pain and shortness of breath,Heart Attack,Cardiology,Emergency
+I feel pressure and pain in my chest spreading to my left arm,Heart Attack,Cardiology,Emergency
+I have severe chest tightness and I am sweating,Heart Attack,Cardiology,Emergency
+My chest hurts badly and I feel dizzy,Heart Attack,Cardiology,Emergency
+I have crushing chest pain with nausea,Heart Attack,Cardiology,Emergency
+sharp pain in my chest I cannot breathe,Heart Attack,Cardiology,Emergency
+الم في الصدر وضيق في التنفس,Heart Attack,Cardiology,Emergency
+الم وضغط في الصدر يمتد للذراع الايسر,Heart Attack,Cardiology,Emergency
+الم شديد في الصدر مع تعرق,Heart Attack,Cardiology,Emergency
+صدري يؤلمني جدا واشعر بدوخه,Heart Attack,Cardiology,Emergency
+الم شديد سحق في الصدر مع غثيان,Heart Attack,Cardiology,Emergency
+I have been coughing for two weeks,Tuberculosis,Pulmonology,Important
+I have a persistent cough with blood and night sweats,Tuberculosis,Pulmonology,Important
+Coughing for more than three weeks with weight loss,Tuberculosis,Pulmonology,Important
+I cough all the time and lose weight and sweat at night,Tuberculosis,Pulmonology,Important
+chronic cough with fever and weight loss,Tuberculosis,Pulmonology,Important
+سعال مستمر لمده اسبوعين,Tuberculosis,Pulmonology,Important
+عندي سعال مزمن مع دم وتعرق ليلي,Tuberculosis,Pulmonology,Important
+اسعل اكثر من ثلاثه اسابيع مع فقدان وزن,Tuberculosis,Pulmonology,Important
+اسعل طول الوقت وافقد وزنا واتعرق ليلا,Tuberculosis,Pulmonology,Important
+سعال مزمن مع حمي وفقدان وزن,Tuberculosis,Pulmonology,Important
+my stomach hurts and I have diarrhea,Gastroenteritis,Gastroenterology,Normal
+I have vomiting and diarrhea since yesterday,Gastroenteritis,Gastroenterology,Normal
+stomach cramps and loose stools after eating,Gastroenteritis,Gastroenterology,Normal
+I keep vomiting and going to the toilet,Gastroenteritis,Gastroenterology,Normal
+"abdominal pain, nausea, and diarrhea",Gastroenteritis,Gastroenterology,Normal
+الم في البطن واسهال,Gastroenteritis,Gastroenterology,Normal
+عندي قيء واسهال من الامس,Gastroenteritis,Gastroenterology,Normal
+تقلصات في المعده وبراز رخو بعد الاكل,Gastroenteritis,Gastroenterology,Normal
+لا اتوقف عن التقيؤ والذهاب للحمام,Gastroenteritis,Gastroenterology,Normal
+الم في البطن وغثيان واسهال,Gastroenteritis,Gastroenterology,Normal
+I feel dizzy and my vision is blurry,Hypertension,Cardiology,Important
+I have high blood pressure and a headache,Hypertension,Cardiology,Important
+I have frequent headaches and feel my heart beating fast,Hypertension,Cardiology,Important
+My blood pressure is high and I feel dizzy,Hypertension,Cardiology,Important
+headache at the back of my head with elevated blood pressure,Hypertension,Cardiology,Important
+دوخه وعدم وضوح في الرؤيه,Hypertension,Cardiology,Important
+عندي ضغط مرتفع وصداع,Hypertension,Cardiology,Important
+عندي صداع متكرر واشعر بسرعه في ضربات القلب,Hypertension,Cardiology,Important
+ضغط الدم مرتفع واشعر بدوخه,Hypertension,Cardiology,Important
+صداع في مؤخره الراس مع ارتفاع ضغط الدم,Hypertension,Cardiology,Important
+my joints hurt and I have swelling,Rheumatoid Arthritis,Rheumatology,Important
+I have joint pain and stiffness every morning,Rheumatoid Arthritis,Rheumatology,Important
+my hands are swollen and painful in the morning,Rheumatoid Arthritis,Rheumatology,Important
+joint inflammation in fingers and wrists,Rheumatoid Arthritis,Rheumatology,Important
+painful swollen joints especially in the morning,Rheumatoid Arthritis,Rheumatology,Important
+الم في المفاصل مع تورم,Rheumatoid Arthritis,Rheumatology,Important
+عندي الم في المفاصل وتصلب كل صباح,Rheumatoid Arthritis,Rheumatology,Important
+يداي متورمتان ومؤلمتان في الصباح,Rheumatoid Arthritis,Rheumatology,Important
+التهاب في مفاصل الاصابع والرسغين,Rheumatoid Arthritis,Rheumatology,Important
+مفاصل مؤلمه ومتورمه خاصه في الصباح,Rheumatoid Arthritis,Rheumatology,Important
+I have a skin rash and itching,Eczema,Dermatology,Normal
+my skin is very dry and itchy with red patches,Eczema,Dermatology,Normal
+I have itchy red scaly patches on my skin,Eczema,Dermatology,Normal
+my skin peels and itches especially behind the knees,Eczema,Dermatology,Normal
+chronic itchy skin rash that gets worse in winter,Eczema,Dermatology,Normal
+طفح جلدي وحكه,Eczema,Dermatology,Normal
+جلدي جاف جدا ويحكني مع بقع حمراء,Eczema,Dermatology,Normal
+عندي بقع جلديه حمراء متقشره وتحك,Eczema,Dermatology,Normal
+جلدي يتقشر ويحك خاصه خلف الركبتين,Eczema,Dermatology,Normal
+طفح جلدي مزمن يحك يزداد في الشتاء,Eczema,Dermatology,Normal
+I lost consciousness suddenly,Syncope,Neurology,Emergency
+I fainted and fell to the ground,Syncope,Neurology,Emergency
+I blacked out for a few seconds,Syncope,Neurology,Emergency
+I suddenly passed out without warning,Syncope,Neurology,Emergency
+فقدت الوعي فجاه,Syncope,Neurology,Emergency
+اغمي علي وسقطت علي الارض,Syncope,Neurology,Emergency
+فقدت الوعي لبضع ثوان,Syncope,Neurology,Emergency
+فجاه فقدت احساسي بدون سابق انذار,Syncope,Neurology,Emergency
+I have severe pain when urinating,Urinary Tract Infection,Urology,Important
+burning sensation when I pee and I need to go often,Urinary Tract Infection,Urology,Important
+I have frequent urination with burning,Urinary Tract Infection,Urology,Important
+pain and burning during urination with cloudy urine,Urinary Tract Infection,Urology,Important
+الم شديد عند التبول,Urinary Tract Infection,Urology,Important
+حرقه عند التبول واريد التبول كثيرا,Urinary Tract Infection,Urology,Important
+تبول متكرر مع حرقه,Urinary Tract Infection,Urology,Important
+الم وحرقه عند التبول مع بول عكر,Urinary Tract Infection,Urology,Important
+my blood sugar is very high and I feel weak,Diabetes Mellitus,Endocrinology,Important
+I have frequent urination and thirst,Diabetes Mellitus,Endocrinology,Important
+I am very thirsty and urinate a lot,Diabetes Mellitus,Endocrinology,Important
+high blood sugar with blurry vision and fatigue,Diabetes Mellitus,Endocrinology,Important
+I feel weak and dizzy because my blood sugar is high,Diabetes Mellitus,Endocrinology,Important
+سكر الدم مرتفع جدا واشعر بضعف,Diabetes Mellitus,Endocrinology,Important
+تبول متكرر وعطش شديد,Diabetes Mellitus,Endocrinology,Important
+عطش شديد جدا واتبول كثيرا,Diabetes Mellitus,Endocrinology,Important
+سكر مرتفع مع عدم وضوح الرؤيه وارهاق,Diabetes Mellitus,Endocrinology,Important
+اشعر بضعف ودوخه بسبب ارتفاع السكر,Diabetes Mellitus,Endocrinology,Important
+I have a sore throat and difficulty swallowing,Tonsillitis,ENT,Normal
+my throat hurts and I have fever,Tonsillitis,ENT,Normal
+swollen tonsils with white spots and throat pain,Tonsillitis,ENT,Normal
+I cannot swallow because of throat pain and fever,Tonsillitis,ENT,Normal
+الم في الحلق وصعوبه في البلع,Tonsillitis,ENT,Normal
+حلقي يؤلمني وعندي حمي,Tonsillitis,ENT,Normal
+لوزتان متورمتان مع بقع بيضاء والم في الحلق,Tonsillitis,ENT,Normal
+لا استطيع البلع بسبب الم الحلق والحمي,Tonsillitis,ENT,Normal
+bleeding that won't stop after injury,Severe Bleeding,Emergency Medicine,Emergency
+I have a deep cut and it won't stop bleeding,Severe Bleeding,Emergency Medicine,Emergency
+heavy bleeding from a wound,Severe Bleeding,Emergency Medicine,Emergency
+blood is gushing from my wound,Severe Bleeding,Emergency Medicine,Emergency
+نزيف لا يتوقف بعد الاصابه,Severe Bleeding,Emergency Medicine,Emergency
+عندي جرح عميق ولا يتوقف النزيف,Severe Bleeding,Emergency Medicine,Emergency
+نزيف شديد من جرح,Severe Bleeding,Emergency Medicine,Emergency
+الدم يتدفق من جرحي,Severe Bleeding,Emergency Medicine,Emergency
+I have eye redness and discharge,Conjunctivitis,Ophthalmology,Normal
+my eyes are red with yellow discharge in the morning,Conjunctivitis,Ophthalmology,Normal
+itchy red eyes with watery discharge,Conjunctivitis,Ophthalmology,Normal
+both eyes are pink and irritated,Conjunctivitis,Ophthalmology,Normal
+احمرار في العين مع افرازات,Conjunctivitis,Ophthalmology,Normal
+عيناي حمراء مع افرازات صفراء في الصباح,Conjunctivitis,Ophthalmology,Normal
+عيون حمراء وتحك مع افرازات مائيه,Conjunctivitis,Ophthalmology,Normal
+عيناي ورديه ومهيجتان,Conjunctivitis,Ophthalmology,Normal
+I feel sad and have no energy for weeks,Depression,Psychiatry,Important
+I have lost interest in everything and feel hopeless,Depression,Psychiatry,Important
+I sleep too much and feel worthless,Depression,Psychiatry,Important
+I cry all the time and have no motivation,Depression,Psychiatry,Important
+I feel empty and cannot enjoy anything,Depression,Psychiatry,Important
+اشعر بحزن وفقدان الطاقه لاسابيع,Depression,Psychiatry,Important
+فقدت الاهتمام بكل شيء واشعر بالاحباط,Depression,Psychiatry,Important
+انام كثيرا واشعر بعدم القيمه,Depression,Psychiatry,Important
+ابكي طول الوقت وليس لدي دافع,Depression,Psychiatry,Important
+اشعر بفراغ داخلي ولا استمتع باي شيء,Depression,Psychiatry,Important
+my child has a high fever and rash,Measles,Pediatrics,Important
+my child has red spots all over body with fever,Measles,Pediatrics,Important
+rash spreading from face to body with high fever in child,Measles,Pediatrics,Important
+طفلي عنده حمي شديده وطفح جلدي,Measles,Pediatrics,Important
+طفلي عنده بقع حمراء في الجسم كله مع حمي,Measles,Pediatrics,Important
+طفح ينتشر من الوجه للجسم مع حمي عاليه عند الطفل,Measles,Pediatrics,Important
+I have severe lower back pain,Lumbar Disc,Orthopedics,Important
+back pain that goes down my leg,Lumbar Disc,Orthopedics,Important
+sharp pain in lower back when I bend or lift,Lumbar Disc,Orthopedics,Important
+I cannot walk because of back pain shooting to my leg,Lumbar Disc,Orthopedics,Important
+الم شديد في اسفل الظهر,Lumbar Disc,Orthopedics,Important
+الم في الظهر ينزل الي الساق,Lumbar Disc,Orthopedics,Important
+الم حاد في اسفل الظهر عند الانحناء او الرفع,Lumbar Disc,Orthopedics,Important
+لا استطيع المشي بسبب الم الظهر النازل للساق,Lumbar Disc,Orthopedics,Important
+I am pregnant and have bleeding,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+pregnant and I have spotting and cramps,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+I have bleeding in early pregnancy,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+حامل وعندي نزيف,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+حامل وعندي نقط دم وتقلصات,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+عندي نزيف في بدايه الحمل,Threatened Miscarriage,Obstetrics & Gynecology,Emergency
+I cannot move one side of my body,Stroke,Neurology,Emergency
+my face is drooping and I cannot speak,Stroke,Neurology,Emergency
+sudden weakness in my arm and leg on one side,Stroke,Neurology,Emergency
+I cannot lift my arm and my speech is slurred,Stroke,Neurology,Emergency
+لا استطيع تحريك جانب واحد من جسمي,Stroke,Neurology,Emergency
+وجهي يتدلي ولا استطيع الكلام,Stroke,Neurology,Emergency
+ضعف مفاجئ في ذراعي وساقي من جانب واحد,Stroke,Neurology,Emergency
+لا استطيع رفع ذراعي وكلامي مختلط,Stroke,Neurology,Emergency
+I have a strong headache with neck stiffness,Meningitis,Neurology,Emergency
+"severe headache, stiff neck, and fever with light sensitivity",Meningitis,Neurology,Emergency
+I cannot bend my neck and have high fever and headache,Meningitis,Neurology,Emergency
+صداع شديد مع تصلب في الرقبه,Meningitis,Neurology,Emergency
+صداع شديد وتصلب في الرقبه وحمي مع حساسيه للضوء,Meningitis,Neurology,Emergency
+لا استطيع ثني رقبتي وعندي حمي وصداع,Meningitis,Neurology,Emergency
+I swallowed something and I'm choking,Foreign Body Aspiration,Emergency Medicine,Emergency
+something is stuck in my throat and I cannot breathe,Foreign Body Aspiration,Emergency Medicine,Emergency
+my child swallowed a small object and is choking,Foreign Body Aspiration,Emergency Medicine,Emergency
+ابتلعت شيء وانا اختنق,Foreign Body Aspiration,Emergency Medicine,Emergency
+شيء عالق في حلقي ولا استطيع التنفس,Foreign Body Aspiration,Emergency Medicine,Emergency
+طفلي ابتلع جسما صغيرا ويختنق,Foreign Body Aspiration,Emergency Medicine,Emergency
+my ear hurts and I have hearing loss,Otitis Media,ENT,Normal
+ear pain with fluid coming from my ear,Otitis Media,ENT,Normal
+I have ear pain and muffled hearing after a cold,Otitis Media,ENT,Normal
+الم في الاذن وفقدان السمع,Otitis Media,ENT,Normal
+الم في الاذن مع خروج سائل,Otitis Media,ENT,Normal
+الم في الاذن وسمع مكتوم بعد نزله برد,Otitis Media,ENT,Normal
+I have yellow skin and eyes,Jaundice,Gastroenterology,Important
+my skin and whites of my eyes are yellow,Jaundice,Gastroenterology,Important
+yellow discoloration in skin and urine is dark,Jaundice,Gastroenterology,Important
+اصفرار في الجلد والعينين,Jaundice,Gastroenterology,Important
+جلدي وبياض عيني اصفر,Jaundice,Gastroenterology,Important
+اصفرار في الجلد والبول داكن,Jaundice,Gastroenterology,Important
+I cough up blood,Hemoptysis,Pulmonology,Emergency
+I am coughing blood when I cough,Hemoptysis,Pulmonology,Emergency
+there is blood in my sputum,Hemoptysis,Pulmonology,Emergency
+اسعل دما,Hemoptysis,Pulmonology,Emergency
+اسعل واخرج دما,Hemoptysis,Pulmonology,Emergency
+يوجد دم في بلغمي,Hemoptysis,Pulmonology,Emergency
+I have a burning sensation in my chest after eating,GERD,Gastroenterology,Normal
+heartburn after every meal,GERD,Gastroenterology,Normal
+acid comes up into my throat especially when lying down,GERD,Gastroenterology,Normal
+اشعر بحرقه في الصدر بعد الاكل,GERD,Gastroenterology,Normal
+حرقه معده بعد كل وجبه,GERD,Gastroenterology,Normal
+حمض يصعد الي حلقي خاصه عند الاستلقاء,GERD,Gastroenterology,Normal
+my knee is swollen after a fall,Knee Injury,Orthopedics,Important
+knee pain and swelling after sports,Knee Injury,Orthopedics,Important
+I cannot bend my knee after twisting it,Knee Injury,Orthopedics,Important
+ركبتي متورمه بعد سقوط,Knee Injury,Orthopedics,Important
+الم وتورم في الركبه بعد الرياضه,Knee Injury,Orthopedics,Important
+لا استطيع ثني ركبتي بعد التواء,Knee Injury,Orthopedics,Important
+I have irregular periods and pelvic pain,PCOS,Obstetrics & Gynecology,Normal
+my periods are late and I have facial hair and acne,PCOS,Obstetrics & Gynecology,Normal
+irregular menstrual cycle with weight gain,PCOS,Obstetrics & Gynecology,Normal
+دورتي غير منتظمه والم في الحوض,PCOS,Obstetrics & Gynecology,Normal
+دورتي متاخره وعندي شعر في الوجه وحبوب,PCOS,Obstetrics & Gynecology,Normal
+دوره شهريه غير منتظمه مع زياده في الوزن,PCOS,Obstetrics & Gynecology,Normal
+I feel palpitations and fast heartbeat,Arrhythmia,Cardiology,Important
+my heart beats irregularly and fast,Arrhythmia,Cardiology,Important
+I have sudden episodes of rapid heartbeat,Arrhythmia,Cardiology,Important
+اشعر بخفقان وتسارع في ضربات القلب,Arrhythmia,Cardiology,Important
+قلبي يدق بشكل غير منتظم وسريع,Arrhythmia,Cardiology,Important
+عندي نوبات مفاجئه من سرعه ضربات القلب,Arrhythmia,Cardiology,Important
+my child has difficulty breathing at night,Asthma,Pulmonology,Important
+I feel chest tightness and wheeze when I exercise,Asthma,Pulmonology,Important
+shortness of breath and wheezing that comes and goes,Asthma,Pulmonology,Important
+I need my inhaler often because of breathlessness,Asthma,Pulmonology,Important
+طفلي يصعب عليه التنفس في الليل,Asthma,Pulmonology,Important
+اشعر بضيق في الصدر وصفير عند التمرين,Asthma,Pulmonology,Important
+ضيق تنفس وصفير ياتي ويذهب,Asthma,Pulmonology,Important
+احتاج بخاخي كثيرا بسبب ضيق التنفس,Asthma,Pulmonology,Important
+I have a headache only on one side with nausea,Migraine,Neurology,Normal
+throbbing headache on one side with light sensitivity,Migraine,Neurology,Normal
+my head is pounding on one side and I feel like vomiting,Migraine,Neurology,Normal
+صداع في جانب واحد مع غثيان,Migraine,Neurology,Normal
+صداع نابض في جانب واحد مع حساسيه للضوء,Migraine,Neurology,Normal
+راسي يدق في جانب واحد واشعر انني ساتقيا,Migraine,Neurology,Normal
+my vision suddenly disappeared in one eye,Retinal Detachment,Ophthalmology,Emergency
+I see flashes of light and a curtain over my vision,Retinal Detachment,Ophthalmology,Emergency
+I have floaters and sudden vision loss,Retinal Detachment,Ophthalmology,Emergency
+اختفت رؤيتي في عين واحده فجاه,Retinal Detachment,Ophthalmology,Emergency
+اري وميضا وستاره امام عيني,Retinal Detachment,Ophthalmology,Emergency
+عندي اجسام طائره وفقدان مفاجئ في الرؤيه,Retinal Detachment,Ophthalmology,Emergency
+I have tremors in my hands and walk slowly,Parkinson's Disease,Neurology,Important
+my hands shake and I have trouble with balance,Parkinson's Disease,Neurology,Important
+"slow movements, trembling hands, and stiff muscles",Parkinson's Disease,Neurology,Important
+يدي ترتجف وامشي ببطء,Parkinson's Disease,Neurology,Important
+يداي ترتعشان ولدي مشكله في التوازن,Parkinson's Disease,Neurology,Important
+حركات بطيئه وارتجاف يدين وتصلب عضلات,Parkinson's Disease,Neurology,Important
+I feel a lump in my breast,Breast Mass,Oncology,Important
+I found a hard lump in my breast,Breast Mass,Oncology,Important
+I have a painless mass in my breast,Breast Mass,Oncology,Important
+اشعر بكتله في الثدي,Breast Mass,Oncology,Important
+وجدت كتله صلبه في ثديي,Breast Mass,Oncology,Important
+عندي كتله غير مؤلمه في الثدي,Breast Mass,Oncology,Important
+I cannot pass urine and have lower abdominal pain,Urinary Retention,Urology,Emergency
+I feel I need to urinate but nothing comes out,Urinary Retention,Urology,Emergency
+bladder is full but I cannot urinate,Urinary Retention,Urology,Emergency
+لا استطيع التبول والم اسفل البطن,Urinary Retention,Urology,Emergency
+اشعر انني اريد التبول لكن لا يخرج شيء,Urinary Retention,Urology,Emergency
+المثانه ممتلئه لكن لا استطيع التبول,Urinary Retention,Urology,Emergency
+I have pain in the right side and nausea after eating fatty food,Gallstones,Gastroenterology,Important
+sharp pain in upper right abdomen after meals,Gallstones,Gastroenterology,Important
+right upper belly pain that radiates to shoulder,Gallstones,Gastroenterology,Important
+الم في الجانب الايمن وغثيان بعد الاكل الدسم,Gallstones,Gastroenterology,Important
+الم حاد في اعلي البطن الايمن بعد الوجبات,Gallstones,Gastroenterology,Important
+الم في اعلي البطن الايمن يمتد للكتف,Gallstones,Gastroenterology,Important
+I had a seizure,Epilepsy,Neurology,Emergency
+I shook uncontrollably and lost awareness,Epilepsy,Neurology,Emergency
+I had convulsions and fell,Epilepsy,Neurology,Emergency
+تعرضت لنوبه تشنجيه,Epilepsy,Neurology,Emergency
+اهتززت بشكل لا ارادي وفقدت الوعي,Epilepsy,Neurology,Emergency
+اصابني تشنج وسقطت,Epilepsy,Neurology,Emergency
+I have severe pain around my navel that moved to the right,Appendicitis,General Surgery,Emergency
+pain in lower right abdomen with fever and nausea,Appendicitis,General Surgery,Emergency
+my right lower belly hurts badly and I have fever,Appendicitis,General Surgery,Emergency
+I have pain in lower right abdomen,Appendicitis,General Surgery,Emergency
+الم شديد حول السره انتقل للجانب الايمن,Appendicitis,General Surgery,Emergency
+الم في اسفل البطن الايمن مع حمي وغثيان,Appendicitis,General Surgery,Emergency
+اسفل بطني الايمن يؤلمني بشده ومعه حمي,Appendicitis,General Surgery,Emergency
+الم في اسفل البطن الايمن,Appendicitis,General Surgery,Emergency
+I have fever and difficulty breathing after travel,Pneumonia,Pulmonology,Important
+"high fever, cough with green sputum, and chest pain",Pneumonia,Pulmonology,Important
+I have a productive cough and fever and shortness of breath,Pneumonia,Pulmonology,Important
+حمي وصعوبه في التنفس بعد السفر,Pneumonia,Pulmonology,Important
+حمي عاليه وسعال مع بلغم اخضر والم في الصدر,Pneumonia,Pulmonology,Important
+عندي سعال مع بلغم وحمي وضيق تنفس,Pneumonia,Pulmonology,Important
+I have a swollen and painful big toe,Gout,Rheumatology,Important
+sudden severe pain in my big toe at night,Gout,Rheumatology,Important
+"my toe is red, swollen, and very painful",Gout,Rheumatology,Important
+ابهام القدم متورم ومؤلم,Gout,Rheumatology,Important
+الم شديد مفاجئ في ابهام قدمي ليلا,Gout,Rheumatology,Important
+ابهامي احمر ومتورم ومؤلم جدا,Gout,Rheumatology,Important
+I feel tired all the time and have hair loss and weight gain,Hypothyroidism,Endocrinology,Normal
+"I am always cold, gaining weight, and losing hair",Hypothyroidism,Endocrinology,Normal
+"fatigue, constipation, weight gain, and dry skin",Hypothyroidism,Endocrinology,Normal
+اشعر بتعب دائم وتساقط شعر وزياده وزن,Hypothyroidism,Endocrinology,Normal
+اشعر بالبرد دائما وازيد في الوزن وشعري يتساقط,Hypothyroidism,Endocrinology,Normal
+ارهاق وامساك وزياده وزن وجفاف الجلد,Hypothyroidism,Endocrinology,Normal
+"I have palpitations, weight loss, and sweating",Hyperthyroidism,Endocrinology,Important
+"my heart races, I lose weight, and I am always nervous",Hyperthyroidism,Endocrinology,Important
+"I sweat a lot, my hands shake, and I lose weight",Hyperthyroidism,Endocrinology,Important
+خفقان وفقدان وزن وتعرق,Hyperthyroidism,Endocrinology,Important
+قلبي يتسارع وافقد وزنا واكون دائما متوترا,Hyperthyroidism,Endocrinology,Important
+اتعرق كثيرا ويداي ترتعشان وافقد وزنا,Hyperthyroidism,Endocrinology,Important
+I have severe pain in my side radiating to the groin,Kidney Stones,Urology,Emergency
+sharp stabbing pain in my back that moves to the lower abdomen,Kidney Stones,Urology,Emergency
+excruciating pain in my flank that comes in waves,Kidney Stones,Urology,Emergency
+الم شديد في الجانب يمتد للاربيه,Kidney Stones,Urology,Emergency
+الم طعن حاد في ظهري ينتقل لاسفل البطن,Kidney Stones,Urology,Emergency
+الم شديد في الخاصره يجيء علي شكل موجات,Kidney Stones,Urology,Emergency
+I feel anxious all the time and cannot sleep,Anxiety Disorder,Psychiatry,Normal
+I have constant worry and my heart races,Anxiety Disorder,Psychiatry,Normal
+"I feel nervous, cannot relax, and have panic attacks",Anxiety Disorder,Psychiatry,Normal
+اشعر بقلق دائم ولا استطيع النوم,Anxiety Disorder,Psychiatry,Normal
+عندي قلق مستمر وقلبي يتسارع,Anxiety Disorder,Psychiatry,Normal
+اشعر بتوتر ولا استطيع الاسترخاء وعندي نوبات هلع,Anxiety Disorder,Psychiatry,Normal
+I have swelling in both legs and difficulty breathing,Heart Failure,Cardiology,Emergency
+my ankles and legs are swollen and I get breathless lying flat,Heart Failure,Cardiology,Emergency
+swollen ankles and shortness of breath,Heart Failure,Cardiology,Emergency
+تورم في الساقين وصعوبه في التنفس,Heart Failure,Cardiology,Emergency
+كاحلاي وساقاي متورمتان واشعر بضيق تنفس عند الاستلقاء,Heart Failure,Cardiology,Emergency
+تورم في الكاحلين وضيق تنفس,Heart Failure,Cardiology,Emergency
+I feel extreme fatigue and cannot get out of bed,Anemia,Internal Medicine,Normal
+I am very pale and tired and feel dizzy when I stand,Anemia,Internal Medicine,Normal
+I feel weak and breathless with a fast heartbeat,Anemia,Internal Medicine,Normal
+اشعر بارهاق شديد ولا استطيع النهوض من الفراش,Anemia,Internal Medicine,Normal
+وجهي شاحب جدا واشعر بدوخه عند الوقوف,Anemia,Internal Medicine,Normal
+اشعر بضعف وضيق تنفس مع سرعه في القلب,Anemia,Internal Medicine,Normal
+I have severe itching at night especially between fingers,Scabies,Dermatology,Normal
+itching that is worse at night with small lines on skin,Scabies,Dermatology,Normal
+very itchy rash between my fingers and on wrists,Scabies,Dermatology,Normal
+حكه شديده ليلا خاصه بين الاصابع,Scabies,Dermatology,Normal
+حكه تزداد ليلا مع خطوط صغيره علي الجلد,Scabies,Dermatology,Normal
+طفح يحك بين الاصابع وعلي الرسغين,Scabies,Dermatology,Normal
+I have nasal congestion and yellow discharge,Sinusitis,ENT,Normal
+my face hurts and my nose is blocked with thick mucus,Sinusitis,ENT,Normal
+headache around the eyes and nose with blocked nose,Sinusitis,ENT,Normal
+احتقان في الانف وافرازات صفراء,Sinusitis,ENT,Normal
+وجهي يؤلمني وانفي مسدود مع مخاط سميك,Sinusitis,ENT,Normal
+صداع حول العينين والانف مع احتقان,Sinusitis,ENT,Normal
+I have a rash that forms a band around my waist with pain,Shingles,Dermatology,Important
+painful blistering rash on one side of my body,Shingles,Dermatology,Important
+burning painful rash that wraps around my chest,Shingles,Dermatology,Important
+طفح علي شكل حزام حول الخصر مع الم,Shingles,Dermatology,Important
+طفح بثري مؤلم علي جانب واحد من جسمي,Shingles,Dermatology,Important
+طفح حارق مؤلم يلتف حول صدري,Shingles,Dermatology,Important
+I have swelling in my leg after a long trip,Deep Vein Thrombosis,Vascular Surgery,Emergency
+"my leg is swollen, red, and painful after a flight",Deep Vein Thrombosis,Vascular Surgery,Emergency
+one leg is swollen and warm and painful,Deep Vein Thrombosis,Vascular Surgery,Emergency
+تورم في الساق بعد سفر طويل,Deep Vein Thrombosis,Vascular Surgery,Emergency
+ساقي متورمه وحمراء ومؤلمه بعد رحله جويه,Deep Vein Thrombosis,Vascular Surgery,Emergency
+ساق واحده متورمه ودافئه ومؤلمه,Deep Vein Thrombosis,Vascular Surgery,Emergency
+"I have a severe allergic reaction, face is swelling",Anaphylaxis,Emergency Medicine,Emergency
+my throat is closing and I cannot breathe after eating,Anaphylaxis,Emergency Medicine,Emergency
+severe allergic reaction with hives and face swelling,Anaphylaxis,Emergency Medicine,Emergency
+لدي حساسيه شديده ووجهي يتورم,Anaphylaxis,Emergency Medicine,Emergency
+حلقي يضيق ولا استطيع التنفس بعد الاكل,Anaphylaxis,Emergency Medicine,Emergency
+حساسيه شديده مع شري وتورم في الوجه,Anaphylaxis,Emergency Medicine,Emergency
+I have numbness in my hands and feet,Peripheral Neuropathy,Neurology,Normal
+tingling and burning in my feet,Peripheral Neuropathy,Neurology,Normal
+pins and needles in my hands and legs,Peripheral Neuropathy,Neurology,Normal
+تنميل في اليدين والقدمين,Peripheral Neuropathy,Neurology,Normal
+وخز وحرقه في قدمي,Peripheral Neuropathy,Neurology,Normal
+تنميل في يدي وساقي,Peripheral Neuropathy,Neurology,Normal
+I have blood in my stool,Colorectal Disease,Gastroenterology,Important
+I notice fresh blood when I use the toilet,Colorectal Disease,Gastroenterology,Important
+blood mixed with stool and change in bowel habits,Colorectal Disease,Gastroenterology,Important
+يوجد دم في البراز,Colorectal Disease,Gastroenterology,Important
+الاحظ دما عند استخدام الحمام,Colorectal Disease,Gastroenterology,Important
+دم مع البراز وتغير في عادات الامعاء,Colorectal Disease,Gastroenterology,Important
+"I feel sad, worthless, and have thoughts of self harm",Suicidal Ideation,Psychiatry,Emergency
+I am thinking about ending my life,Suicidal Ideation,Psychiatry,Emergency
+I have thoughts of hurting myself,Suicidal Ideation,Psychiatry,Emergency
+اشعر بالحزن والعجز ولدي افكار ايذاء النفس,Suicidal Ideation,Psychiatry,Emergency
+افكر في انهاء حياتي,Suicidal Ideation,Psychiatry,Emergency
+عندي افكار لايذاء نفسي,Suicidal Ideation,Psychiatry,Emergency
+I have stomach pain and black stool,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+dark tarry stools and stomach pain,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+I vomited blood and have black stool,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+الم في المعده وبراز اسود,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+براز داكن قطراني والم في المعده,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+تقيات دما وعندي براز اسود,Peptic Ulcer Bleeding,Gastroenterology,Emergency
+I have a broken bone after an accident,Fracture,Orthopedics,Emergency
+I fell and my arm is very painful and deformed,Fracture,Orthopedics,Emergency
+my bone cracked and I cannot move it,Fracture,Orthopedics,Emergency
+كسر في العظام بعد حادث,Fracture,Orthopedics,Emergency
+سقطت وذراعي مؤلمه جدا ومشوهه,Fracture,Orthopedics,Emergency
+عظمتي تكسرت ولا استطيع تحريكها,Fracture,Orthopedics,Emergency
+I have high blood pressure and headache,Hypertensive Crisis,Cardiology,Emergency
+my blood pressure is dangerously high and I have a severe headache,Hypertensive Crisis,Cardiology,Emergency
+very high BP with headache and blurred vision,Hypertensive Crisis,Cardiology,Emergency
+ضغط الدم مرتفع جدا وصداع شديد,Hypertensive Crisis,Cardiology,Emergency
+ضغطي عال بشكل خطير وعندي صداع شديد,Hypertensive Crisis,Cardiology,Emergency
+ضغط مرتفع جدا مع صداع وعدم وضوح في الرؤيه,Hypertensive Crisis,Cardiology,Emergency
+I have a painless swelling in the groin,Hernia,General Surgery,Normal
+a bulge in my groin that appears when I stand,Hernia,General Surgery,Normal
+I have a lump in my groin that goes in when I lie down,Hernia,General Surgery,Normal
+تورم غير مؤلم في منطقه الاربيه,Hernia,General Surgery,Normal
+انتفاخ في الاربيه يظهر عند الوقوف,Hernia,General Surgery,Normal
+عندي كتله في الاربيه تختفي عند الاستلقاء,Hernia,General Surgery,Normal
+I feel burning when urinating and have fever,Pyelonephritis,Nephrology,Important
+"high fever, back pain, and pain when urinating",Pyelonephritis,Nephrology,Important
+"I have fever, chills, and painful urination",Pyelonephritis,Nephrology,Important
+حرقه عند التبول مع حمي,Pyelonephritis,Nephrology,Important
+حمي عاليه والم في الظهر والم عند التبول,Pyelonephritis,Nephrology,Important
+عندي حمي وقشعريره والم عند التبول,Pyelonephritis,Nephrology,Important
+I have a persistent dry cough and breathlessness,Pulmonary Fibrosis,Pulmonology,Important
+I am getting more breathless over months with dry cough,Pulmonary Fibrosis,Pulmonology,Important
+progressive shortness of breath and dry cough,Pulmonary Fibrosis,Pulmonology,Important
+سعال جاف مستمر وضيق تنفس,Pulmonary Fibrosis,Pulmonology,Important
+ضيق تنفسي يزداد علي مدي اشهر مع سعال جاف,Pulmonary Fibrosis,Pulmonology,Important
+ضيق تنفس تدريجي وسعال جاف,Pulmonary Fibrosis,Pulmonology,Important
+"I have increased thirst, frequent urination, and weight loss",Type 1 Diabetes,Endocrinology,Important
+"child is very thirsty, urinating a lot, and losing weight",Type 1 Diabetes,Endocrinology,Important
+sudden weight loss with excessive thirst in a young person,Type 1 Diabetes,Endocrinology,Important
+عطش شديد وتبول متكرر وفقدان وزن,Type 1 Diabetes,Endocrinology,Important
+الطفل عطشان جدا ويتبول كثيرا ويفقد وزنا,Type 1 Diabetes,Endocrinology,Important
+فقدان وزن مفاجئ مع عطش مفرط عند شخص صغير,Type 1 Diabetes,Endocrinology,Important
+I feel weak and have weight loss and night sweats,Lymphoma,Oncology,Important
+painless lump in my neck with fever and night sweats,Lymphoma,Oncology,Important
+I have swollen lymph nodes and I lose weight,Lymphoma,Oncology,Important
+اشعر بضعف وفقدان وزن وتعرق ليلي,Lymphoma,Oncology,Important
+كتله غير مؤلمه في رقبتي مع حمي وتعرق ليلي,Lymphoma,Oncology,Important
+عندي تضخم في الغدد الليمفاويه وافقد وزنا,Lymphoma,Oncology,Important
+I feel severe pain around my eye and light sensitivity,Glaucoma,Ophthalmology,Emergency
+severe eye pain with nausea and blurred vision,Glaucoma,Ophthalmology,Emergency
+sudden eye pain with seeing rainbow halos,Glaucoma,Ophthalmology,Emergency
+الم شديد حول عيني وحساسيه للضوء,Glaucoma,Ophthalmology,Emergency
+الم شديد في العين مع غثيان وعدم وضوح,Glaucoma,Ophthalmology,Emergency
+الم مفاجئ في العين مع رؤيه هالات قوس قزح,Glaucoma,Ophthalmology,Emergency
+I have blood in my urine,Hematuria,Urology,Important
+my urine is red or pink,Hematuria,Urology,Important
+I noticed blood when I urinated,Hematuria,Urology,Important
+يوجد دم في البول,Hematuria,Urology,Important
+بولي احمر او وردي,Hematuria,Urology,Important
+لاحظت دما عند التبول,Hematuria,Urology,Important
+my child has a fever with a febrile seizure,Febrile Convulsion,Pediatrics,Emergency
+my child had a seizure because of high fever,Febrile Convulsion,Pediatrics,Emergency
+طفلي تشنج من الحمي,Febrile Convulsion,Pediatrics,Emergency
+طفلي اصابه تشنج بسبب الحمي العاليه,Febrile Convulsion,Pediatrics,Emergency
+I have pain and redness in my leg with warmth,Cellulitis,Dermatology,Important
+"my skin is red, swollen, and warm to touch",Cellulitis,Dermatology,Important
+redness spreading on my leg with fever,Cellulitis,Dermatology,Important
+الم واحمرار في الساق مع دفء,Cellulitis,Dermatology,Important
+جلدي احمر ومتورم ودافئ عند اللمس,Cellulitis,Dermatology,Important
+احمرار منتشر في ساقي مع حمي,Cellulitis,Dermatology,Important
+I have a mole that changed color and shape,Melanoma,Dermatology,Important
+a dark spot on my skin is growing and has irregular edges,Melanoma,Dermatology,Important
+new mole that bleeds and changes shape,Melanoma,Dermatology,Important
+خال غير لونه وشكله,Melanoma,Dermatology,Important
+بقعه داكنه علي جلدي تكبر وحوافها غير منتظمه,Melanoma,Dermatology,Important
+خال جديد ينزف ويتغير شكله,Melanoma,Dermatology,Important
+I have constipation and bloating for a week,Constipation,Gastroenterology,Normal
+I have not passed stool in several days with abdominal pain,Constipation,Gastroenterology,Normal
+"hard stools, straining, and bloating",Constipation,Gastroenterology,Normal
+امساك وانتفاخ لمده اسبوع,Constipation,Gastroenterology,Normal
+لم اتبرز لعده ايام مع الم في البطن,Constipation,Gastroenterology,Normal
+براز صلب وجهد عند التبرز وانتفاخ,Constipation,Gastroenterology,Normal
+I burned my hand with hot water,Burn,Emergency Medicine,Important
+I have a burn from a flame on my arm,Burn,Emergency Medicine,Important
+skin is red and blistered after a burn,Burn,Emergency Medicine,Important
+احرقت يدي بالماء الساخن,Burn,Emergency Medicine,Important
+عندي حرق من لهب في ذراعي,Burn,Emergency Medicine,Important
+الجلد احمر ومتقرح بعد الحرق,Burn,Emergency Medicine,Important
+I have swallowed a poisonous substance,Poisoning,Emergency Medicine,Emergency
+my child ate something poisonous,Poisoning,Emergency Medicine,Emergency
+I took too many pills by accident,Poisoning,Emergency Medicine,Emergency
+ابتلعت ماده سامه,Poisoning,Emergency Medicine,Emergency
+طفلي اكل شيئا ساما,Poisoning,Emergency Medicine,Emergency
+تناولت حبوبا كثيره بالخطا,Poisoning,Emergency Medicine,Emergency
+my child has a barking cough at night,Croup,Pediatrics,Important
+my child has a strange barking cough and hoarse voice,Croup,Pediatrics,Important
+طفلي عنده سعال نباحي في الليل,Croup,Pediatrics,Important
+طفلي عنده سعال نباحي غريب وصوت اجش,Croup,Pediatrics,Important
+I feel my heart skipping beats,Atrial Fibrillation,Cardiology,Important
+my heart flutters and is irregular,Atrial Fibrillation,Cardiology,Important
+اشعر ان قلبي يتوقف بين الحين والاخر,Atrial Fibrillation,Cardiology,Important
+قلبي يرفرف وغير منتظم,Atrial Fibrillation,Cardiology,Important
+I feel confused and do not recognize my family,Dementia,Neurology,Important
+my parent forgets everything and gets lost at home,Dementia,Neurology,Important
+اشعر بارتباك ولا اعرف عائلتي,Dementia,Neurology,Important
+والدي ينسي كل شيء ويضيع في البيت,Dementia,Neurology,Important
+"I fell and hit my head, now I am vomiting",Traumatic Brain Injury,Neurology,Emergency
+after hitting my head I have severe headache and vomiting,Traumatic Brain Injury,Neurology,Emergency
+سقطت وضربت راسي والان اتقيا,Traumatic Brain Injury,Neurology,Emergency
+بعد ضربه الراس عندي صداع شديد وقيء,Traumatic Brain Injury,Neurology,Emergency
+I have a bump on my skin that bleeds,Skin Cancer,Dermatology,Important
+a wound on my skin that does not heal,Skin Cancer,Dermatology,Important
+عندي كتله علي الجلد تنزف,Skin Cancer,Dermatology,Important
+جرح علي جلدي لا يلتئم,Skin Cancer,Dermatology,Important
+I have pain in my calf when walking,Peripheral Artery Disease,Vascular Surgery,Important
+leg pain that stops me when I walk,Peripheral Artery Disease,Vascular Surgery,Important
+الم في الساق عند المشي,Peripheral Artery Disease,Vascular Surgery,Important
+الم في الساق يوقفني عند المشي,Peripheral Artery Disease,Vascular Surgery,Important
+I have swollen painful varicose veins in my leg,Varicose Veins,Vascular Surgery,Normal
+I have twisted bulging veins in my legs,Varicose Veins,Vascular Surgery,Normal
+دوالي مؤلمه في الساق,Varicose Veins,Vascular Surgery,Normal
+عندي اورده ملتويه ومنتفخه في ساقي,Varicose Veins,Vascular Surgery,Normal
+I have difficulty hearing and ringing in my ears,Tinnitus,ENT,Normal
+constant ringing buzzing in my ears,Tinnitus,ENT,Normal
+صعوبه في السمع وطنين في الاذنين,Tinnitus,ENT,Normal
+طنين مستمر في اذني,Tinnitus,ENT,Normal
+I have frequent nightmares and flashbacks after an accident,PTSD,Psychiatry,Normal
+I cannot stop reliving a traumatic event,PTSD,Psychiatry,Normal
+كوابيس متكرره وذكريات مؤلمه بعد حادث,PTSD,Psychiatry,Normal
+لا استطيع التوقف عن استعاده حدث مؤلم,PTSD,Psychiatry,Normal
+I lost a lot of weight without trying,Unexplained Weight Loss,Oncology,Important
+unexplained rapid weight loss,Unexplained Weight Loss,Oncology,Important
+فقدت وزنا كثيرا بدون سبب,Unexplained Weight Loss,Oncology,Important
+فقدان وزن سريع بدون سبب واضح,Unexplained Weight Loss,Oncology,Important
+I have pain and swelling in my wrist,Carpal Tunnel Syndrome,Orthopedics,Normal
+numbness and tingling in my hand that wakes me at night,Carpal Tunnel Syndrome,Orthopedics,Normal
+الم وتنميل في الرسغ,Carpal Tunnel Syndrome,Orthopedics,Normal
+تنميل في يدي يوقظني في الليل,Carpal Tunnel Syndrome,Orthopedics,Normal
+I have watery eyes and sneezing every spring,Allergic Rhinitis,ENT,Normal
+"itchy nose, sneezing, and watery eyes",Allergic Rhinitis,ENT,Normal
+دموع وعطس كل ربيع,Allergic Rhinitis,ENT,Normal
+انف يحك وعطس ودموع,Allergic Rhinitis,ENT,Normal
+I have a lump in my neck that is growing,Thyroid Nodule,Endocrinology,Important
+I feel a mass in my neck,Thyroid Nodule,Endocrinology,Important
+كتله في الرقبه تكبر,Thyroid Nodule,Endocrinology,Important
+اشعر بكتله في رقبتي,Thyroid Nodule,Endocrinology,Important
+I have pain in the upper right abdomen and fever,Liver Abscess,Gastroenterology,Emergency
+right upper quadrant pain with high fever,Liver Abscess,Gastroenterology,Emergency
+الم في اعلي البطن الايمن وحمي,Liver Abscess,Gastroenterology,Emergency
+الم في الربع العلوي الايمن مع حمي عاليه,Liver Abscess,Gastroenterology,Emergency
+I have painful swallowing and drooling,Epiglottitis,ENT,Emergency
+I cannot swallow and I am drooling and have fever,Epiglottitis,ENT,Emergency
+الم شديد عند البلع وسيلان اللعاب,Epiglottitis,ENT,Emergency
+لا استطيع البلع ولعابي يسيل وعندي حمي,Epiglottitis,ENT,Emergency
+I feel burning in my foot and cannot feel it well,Diabetic Neuropathy,Endocrinology,Normal
+my feet are numb and burn,Diabetic Neuropathy,Endocrinology,Normal
+اشعر بحرقه في قدمي وفقدان الاحساس,Diabetic Neuropathy,Endocrinology,Normal
+قدماي خدراتان وتحترقان,Diabetic Neuropathy,Endocrinology,Normal
+I cannot breathe and my lips are turning blue,Respiratory Failure,Emergency Medicine,Emergency
+severe breathing difficulty with blue lips,Respiratory Failure,Emergency Medicine,Emergency
+لا استطيع التنفس وشفاهي تزرق,Respiratory Failure,Emergency Medicine,Emergency
+صعوبه شديده في التنفس مع زرقه في الشفاه,Respiratory Failure,Emergency Medicine,Emergency

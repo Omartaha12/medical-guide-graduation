@@ -1,0 +1,1188 @@
+{
+  "(vertigo) Paroymsal  Positional Vertigo": {
+    "disease_en": "Benign Paroxysmal Positional Vertigo (BPPV)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "النهوض من السرير ببطء والجلوس على حافته لمدة دقيقة قبل الوقوف",
+      "تجنب حركات الرأس المفاجئة أو الانحناء السريع للأمام أو الخلف",
+      "الحفاظ على إضاءة خافتة ليلاً وتجنب القيادة حتى يزول الدوار"
+    ],
+    "home_care_tips_en": [
+      "Rise slowly from bed and sit on the edge for a minute before standing",
+      "Avoid sudden head turns or rapid bending forward/backward",
+      "Avoid driving or operating machinery until vertigo subsides"
+    ],
+    "watch_out_signs_ar": [
+      "ظهور ضعف مفاجئ في أحد جانبي الجسم أو تلعثم في الكلام أو ازدواج الرؤية",
+      "صداع شديد مفاجئ أو قيء مستمر يمنع الاحتفاظ بالسوائل"
+    ],
+    "watch_out_signs_en": [
+      "Sudden weakness on one side of the body, slurred speech, or double vision",
+      "Sudden severe headache or persistent vomiting preventing fluid intake"
+    ]
+  },
+  "AIDS": {
+    "disease_en": "HIV / Immunodeficiency Care",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "شرب كميات كافية من السوائل النظيفة أو المغلية واتباع نظافة غذائية صارمة",
+      "الحصول على قسط كافٍ من الراحة وتجنب مخالطة المصابين بعدوى تنفسية",
+      "المتابعة الدورية في عيادة الأمراض المعدية أو الطب الباطني دون تأخير"
+    ],
+    "home_care_tips_en": [
+      "Stay hydrated with safe clean water and practice strict food hygiene",
+      "Prioritize adequate rest and avoid close contact with acute respiratory infections",
+      "Maintain regular specialist follow-up at an infectious disease or internal medicine clinic"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع مستمر في درجة الحرارة أو ضيق متزايد في التنفس",
+      "ارتباك ذهني مفاجئ أو فقدان سريع للوزن مع إسهال شديد"
+    ],
+    "watch_out_signs_en": [
+      "Persistent high fever or worsening shortness of breath",
+      "Sudden confusion or rapid weight loss accompanied by severe diarrhea"
+    ]
+  },
+  "Acne": {
+    "disease_en": "Acne Vulgaris",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "غسل الوجه مرتين يومياً بغسول لطيف غير معطر وماء فاتر",
+      "تجنب عصر أو حك الحبوب لتفادي الالتهاب وترك الندبات",
+      "استخدام منتجات عناية خالية من الزيوت (Non-comedogenic) وحماية البشرة من الشمس"
+    ],
+    "home_care_tips_en": [
+      "Wash the affected skin twice daily with a gentle, fragrance-free cleanser and lukewarm water",
+      "Avoid squeezing, picking, or scrubbing blemishes to prevent scarring",
+      "Use oil-free (non-comedogenic) skincare and sun protection"
+    ],
+    "watch_out_signs_ar": [
+      "تكوّن خراجات مؤلمة عميقة أو احمرار متزايد مصحوب بحمى",
+      "طفح جلدي مفاجئ بعد استخدام مستحضر جديد مع تورم في الوجه"
+    ],
+    "watch_out_signs_en": [
+      "Deep painful nodules/abscesses or spreading redness accompanied by fever",
+      "Sudden widespread rash or facial swelling after starting a skincare product"
+    ]
+  },
+  "Alcoholic hepatitis": {
+    "disease_en": "Alcoholic Hepatitis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "التوقف الفوري والتام عن تناول أي مشروبات كحولية",
+      "تجنب تناول أي أدوية أو مسكنات أو أعشاب دون استشارة طبيب الكبد",
+      "الراحة البدنية وتناول وجبات خفيفة متوازنة قليلة الدسم والملح"
+    ],
+    "home_care_tips_en": [
+      "Stop alcohol consumption completely and immediately",
+      "Avoid taking over-the-counter painkillers or herbal supplements without physician advice",
+      "Rest adequately and eat light, balanced, low-sodium meals"
+    ],
+    "watch_out_signs_ar": [
+      "قيء دموي أو براز أسود داكن أو تورم سريع في البطن",
+      "تشوش ذهني مفاجئ أو اصفرار شديد متزايد في العينين والجلد"
+    ],
+    "watch_out_signs_en": [
+      "Vomiting blood, black tarry stools, or rapid abdominal swelling",
+      "Sudden confusion/drowsiness or rapidly worsening jaundice"
+    ]
+  },
+  "Allergy": {
+    "disease_en": "Allergic Reaction",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الابتعاد الفوري عن المسبب المشتبه به (أطعمة، عطور، غبار، أو وبر حيوانات)",
+      "غسل الجلد بماء بارد وعمل كمادات باردة لتخفيف الحكة",
+      "ارتداء ملابس قطنية فضفاضة وتهوية المكان جيداً"
+    ],
+    "home_care_tips_en": [
+      "Remove or avoid the suspected allergen immediately (food, dust, fragrance, or dander)",
+      "Rinse skin with cool water and apply cool compresses to soothe itching",
+      "Wear loose cotton clothing and keep the room well ventilated"
+    ],
+    "watch_out_signs_ar": [
+      "تورم في الشفتين أو اللسان أو الحلق أو صعوبة في التنفس والبلع",
+      "دوخة شديدة أو هبوط مفاجئ مع انتشار سريع للطفح الجلدي"
+    ],
+    "watch_out_signs_en": [
+      "Swelling of the lips, tongue, or throat, or difficulty breathing/swallowing",
+      "Severe dizziness or faintness with rapidly spreading hives"
+    ]
+  },
+  "Arthritis": {
+    "disease_en": "Arthritis / Joint Inflammation",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "إراحة المفصل المصاب وتجنب الحركات التي تزيد الألم",
+      "استخدام كمادات باردة عند التورم الحاد أو دافئة لتخفيف التيبس الصباحي",
+      "ممارسة حركات لطيفة في نطاق غير مؤلم للحفاظ على مرونة المفصل"
+    ],
+    "home_care_tips_en": [
+      "Rest the affected joint and avoid activities that provoke sharp pain",
+      "Apply cold packs for acute swelling or warm compresses for morning stiffness",
+      "Perform gentle range-of-motion movements without forcing painful joints"
+    ],
+    "watch_out_signs_ar": [
+      "تورم مفاجئ وسخونة شديدة في مفصل واحد مع ارتفاع في درجة الحرارة",
+      "عدم القدرة التامة على تحريك المفصل أو تحميل الوزن عليه"
+    ],
+    "watch_out_signs_en": [
+      "Sudden hot, red, severely swollen single joint accompanied by fever",
+      "Complete inability to move the joint or bear weight"
+    ]
+  },
+  "Bronchial Asthma": {
+    "disease_en": "Bronchial Asthma",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الجلوس في وضع مستقيم مائل قليلاً للأمام لتسهيل التنفس",
+      "الابتعاد الفوري عن الدخان والأتربة والروائح النفاذة والهواء البارد",
+      "التنفس ببطء وهدوء وتجنب المجهود البدني لحين مراجعة الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Sit upright leaning slightly forward rather than lying flat to ease breathing",
+      "Move away from smoke, dust, strong fumes, and cold air triggers",
+      "Keep calm, breathe slowly, and avoid physical exertion until reviewed by a doctor"
+    ],
+    "watch_out_signs_ar": [
+      "صعوبة الكلام بجمل كاملة أو ازرقاق الشفتين أو شد عضلات الرقبة أثناء التنفس",
+      "تسارع شديد في التنفس أو عدم تحسن الضيق سريعاً"
+    ],
+    "watch_out_signs_en": [
+      "Inability to speak full sentences, bluish lips, or severe chest/neck retractions",
+      "Rapidly worsening shortness of breath or lack of relief"
+    ]
+  },
+  "Cervical spondylosis": {
+    "disease_en": "Cervical Spondylosis (Neck Arthritis)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الحفاظ على استقامة الرقبة وتجنب ثنيها طويلاً أمام الهاتف أو الحاسوب",
+      "استخدام وسادة طبية داعمة بارتفاع متوسط يحافظ على استواء الرقبة أثناء النوم",
+      "وضع كمادات دافئة على عضلات الرقبة والكتفين لمدة 15 دقيقة"
+    ],
+    "home_care_tips_en": [
+      "Maintain neutral neck posture and avoid prolonged looking down at screens",
+      "Sleep with a supportive medium-height pillow keeping neck alignment neutral",
+      "Apply warm compresses to neck and shoulder muscles for 15 minutes"
+    ],
+    "watch_out_signs_ar": [
+      "تنميل أو ضعف متزايد في الذراعين أو اليدين أو صعوبة في المشي والتوازن",
+      "فقدان مفاجئ في التحكم بالبول أو البراز"
+    ],
+    "watch_out_signs_en": [
+      "Progressive numbness or weakness in arms/hands or difficulty with balance",
+      "New loss of bladder or bowel control"
+    ]
+  },
+  "Chicken pox": {
+    "disease_en": "Chickenpox (Varicella)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "العزل المنزلي بعيداً عن الحوامل وحديثي الولادة وضعاف المناعة حتى جفاف البثور",
+      "قص الأظافر وارتداء ملابس قطنية خفيفة وتجنب حك البثور",
+      "الإكثار من السوائل الباردة والأطعمة اللينة عند وجود تقرحات بالفم"
+    ],
+    "home_care_tips_en": [
+      "Isolate at home away from pregnant women, newborns, and immunocompromised contacts until blisters crust over",
+      "Keep fingernails trimmed, wear loose cotton clothes, and avoid scratching",
+      "Drink plenty of cool fluids and choose soft bland foods if mouth sores are present"
+    ],
+    "watch_out_signs_ar": [
+      "صعوبة في التنفس أو كحة شديدة أو تيبس بالرقبة مع نعاس غير معتاد",
+      "احمرار شديد وتقيح متزايد حول البثور مع عودة ارتفاع الحرارة"
+    ],
+    "watch_out_signs_en": [
+      "Difficulty breathing, severe cough, stiff neck, or unusual drowsiness",
+      "Spreading redness, warmth, or pus around blisters with returning fever"
+    ]
+  },
+  "Chronic cholestasis": {
+    "disease_en": "Chronic Cholestasis (Bile Flow Reduction)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الامتناع عن الوجبات الدسمة والمقلية والاعتماد على وجبات صغيرة خفيفة",
+      "استخدام مرطبات لطيفة غير معطرة وحمام ماء فاتر لتخفيف حكة الجلد",
+      "تجنب الكحول وأي أعشاب أو مسكنات دون إشراف طبيب الجهاز الهضمي"
+    ],
+    "home_care_tips_en": [
+      "Avoid fatty and fried foods; prefer small, light balanced meals",
+      "Use cool/lukewarm baths and fragrance-free moisturizers to soothe itching",
+      "Avoid alcohol and unprescribed supplements or painkillers"
+    ],
+    "watch_out_signs_ar": [
+      "ألم شديد في أعلى يمين البطن مصحوب بحمى وقشعريرة",
+      "نزيف غير معتاد أو ارتباك ذهني أو اصفرار سريع التفاقم"
+    ],
+    "watch_out_signs_en": [
+      "Severe upper right abdominal pain with high fever and chills",
+      "Unusual bleeding, mental confusion, or rapidly deepening jaundice"
+    ]
+  },
+  "Common Cold": {
+    "disease_en": "Common Cold (Viral Upper Respiratory Infection)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الحصول على راحة كافية وشرب سوائل دافئة مثل الأعشاب والماء بانتظام",
+      "استخدام محلول ملحي لغسيل الأنف أو استنشاق بخار دافئ لتخفيف الاحتقان",
+      "الغرغرة بماء دافئ وملح لتلطيف الحلق والالتزام بآداب السعال"
+    ],
+    "home_care_tips_en": [
+      "Get adequate rest and drink warm fluids regularly to stay hydrated",
+      "Use saline nasal rinse or gentle steam inhalation to ease congestion",
+      "Gargle with warm salt water for throat comfort and practice hand hygiene"
+    ],
+    "watch_out_signs_ar": [
+      "صعوبة في التنفس أو ألم في الصدر أو صفير مستمر",
+      "استمرار الحرارة المرتفعة أكثر من 3 أيام أو تحسن ثم انتكاس حاد"
+    ],
+    "watch_out_signs_en": [
+      "Shortness of breath, chest pain, or persistent wheezing",
+      "High fever lasting more than 3 days or worsening after initial improvement"
+    ]
+  },
+  "Dengue": {
+    "disease_en": "Dengue Fever",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة التامة في السرير والإكثار من السوائل ومحلول معالجة الجفاف",
+      "استخدام كمادات ماء فاتر على الجبهة والأطراف عند ارتفاع الحرارة",
+      "تجنب استخدام الأسبرين أو مضادات الالتهاب غير الستيرويدية نهائياً لخطر النزيف"
+    ],
+    "home_care_tips_en": [
+      "Maintain strict bed rest and hydrate aggressively with water and oral rehydration solution",
+      "Use lukewarm sponge/compresses on forehead and limbs for fever comfort",
+      "Strictly avoid aspirin and NSAIDs due to bleeding risk until evaluated"
+    ],
+    "watch_out_signs_ar": [
+      "ألم شديد بالبطن أو قيء مستمر أو نزيف من اللثة أو الأنف أو ظهور بقع جلدية",
+      "خمول شديد أو برودة الأطراف مع دوخة عند الوقوف"
+    ],
+    "watch_out_signs_en": [
+      "Severe abdominal pain, persistent vomiting, gum/nose bleeding, or skin bruising",
+      "Severe lethargy, cold clammy skin, or dizziness upon standing"
+    ]
+  },
+  "Diabetes ": {
+    "disease_en": "Diabetes Mellitus",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "قياس مستوى السكر في الدم بانتظام وتسجيل القراءات لعرضها على الطبيب",
+      "شرب الماء الكافي وتجنب السكريات البسيطة والعصائر المحلاة",
+      "الالتزام بوجبات متوازنة منتظمة وفحص القدمين يومياً للتأكد من سلامة الجلد"
+    ],
+    "home_care_tips_en": [
+      "Monitor and log blood glucose readings regularly for your physician visit",
+      "Drink plenty of water and avoid simple sugars or sweetened beverages",
+      "Eat balanced, regular meals and inspect feet daily for cuts or blisters"
+    ],
+    "watch_out_signs_ar": [
+      "قيء مستمر أو تنفس سريع عميق مع رائحة فاكهة أو خمول شديد",
+      "رجفة مفاجئة وتعرّق بارد وارتباك قد يشير لهبوط حاد في السكر"
+    ],
+    "watch_out_signs_en": [
+      "Persistent vomiting, rapid deep breathing, fruity breath, or severe drowsiness",
+      "Sudden shakiness, cold sweats, or confusion suggesting severe low blood sugar"
+    ]
+  },
+  "Dimorphic hemmorhoids(piles)": {
+    "disease_en": "Hemorrhoids (Piles)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الجلوس في حمام ماء دافئ (Sitz bath) لمدة 15 دقيقة مرتين يومياً",
+      "الإكثار من شرب الماء وتناول الأغذية الغنية بالألياف لتجنب الإمساك",
+      "تجنب الحزق الشديد أو الجلوس لفترات طويلة في دورة المياه"
+    ],
+    "home_care_tips_en": [
+      "Take a warm sitz bath for 15 minutes twice daily to soothe irritation",
+      "Drink plenty of water and eat high-fiber foods to prevent constipation",
+      "Avoid straining or prolonged sitting on the toilet"
+    ],
+    "watch_out_signs_ar": [
+      "نزيف شرجي غزير مستمر أو دوخة وشحوب شديد",
+      "ألم شرجي حاد مفاجئ مع كتلة صلبة متورمة أو ارتفاع في الحرارة"
+    ],
+    "watch_out_signs_en": [
+      "Heavy persistent rectal bleeding, dizziness, or faintness",
+      "Sudden severe anal pain with a hard swollen lump or fever"
+    ]
+  },
+  "Drug Reaction": {
+    "disease_en": "Adverse Drug Reaction",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "مراجعة الطبيب أو الصيدلي فوراً قبل تناول الجرعة التالية من الدواء المشتبه به",
+      "تصوير العبوة أو الاحتفاظ باسم الدواء لعرضه بدقة على الطبيب المختص",
+      "شرب الماء وتجنب وضع أي كريمات غير موصوفة على الطفح الجلدي"
+    ],
+    "home_care_tips_en": [
+      "Contact a physician promptly before taking the next dose of a suspected medication",
+      "Keep the medication packaging or photo of the exact name for clinical review",
+      "Stay hydrated and avoid applying unprescribed creams to the rash"
+    ],
+    "watch_out_signs_ar": [
+      "تورم الوجه أو الشفتين أو الحلق أو ضيق التنفس والبلع",
+      "تقرحات في الفم أو العينين أو تقشر مؤلم في الجلد أو حمى مرتفعة"
+    ],
+    "watch_out_signs_en": [
+      "Facial, lip, or tongue swelling, or trouble breathing/swallowing",
+      "Blistering/peeling skin, painful sores in mouth or eyes, or high fever"
+    ]
+  },
+  "Fungal infection": {
+    "disease_en": "Superficial Fungal Skin Infection",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "غسل المنطقة وتجفيفها برفق وتام خاصة بين الأصابع وثنايا الجلد",
+      "ارتداء ملابس وجوارب قطنية نظيفة وتغييرها يومياً وتجنب مشاركة المناشف",
+      "الحفاظ على تهوية المنطقة وتجنب الرطوبة المستمرة والحرارة العالية"
+    ],
+    "home_care_tips_en": [
+      "Keep the affected skin clean and thoroughly dry, especially in skin folds",
+      "Wear clean breathable cotton clothing/socks daily and do not share towels",
+      "Keep the area ventilated and minimize trapped moisture and sweat"
+    ],
+    "watch_out_signs_ar": [
+      "احمرار سريع الانتشار أو صديد أو ألم نابض متزايد مع حمى",
+      "ظهور العدوى لدى مريض سكري مع تورم أو تغير لون بالقدم"
+    ],
+    "watch_out_signs_en": [
+      "Rapidly spreading redness, pus drainage, warmth, or fever",
+      "Any spreading foot redness or swelling in a person with diabetes"
+    ]
+  },
+  "GERD": {
+    "disease_en": "Gastroesophageal Reflux Disease (GERD)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تجنب الاستلقاء لمدة 3 ساعات على الأقل بعد تناول الطعام",
+      "رفع رأس السرير بمقدار 15 سم أثناء النوم وتقسيم الطعام لوجبات صغيرة",
+      "تقليل الأطعمة الدهنية والحارة والقهوة والمشروبات الغازية والتدخين"
+    ],
+    "home_care_tips_en": [
+      "Stay upright for at least 3 hours after meals before lying down",
+      "Elevate the head of the bed slightly and eat smaller, more frequent meals",
+      "Limit fatty/spicy foods, caffeine, carbonated drinks, and smoking"
+    ],
+    "watch_out_signs_ar": [
+      "ألم ضاغط في الصدر يمتد للذراع أو الفك أو يصاحبه تعرق وضيق تنفس",
+      "صعوبة متزايدة في البلع أو قيء دموي أو براز أسود"
+    ],
+    "watch_out_signs_en": [
+      "Crushing chest pain radiating to arm/jaw or accompanied by sweating/shortness of breath",
+      "Progressive difficulty swallowing, vomiting blood, or black stools"
+    ]
+  },
+  "Gastroenteritis": {
+    "disease_en": "Acute Gastroenteritis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تعويض السوائل برشفات صغيرة متكررة من الماء ومحلول معالجة الجفاف",
+      "البدء بأطعمة خفيفة سهلة الهضم (أرز، موز، بطاطس مسلوقة، توست) عند تحسن الشهية",
+      "تجنب الألبان الدسمة والسكريات والكافيين والأطعمة المقلية مؤقتاً"
+    ],
+    "home_care_tips_en": [
+      "Rehydrate frequently with small sips of water and oral rehydration solution",
+      "Eat bland, gentle foods (rice, banana, boiled potato, toast) once tolerated",
+      "Temporarily avoid dairy, heavy fats, caffeine, and sugary drinks"
+    ],
+    "watch_out_signs_ar": [
+      "عدم القدرة على الاحتفاظ بأي سوائل لأكثر من 24 ساعة أو قلة التبول وجفاف الفم الشديد",
+      "وجود دم في البراز أو القيء أو ألم شديد متمركز بالبطن أو حمى مرتفعة"
+    ],
+    "watch_out_signs_en": [
+      "Inability to keep fluids down for 24 hours, very little urine, or severe dry mouth",
+      "Blood in stool or vomit, severe localized abdominal pain, or high fever"
+    ]
+  },
+  "Heart attack": {
+    "disease_en": "Acute Myocardial Infarction (Heart Attack)",
+    "is_emergency": true,
+    "home_care_tips_ar": [],
+    "home_care_tips_en": [],
+    "watch_out_signs_ar": [
+      "طوارئ طبية قصوى: التوجه فوراً لأقرب قسم طوارئ أو الاتصال بالإسعاف 123 وعدم القيادة بنفسك",
+      "لا تنتظر تحسن ألم الصدر أو ضيق التنفس في المنزل تحت أي ظرف"
+    ],
+    "watch_out_signs_en": [
+      "Immediate medical emergency: call 123 or go straight to the nearest ER — do not drive yourself",
+      "Do not delay emergency care or try home remedies for suspected cardiac chest pain"
+    ]
+  },
+  "Hepatitis B": {
+    "disease_en": "Hepatitis B",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة البدنية وتناول تغذية متوازنة خفيفة قليلة الدهون",
+      "تجنب الكحول وأي أدوية أو مسكنات أو أعشاب بدون استشارة طبيب الكبد",
+      "عدم مشاركة أدوات الحلاقة أو فرش الأسنان للوقاية من انتقال العدوى"
+    ],
+    "home_care_tips_en": [
+      "Get adequate rest and follow a balanced, low-fat diet",
+      "Avoid alcohol and all unprescribed medications or herbal products",
+      "Do not share razors, toothbrushes, or sharp personal items"
+    ],
+    "watch_out_signs_ar": [
+      "تشوش ذهني مفاجئ أو نعاس شديد أو قيء مستمر",
+      "نزيف غير معتاد أو تورم في البطن أو اصفرار سريع التفاقم"
+    ],
+    "watch_out_signs_en": [
+      "Sudden confusion, excessive drowsiness, or persistent vomiting",
+      "Unusual bleeding, abdominal swelling, or rapidly worsening jaundice"
+    ]
+  },
+  "Hepatitis C": {
+    "disease_en": "Hepatitis C",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الامتناع التام عن الكحول والحفاظ على وزن صحي ونظام غذائي متوازن",
+      "تجنب أي مسكنات أو مكملات بدون موافقة طبيب أمراض الكبد",
+      "عدم مشاركة الأدوات الشخصية الحادة والمتابعة لإجراء تحاليل وظائف الكبد"
+    ],
+    "home_care_tips_en": [
+      "Strictly avoid alcohol and maintain a balanced, healthy diet",
+      "Consult a hepatologist before taking any pain relievers or supplements",
+      "Avoid sharing sharp personal items and arrange specialist liver lab follow-up"
+    ],
+    "watch_out_signs_ar": [
+      "قيء دموي أو براز أسود داكن أو تورم البطن والقدمين",
+      "ارتباك ذهني أو تغير مفاجئ في الوعي"
+    ],
+    "watch_out_signs_en": [
+      "Vomiting blood, black stools, or swelling in abdomen and legs",
+      "Mental confusion or sudden changes in alertness"
+    ]
+  },
+  "Hepatitis D": {
+    "disease_en": "Hepatitis D",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة الكافية وتجنب المجهود البدني الشاق والوجبات الدهنية",
+      "الامتناع التام عن الكحول والأدوية غير الموصوفة طبياً",
+      "الالتزام بالمتابعة الدقيقة مع استشاري الجهاز الهضمي والكبد"
+    ],
+    "home_care_tips_en": [
+      "Prioritize rest and avoid heavy exertion and fatty meals",
+      "Strictly avoid alcohol and unprescribed drugs or herbs",
+      "Schedule close follow-up with a gastroenterologist or hepatologist"
+    ],
+    "watch_out_signs_ar": [
+      "نعاس شديد مفاجئ أو اضطراب في التركيز أو قيء متكرر",
+      "نزيف من الأنف أو اللثة أو ألم شديد أعلى البطن"
+    ],
+    "watch_out_signs_en": [
+      "Sudden drowsiness, disorientation, or persistent vomiting",
+      "Easy bleeding from gums/nose or severe upper abdominal pain"
+    ]
+  },
+  "Hepatitis E": {
+    "disease_en": "Hepatitis E",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "غسل اليدين جيداً بالماء والصابون والالتزام بنظافة الطعام ومياه الشرب",
+      "الراحة وتناول سوائل كافية ووجبات خفيفة قليلة الدهون",
+      "تجنب أي أدوية غير ضرورية ترهق الكبد لحين تقييم الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Wash hands thoroughly with soap and water and ensure clean drinking water/food",
+      "Rest well and maintain hydration with small, low-fat meals",
+      "Avoid unnecessary over-the-counter drugs until evaluated by a doctor"
+    ],
+    "watch_out_signs_ar": [
+      "علامات الجفاف أو القيء المستمر (خاصة لدى الحوامل مما يتطلب تقييماً عاجلاً)",
+      "تشوش ذهني أو اصفرار متزايد بسرعة أو نزيف"
+    ],
+    "watch_out_signs_en": [
+      "Persistent vomiting or dehydration (urgent obstetric/medical care needed if pregnant)",
+      "Confusion, rapidly deepening jaundice, or unusual bleeding"
+    ]
+  },
+  "Hypertension ": {
+    "disease_en": "Hypertension (High Blood Pressure)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الجلوس في هدوء والراحة لمدة 10-15 دقيقة ثم إعادة قياس ضغط الدم بطريقة صحيحة",
+      "تقليل الملح والمخللات والأطعمة المالحة وشرب الماء باعتدال",
+      "تجنب التوتر والمنبهات مثل القهوة الزائدة ومشروبات الطاقة والتدخين"
+    ],
+    "home_care_tips_en": [
+      "Sit quietly and rest for 10-15 minutes before rechecking blood pressure accurately",
+      "Reduce dietary salt, pickles, and processed foods while maintaining hydration",
+      "Avoid stress, excessive caffeine, energy drinks, and smoking"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع حاد في الضغط (مثل ≥ 180/120) مع صداع شديد أو زغللة في العين",
+      "ألم في الصدر أو ضيق في التنفس أو تنميل وضعف بأحد جانبي الجسم"
+    ],
+    "watch_out_signs_en": [
+      "Severely elevated blood pressure (≥180/120) with severe headache or vision changes",
+      "Chest pain, shortness of breath, or sudden weakness/numbness on one side"
+    ]
+  },
+  "Hyperthyroidism": {
+    "disease_en": "Hyperthyroidism (Overactive Thyroid)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تجنب الكافيين والمنبهات وتناول وجبات مغذية متوازنة",
+      "البقاء في بيئة معتدلة الحرارة وتجنب المجهود البدني الزائد",
+      "الابتعاد عن المكملات المحتوية على اليود أو الأعشاب المنشطة لحين استشارة طبيب الغدد"
+    ],
+    "home_care_tips_en": [
+      "Avoid caffeine and stimulants and eat regular nutritious meals",
+      "Stay in a cool, comfortable environment and avoid intense exertion",
+      "Avoid iodine-rich supplements or stimulant herbs until seen by an endocrinologist"
+    ],
+    "watch_out_signs_ar": [
+      "تسارع شديد غير منتظم بضربات القلب مع حمى مرتفعة وهياج أو تشوش ذهني",
+      "ضيق في التنفس أو تورم بالقدمين"
+    ],
+    "watch_out_signs_en": [
+      "Very rapid or irregular heartbeat with high fever, agitation, or confusion",
+      "Shortness of breath or leg swelling"
+    ]
+  },
+  "Hypoglycemia": {
+    "disease_en": "Acute Hypoglycemia (Dangerously Low Blood Sugar)",
+    "is_emergency": true,
+    "home_care_tips_ar": [],
+    "home_care_tips_en": [],
+    "watch_out_signs_ar": [
+      "طوارئ طبية فورية: في حال فقدان أو تغير الوعي يُمنع إعطاء أي سوائل أو طعام بالفم ويجب الاتصال بالإسعاف 123 فوراً",
+      "التوجه الفوري لأقرب طوارئ إذا استمر الارتباك أو التشنجات أو الدوار الشديد"
+    ],
+    "watch_out_signs_en": [
+      "Immediate emergency: if unconscious or unable to swallow safely, do NOT give food/drink by mouth and call 123 immediately",
+      "Go straight to the nearest ER for confusion, seizures, or persistent severe dizziness"
+    ]
+  },
+  "Hypothyroidism": {
+    "disease_en": "Hypothyroidism (Underactive Thyroid)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "النوم لساعات منتظمة وتناول وجبات غنية بالألياف وشرب الماء لتجنب الإمساك",
+      "تدفئة الجسم جيداً وممارسة المشي الخفيف حسب القدرة",
+      "الالتزام بمواعيد تحاليل الغدة الدرقية والطبيب المختص بانتظام"
+    ],
+    "home_care_tips_en": [
+      "Keep a consistent sleep schedule and eat fiber-rich foods with plenty of water for constipation",
+      "Stay comfortably warm and engage in light walking as tolerated",
+      "Follow up regularly for thyroid lab tests and specialist assessment"
+    ],
+    "watch_out_signs_ar": [
+      "خمول شديد متزايد أو انخفاض حرارة الجسم أو بطء شديد في التنفس",
+      "تورم مفاجئ بالوجه أو الساقين مع تباطؤ شديد بضربات القلب"
+    ],
+    "watch_out_signs_en": [
+      "Extreme drowsiness, low body temperature, or slow shallow breathing",
+      "Rapid facial/leg swelling or marked slowing of heart rate"
+    ]
+  },
+  "Impetigo": {
+    "disease_en": "Impetigo (Bacterial Skin Infection)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "غسل المنطقة برفق بالماء النظيف والصابون اللطيف وتجنب حك القشور",
+      "غسل اليدين بعد لمس المنطقة وتخصيص منشفة وملابس منفصلة للمريض",
+      "تجنب الاحتكاك المباشر بالآخرين في المدرسة أو المنزل لحين تقييم الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Wash the sores gently with clean water and mild soap without picking crusts",
+      "Wash hands after contact and keep towels, bedding, and clothes separate",
+      "Avoid close skin-to-skin contact until evaluated and treated by a doctor"
+    ],
+    "watch_out_signs_ar": [
+      "احمرار وألم متزايد بسرعة حول التقرحات أو ارتفاع في درجة الحرارة",
+      "تورم حول العينين أو تغير لون البول ليصبح داكناً"
+    ],
+    "watch_out_signs_en": [
+      "Rapidly spreading redness, pain, swelling, or fever",
+      "Swelling around the eyes or dark/tea-colored urine"
+    ]
+  },
+  "Jaundice": {
+    "disease_en": "Jaundice (Hyperbilirubinemia)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة التامة وشرب كميات كافية من الماء النقي والعصائر الطبيعية المخففة",
+      "تجنب الأطعمة الدسمة والمقلية والامتناع عن أي أدوية أو أعشاب دون استشارة طبية",
+      "مراقبة لون البول والبراز وتسجيل أي حكة جلدية أو ألم لعرضها على الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Rest well and maintain good hydration with clean water",
+      "Avoid greasy/fried foods and take no unprescribed medications or herbs",
+      "Note changes in urine/stool color or abdominal pain for urgent medical review"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع حرارة مع قشعريرة وألم حاد في أعلى يمين البطن",
+      "نعاس مفاجئ أو تشوش ذهني أو قيء مستمر أو نزيف"
+    ],
+    "watch_out_signs_en": [
+      "High fever with chills and severe upper-right abdominal pain",
+      "Sudden drowsiness, confusion, intractable vomiting, or bleeding"
+    ]
+  },
+  "Malaria": {
+    "disease_en": "Malaria",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة التامة وتناول السوائل ومحلول الإرواء الفموي بانتظام",
+      "استخدام كمادات ماء فاتر أثناء نوبات الحمى ومراقبة درجة الحرارة",
+      "التوجه العاجل لإجراء فحص الدم التشخيصي وتلقي التقييم الطبي المتخصص"
+    ],
+    "home_care_tips_en": [
+      "Maintain strict rest and frequent hydration with water and oral rehydration fluids",
+      "Apply lukewarm compresses during fever episodes and track temperature",
+      "Seek prompt diagnostic blood testing and specialist physician evaluation"
+    ],
+    "watch_out_signs_ar": [
+      "تشوش ذهني أو تشنجات أو صعوبة في التنفس أو إغماء",
+      "قيء مستمر أو اصفرار بالعينين أو بول داكن جداً أو قلة البول"
+    ],
+    "watch_out_signs_en": [
+      "Confusion, seizures, difficulty breathing, or fainting",
+      "Persistent vomiting, yellowing eyes, very dark urine, or reduced urination"
+    ]
+  },
+  "Migraine": {
+    "disease_en": "Migraine Headache",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الاستلقاء في غرفة هادئة ومظلمة بعيداً عن الضوضاء والأضواء الساطعة",
+      "وضع كمادة باردة على الجبهة أو مؤخرة الرقبة",
+      "شرب كوب ماء وتجنب تفويت الوجبات أو قلة النوم"
+    ],
+    "home_care_tips_en": [
+      "Rest in a quiet, dark room away from bright lights and loud noises",
+      "Apply a cool compress to your forehead or the back of your neck",
+      "Sip water to stay hydrated and maintain regular meal and sleep times"
+    ],
+    "watch_out_signs_ar": [
+      "صداع انفجاري مفاجئ هو الأسوأ في حياتك أو مصحوب بحمى وتيبس بالرقبة",
+      "ضعف أو تنميل في طرف أو صعوبة في الكلام أو فقدان رؤية مفاجئ"
+    ],
+    "watch_out_signs_en": [
+      "Sudden 'thunderclap' worst headache ever, or fever with a stiff neck",
+      "Sudden limb weakness/numbness, speech difficulty, or acute vision loss"
+    ]
+  },
+  "Osteoarthristis": {
+    "disease_en": "Osteoarthritis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تخفيف الحمل عن المفصل أثناء نوبات الألم وتجنب صعود السلالم بكثرة مؤقتاً",
+      "استخدام كمادات دافئة لتقليل التيبس أو باردة عند وجود تورم بسيط",
+      "ارتداء أحذية مريحة داعمة وممارسة تمارين خفيفة لتقوية العضلات حول المفصل"
+    ],
+    "home_care_tips_en": [
+      "Reduce heavy load on the joint during flare-ups and limit excessive stair climbing",
+      "Use warm compresses for stiffness or cold packs if mildly swollen",
+      "Wear cushioned supportive footwear and maintain gentle low-impact mobility"
+    ],
+    "watch_out_signs_ar": [
+      "سخونة واحمرار وتورم مفاجئ حاد في المفصل مع حمى",
+      "انغلاق المفصل أو عدم القدرة على تحمل وزن الجسم نهائياً"
+    ],
+    "watch_out_signs_en": [
+      "Sudden hot, red, severely swollen joint with fever",
+      "Joint locking or sudden complete inability to bear weight"
+    ]
+  },
+  "Paralysis (brain hemorrhage)": {
+    "disease_en": "Acute Stroke / Intracranial Hemorrhage",
+    "is_emergency": true,
+    "home_care_tips_ar": [],
+    "home_care_tips_en": [],
+    "watch_out_signs_ar": [
+      "طوارئ عصبية حرجة: الاتصال بالإسعاف 123 أو نقل المريض فوراً لأقرب وحدة سكتة دماغية وطوارئ",
+      "عدم إعطاء المريض أي طعام أو شراب أو أدوية بالفم لحين التقييم الطارئ"
+    ],
+    "watch_out_signs_en": [
+      "Critical stroke emergency: call 123 or transport immediately to the nearest ER/stroke unit",
+      "Do not give anything by mouth (food, water, or aspirin) prior to emergency evaluation"
+    ]
+  },
+  "Peptic ulcer diseae": {
+    "disease_en": "Peptic Ulcer Disease",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تجنب الأطعمة الحارة والحمضية والمقلية والقهوة على معدة فارغة",
+      "الامتناع التام عن التدخين وعن مسكنات الألم المضادة للالتهاب (مثل البروفين والأسبرين) لحين استشارة الطبيب",
+      "تناول وجبات صغيرة منتظمة خفيفة وشرب الماء باعتدال"
+    ],
+    "home_care_tips_en": [
+      "Avoid spicy, acidic, fried foods and coffee on an empty stomach",
+      "Avoid smoking and NSAID painkillers (like ibuprofen/aspirin) until reviewed by a doctor",
+      "Eat small, regular, bland meals"
+    ],
+    "watch_out_signs_ar": [
+      "قيء دموي أو قيء يشبه تفل القهوة أو براز أسود قاتم",
+      "ألم بطن حاد مفاجئ لا يُحتمل مع تحجر البطن أو إغماء"
+    ],
+    "watch_out_signs_en": [
+      "Vomiting blood or coffee-ground material, or black tarry stools",
+      "Sudden agonizing abdominal pain with a rigid abdomen or fainting"
+    ]
+  },
+  "Pneumonia": {
+    "disease_en": "Pneumonia",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة التامة في المنزل وشرب السوائل الدافئة باستمرار لتسهيل طرد البلغم",
+      "النوم مع رفع الرأس والكتفين قليلاً ومراقبة درجة الحرارة والتنفس",
+      "الابتعاد التام عن التدخين والهواء الملوث لحين العرض العاجل على طبيب الصدرية"
+    ],
+    "home_care_tips_en": [
+      "Get complete rest and drink warm fluids regularly to keep mucus thin",
+      "Rest with head and shoulders slightly elevated while monitoring fever and breathing",
+      "Avoid all tobacco smoke and arrange prompt pulmonology/medical evaluation"
+    ],
+    "watch_out_signs_ar": [
+      "ضيق شديد في التنفس أو تنفس سريع أو ازرقاق الشفتين",
+      "ألم حاد بالصدر مع التنفس أو دوخة وتشوش ذهني"
+    ],
+    "watch_out_signs_en": [
+      "Severe shortness of breath, rapid breathing, or bluish lips/nailbeds",
+      "Sharp chest pain when breathing, dizziness, or new confusion"
+    ]
+  },
+  "Psoriasis": {
+    "disease_en": "Psoriasis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "ترطيب البشرة يومياً بمرطبات سميكة خالية من العطور مباشرة بعد الاستحمام الفاتر",
+      "تجنب الماء الساخن جداً والصابون القاسي وحك القشور الجلدية",
+      "تقليل التوتر النفسي وارتداء ملابس قطنية ناعمة لا تحتك بالجلد"
+    ],
+    "home_care_tips_en": [
+      "Moisturize skin generously with thick fragrance-free ointments right after lukewarm bathing",
+      "Avoid very hot showers, harsh soaps, and picking or scratching plaques",
+      "Manage stress and wear soft, breathable cotton clothing"
+    ],
+    "watch_out_signs_ar": [
+      "انتشار سريع للطفح والاحمرار على معظم الجسم مع حمى أو قشعريرة",
+      "تورم وألم في المفاصل أو ظهور بثور صديدية على الجلد"
+    ],
+    "watch_out_signs_en": [
+      "Widespread fiery redness covering large body areas with fever or chills",
+      "Painful swollen joints or pus-filled bumps on the skin"
+    ]
+  },
+  "Tuberculosis": {
+    "disease_en": "Tuberculosis (Suspected TB)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "ارتداء كمامة طبية في الأماكن المغلقة وتغطية الفم بمنديل عند السعال",
+      "فتح النوافذ للتهوية الجيدة وضوء الشمس والابتعاد عن كبار السن والأطفال حتى الفحص",
+      "الاهتمام بالتغذية المتوازنة والتوجه الفوري لمستشفى الصدر للتقييم الطبي الدقيق"
+    ],
+    "home_care_tips_en": [
+      "Wear a mask around others indoors and cover coughs/sneezes with disposable tissues",
+      "Maximize room ventilation and sunlight, and limit close contact with children/elderly pending evaluation",
+      "Eat nutritious meals and visit a chest clinic promptly for formal testing"
+    ],
+    "watch_out_signs_ar": [
+      "سعال مصحوب بكمية ملحوظة من الدم أو ضيق حاد في التنفس",
+      "ألم شديد بالصدر أو صداع مستمر مع تيبس بالرقبة أو ارتباك"
+    ],
+    "watch_out_signs_en": [
+      "Coughing up noticeable amounts of blood or severe shortness of breath",
+      "Severe chest pain, persistent headache with stiff neck, or confusion"
+    ]
+  },
+  "Typhoid": {
+    "disease_en": "Typhoid Fever",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة وشرب السوائل النقية ومحلول معالجة الجفاف بانتظام",
+      "تناول وجبات خفيفة مسلوقة ومطهوة جيداً وتجنب الأطعمة المكشوفة والنيئة",
+      "غسل اليدين بالماء والصابون باستمرار وعدم تحضير الطعام للآخرين لحين تقييم الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Rest and stay hydrated with clean water and oral rehydration fluids",
+      "Eat soft, thoroughly cooked bland foods and avoid raw or street food",
+      "Wash hands frequently with soap and avoid preparing food for others until evaluated"
+    ],
+    "watch_out_signs_ar": [
+      "ألم بطن حاد مفاجئ أو انتفاخ شديد مع تصلب البطن",
+      "براز دموي أو هذيان وارتباك أو هبوط مفاجئ بالدورة الدموية"
+    ],
+    "watch_out_signs_en": [
+      "Sudden severe abdominal pain, marked bloating, or rigid abdomen",
+      "Bloody stools, delirium/confusion, or sudden weakness and fainting"
+    ]
+  },
+  "Urinary tract infection": {
+    "disease_en": "Urinary Tract Infection (UTI)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الإكثار من شرب الماء على مدار اليوم لتخفيف تركيز البول وطرد البكتيريا",
+      "عدم حبس البول وتفريغ المثانة فور الحاجة ووضع كمادة دافئة أسفل البطن",
+      "تجنب القهوة والمشروبات الغازية والأطعمة الحارة مؤقتاً لحين مراجعة الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Drink plenty of water throughout the day to help flush bacteria",
+      "Empty the bladder promptly when needed and apply a warm heating pad to the lower abdomen",
+      "Temporarily avoid caffeine, carbonated beverages, and spicy foods until evaluated"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع درجة الحرارة مع قشعريرة أو ألم في الظهر والخاصرة",
+      "غثيان وقيء مستمر أو وجود دم واضح في البول"
+    ],
+    "watch_out_signs_en": [
+      "Fever with chills or pain in the back or flank (side)",
+      "Persistent nausea/vomiting or visible blood in urine"
+    ]
+  },
+  "Varicose veins": {
+    "disease_en": "Varicose Veins",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "رفع الساقين فوق مستوى القلب لمدة 15-20 دقيقة عدة مرات يومياً",
+      "تجنب الوقوف أو الجلوس ثابتاً لفترات طويلة والمشي بانتظام لتحفيز الدورة الدموية",
+      "تجنب ارتداء الملابس الضيقة حول الخصر والساقين أو الكعب العالي لفترات طويلة"
+    ],
+    "home_care_tips_en": [
+      "Elevate your legs above heart level for 15-20 minutes several times daily",
+      "Avoid prolonged motionless standing or sitting and take short walking breaks",
+      "Avoid tight clothing around the waist/legs and prolonged high heels"
+    ],
+    "watch_out_signs_ar": [
+      "تورم مفاجئ مع احمرار وسخونة وألم في ساق واحدة أو قرحة مفتوحة نازفة",
+      "ضيق مفاجئ في التنفس أو ألم بالصدر"
+    ],
+    "watch_out_signs_en": [
+      "Sudden painful swelling, warmth, and redness in one leg, or bleeding skin ulcer",
+      "Sudden shortness of breath or chest pain"
+    ]
+  },
+  "hepatitis A": {
+    "disease_en": "Hepatitis A",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الراحة المنزلية وشرب سوائل كافية (ماء، شوربة خفيفة، عصائر طبيعية مخففة)",
+      "تناول وجبات صغيرة متفرقة قليلة الدسم عند الشعور بالغثيان",
+      "غسل اليدين جيداً بالماء والصابون وتجنب تحضير الطعام للآخرين خلال المرض"
+    ],
+    "home_care_tips_en": [
+      "Rest at home and stay hydrated with water, clear broths, and diluted juices",
+      "Eat small, frequent, low-fat meals if nausea reduces appetite",
+      "Wash hands carefully with soap and water and do not prepare food for others while ill"
+    ],
+    "watch_out_signs_ar": [
+      "قيء مستمر يمنع شرب السوائل أو علامات جفاف شديد",
+      "نعاس غير معتاد أو ارتباك ذهني أو نزيف غير طبيعي"
+    ],
+    "watch_out_signs_en": [
+      "Persistent vomiting preventing fluid intake or severe dehydration",
+      "Unusual drowsiness, confusion, or abnormal bleeding"
+    ]
+  },
+  "Irritable Bowel Syndrome": {
+    "disease_en": "Irritable Bowel Syndrome (IBS)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تناول وجبات منتظمة صغيرة والمضغ الجيد وتقليل الأطعمة المسببة للغازات والبقوليات الثقيلة",
+      "شرب الماء الكافي وتهدئة التوتر مع ممارسة المشي الخفيف يومياً",
+      "استخدام كمادة دافئة على البطن لتخفيف التقلصات المؤقتة"
+    ],
+    "home_care_tips_en": [
+      "Eat smaller regular meals, chew thoroughly, and limit gas-forming or heavy fried foods",
+      "Drink plenty of water, manage daily stress, and walk gently",
+      "Place a warm compress on the abdomen to ease cramping discomfort"
+    ],
+    "watch_out_signs_ar": [
+      "وجود دم في البراز أو فقدان وزن غير مبرر أو ألم يوقظك من النوم ليلاً",
+      "حمى مستمرة أو فقر دم شديد أو ظهور الأعراض لأول مرة بعد سن الخمسين"
+    ],
+    "watch_out_signs_en": [
+      "Blood in the stool, unintentional weight loss, or pain waking you from sleep",
+      "Persistent fever, severe anemia, or new onset after age 50"
+    ]
+  },
+  "Acute Sinusitis": {
+    "disease_en": "Acute Sinusitis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "استنشاق بخار الماء الدافئ وغسل الأنف بمحلول ملحي طبي لتفريغ الجيوب",
+      "وضع كمادات دافئة على الجبهة والخدين وشرب السوائل الدافئة بكثرة",
+      "الابتعاد عن الدخان والغبار وتجنب إجهاد الجيوب مع رفع الرأس أثناء النوم"
+    ],
+    "home_care_tips_en": [
+      "Inhale warm steam and irrigate nasal passages gently with saline solution",
+      "Apply warm compresses over forehead/cheeks and drink plenty of warm fluids",
+      "Avoid smoke/dust triggers and sleep with your head slightly elevated"
+    ],
+    "watch_out_signs_ar": [
+      "تورم أو احمرار حول العينين أو ازدواج الرؤية",
+      "صداع حاد متزايد أو حمى مرتفعة أو تيبس في الرقبة"
+    ],
+    "watch_out_signs_en": [
+      "Swelling or redness around the eyes or double/blurred vision",
+      "Severe worsening headache, high fever, or stiff neck"
+    ]
+  },
+  "Acute Tonsillitis & Pharyngitis": {
+    "disease_en": "Acute Tonsillitis & Pharyngitis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الغرغرة بالماء الدافئ والملح عدة مرات يومياً لتخفيف ألم الحلق",
+      "شرب السوائل الدافئة أو الباردة اللطيفة وتناول الأطعمة اللينة السهلة البلع",
+      "الراحة الصوتية والبدنية وتجنب المأكولات الحارة أو الجافة الخشنة"
+    ],
+    "home_care_tips_en": [
+      "Gargle with warm salt water several times a day to soothe throat soreness",
+      "Drink soothing warm or cool liquids and eat soft, easy-to-swallow foods",
+      "Rest your voice and body and avoid spicy or scratchy dry foods"
+    ],
+    "watch_out_signs_ar": [
+      "صعوبة شديدة في التنفس أو البلع أو سيلان اللعاب أو صعوبة فتح الفم",
+      "ألم شديد في جانب واحد من الحلق مع ارتفاع الحرارة"
+    ],
+    "watch_out_signs_en": [
+      "Difficulty breathing, inability to swallow fluids/drooling, or trouble opening mouth",
+      "Severe one-sided throat pain with persistent high fever"
+    ]
+  },
+  "Iron Deficiency Anemia": {
+    "disease_en": "Iron Deficiency Anemia",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "التركيز على غذاء متوازن غني بالحديد (اللحوم، الكبدة، البقوليات، السبانخ) مع فيتامين C",
+      "تجنب شرب الشاي والقهوة مع الوجبات مباشرة لأنها تقلل امتصاص الحديد",
+      "النهوض ببطء لتجنب الدوخة لحين عمل صورة الدم والالتزام بخطة الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Focus on balanced iron-rich foods paired with vitamin C sources",
+      "Avoid drinking tea or coffee right with meals as they hinder iron absorption",
+      "Stand up slowly to prevent lightheadedness and consult a doctor for blood labs"
+    ],
+    "watch_out_signs_ar": [
+      "ألم في الصدر أو ضيق تنفس أثناء الراحة أو إغماء متكرر",
+      "خفقان شديد بالقلب أو نزيف واضح أو براز أسود"
+    ],
+    "watch_out_signs_en": [
+      "Chest pain, shortness of breath at rest, or fainting episodes",
+      "Severe palpitations, active bleeding, or black tarry stools"
+    ]
+  },
+  "Renal Colic & Kidney Stones": {
+    "disease_en": "Renal Colic & Kidney Stones",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "شرب كميات كافية من الماء النقي على مدار اليوم إذا لم يوجد قيء مستمر",
+      "وضع كمادة دافئة على منطقة الخاصرة والظهر لتخفيف التقلصات العضلية",
+      "تقليل الملح والبروتينات الحيوانية الثقيلة والمشروبات الغازية لحين الفحص بالموجات"
+    ],
+    "home_care_tips_en": [
+      "Sip adequate clean water throughout the day if able to keep fluids down",
+      "Apply a warm compress to the flank/back area to ease muscular spasm",
+      "Reduce excess salt, heavy animal protein, and sodas pending ultrasound/urology review"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع درجة الحرارة مع رعشة وقشعريرة بالتزامن مع ألم الكلى",
+      "انقطاع البول تماماً أو قيء مستمر لا يسمح بشرب الماء أو ألم غير محتمل"
+    ],
+    "watch_out_signs_en": [
+      "High fever with chills or shaking alongside flank pain",
+      "Complete inability to urinate, intractable vomiting, or unbearable pain"
+    ]
+  },
+  "Acute Gastritis": {
+    "disease_en": "Acute Gastritis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تناول وجبات صغيرة خفيفة مسلوقة وتجنب التوابل والحمضيات والمقليات",
+      "الامتناع عن القهوة والشاي الثقيل والتدخين والمسكنات المهيجة للمعدة",
+      "تجنب الاستلقاء مباشرة بعد الطعام والحفاظ على ترطيب الجسم بالماء"
+    ],
+    "home_care_tips_en": [
+      "Eat small, bland, gentle meals and avoid spices, citrus, and fried dishes",
+      "Avoid coffee, strong tea, smoking, and stomach-irritating NSAIDs",
+      "Stay upright after eating and sip water regularly"
+    ],
+    "watch_out_signs_ar": [
+      "قيء دموي أو أسود اللون أو براز أسود قاتم",
+      "ألم بطني حاد مفاجئ مع دوخة وشحوب أو إغماء"
+    ],
+    "watch_out_signs_en": [
+      "Vomiting blood or dark coffee-ground material, or black stools",
+      "Sudden severe abdominal pain accompanied by dizziness or fainting"
+    ]
+  },
+  "Otitis Media": {
+    "disease_en": "Acute Otitis Media (Middle Ear Infection)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "وضع كمادة دافئة جافة برفق على الأذن الخارجية لتخفيف الألم",
+      "إبقاء الرأس مرفوعاً قليلاً أثناء النوم لتقليل الضغط داخل الأذن",
+      "عدم وضع أي قطرات أو زيوت أو أعواد قطنية داخل قناة الأذن قبل فحص الطبيب"
+    ],
+    "home_care_tips_en": [
+      "Hold a warm dry compress gently against the outer ear for comfort",
+      "Sleep with head slightly elevated to ease middle ear pressure",
+      "Never insert cotton swabs, oils, or unprescribed drops inside the ear canal before medical exam"
+    ],
+    "watch_out_signs_ar": [
+      "تورم أو احمرار مؤلم خلف الأذن أو خروج صديد أو دم من الأذن",
+      "دوار شديد أو تيبس بالرقبة أو ضعف مفاجئ بعضلات الوجه أو حمى مرتفعة"
+    ],
+    "watch_out_signs_en": [
+      "Painful redness/swelling behind the ear or pus/bloody ear discharge",
+      "Severe dizziness, stiff neck, facial droop, or persistent high fever"
+    ]
+  },
+  "Conjunctivitis": {
+    "disease_en": "Conjunctivitis (Pink Eye)",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تنظيف جفون العين برفق بقطنة مبللة بماء معقم أو دافئ من الزاوية الداخلية للخارج",
+      "التوقف الفوري عن ارتداء العدسات اللاصقة وعدم فرك العين باليدين",
+      "غسل اليدين باستمرار وتخصيص مناشف ووسائد منفصلة لعدم نشر العدوى"
+    ],
+    "home_care_tips_en": [
+      "Gently wipe eye discharge with clean sterile damp cotton from inner to outer corner",
+      "Stop wearing contact lenses immediately and avoid rubbing your eyes",
+      "Wash hands often and use separate towels/pillowcases to prevent spreading"
+    ],
+    "watch_out_signs_ar": [
+      "ألم شديد داخل العين أو حساسية مفرطة للضوء أو تشوش/تراجع في الرؤية",
+      "تورم شديد حول العين أو إفرازات صديدية غزيرة مستمرة"
+    ],
+    "watch_out_signs_en": [
+      "Severe deep eye pain, intense light sensitivity, or blurred/decreased vision",
+      "Severe swelling around the eye or profuse persistent pus discharge"
+    ]
+  },
+  "Sciatica & Lumbar Disc": {
+    "disease_en": "Sciatica & Lumbar Disc Radiculopathy",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "تجنب الراحة السريرية الطويلة والحفاظ على حركة خفيفة تدريجية بدون حمل أوزان",
+      "وضع كمادات باردة أول 48 ساعة ثم كمادات دافئة على أسفل الظهر لتخفيف الشد العضلي",
+      "الجلوس على كرسي داعم مع وضع وسادة صغيرة خلف أسفل الظهر وتجنب الانحناء المفاجئ"
+    ],
+    "home_care_tips_en": [
+      "Avoid prolonged strict bed rest; keep gentle light walking without heavy lifting",
+      "Use cold packs for the first 48 hours then warm compresses on the lower back",
+      "Sit with lumbar support and avoid sudden twisting or forward bending"
+    ],
+    "watch_out_signs_ar": [
+      "فقدان مفاجئ في التحكم بالبول أو البراز أو تنميل في منطقة السرج (حول الفخذين والمقعدة)",
+      "ضعف مفاجئ متزايد في القدم أو الساق (سقوط القدم)"
+    ],
+    "watch_out_signs_en": [
+      "Sudden loss of bladder/bowel control or numbness in the groin/saddle area",
+      "Sudden or progressive leg/foot weakness (foot drop)"
+    ]
+  },
+  "Gout": {
+    "disease_en": "Acute Gout Attack",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "إراحة المفصل المصاب ورفعه قليلاً مع عمل كمادات باردة بلطف لتهدئة التورم",
+      "شرب كميات وفيرة من الماء النقي للمساعدة في التخلص من حمض اليوريك",
+      "تجنب اللحوم الحمراء والكبدة والجمبري والمشروبات المحلاة بالفركتوز والكحول"
+    ],
+    "home_care_tips_en": [
+      "Rest and elevate the painful joint gently, using cool compresses for swelling",
+      "Drink plenty of clean water to help uric acid clearance",
+      "Avoid red meats, organ meats, shellfish, high-fructose drinks, and alcohol"
+    ],
+    "watch_out_signs_ar": [
+      "ارتفاع في درجة الحرارة أو قشعريرة مع اشتباه عدوى داخل المفصل",
+      "انتشار الألم والتورم لعدة مفاصل مع صعوبة شديدة في الحركة"
+    ],
+    "watch_out_signs_en": [
+      "Fever or shaking chills alongside a hot swollen joint (rule out septic arthritis)",
+      "Spreading intense swelling across multiple joints preventing movement"
+    ]
+  },
+  "Heat Exhaustion": {
+    "disease_en": "Heat Exhaustion",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "الانتقال فوراً لمكان بارد مظلل أو مكيف وفك الملابس الزائدة الضيقة",
+      "شرب رشفات بطيئة من الماء البارد أو محلول الإرواء الفموي إذا كان الشخص واعياً تماماً",
+      "تبريد الجسم بمسحه بماء بارد ووضع كمادات باردة على الرقبة والإبطين وتشغيل مروحة"
+    ],
+    "home_care_tips_en": [
+      "Move immediately into shade or air conditioning and loosen excess tight clothing",
+      "Sip cool water or oral rehydration solution slowly if fully alert",
+      "Cool skin with wet cloths, cold packs at neck/armpits, and airflow"
+    ],
+    "watch_out_signs_ar": [
+      "تغير في الوعي أو هذيان أو تشنجات أو توقف العرق مع سخونة الجلد الشديدة (ضربة شمس)",
+      "قيء متكرر يمنع شرب السوائل أو إغماء"
+    ],
+    "watch_out_signs_en": [
+      "Confusion, delirium, seizures, or hot dry skin (signs of heatstroke — call 123)",
+      "Repeated vomiting preventing fluid intake or fainting"
+    ]
+  },
+  "Food Poisoning": {
+    "disease_en": "Acute Food Poisoning",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "التركيز على تعويض السوائل والأملاح برشفات متكررة من الماء ومحلول معالجة الجفاف",
+      "تأجيل الأكل الصلب بضع ساعات ثم البدء بأطعمة خفيفة لطيفة كالموز والأرز المسلوق",
+      "الراحة وتجنب منتجات الألبان والكافيين والأطعمة الدسمة والمقلية لحين التعافي"
+    ],
+    "home_care_tips_en": [
+      "Prioritize fluid and electrolyte replacement with frequent sips of oral rehydration solution",
+      "Rest the stomach briefly, then reintroduce bland foods like bananas and boiled rice",
+      "Avoid dairy, caffeine, greasy foods, and alcohol until fully recovered"
+    ],
+    "watch_out_signs_ar": [
+      "علامات الجفاف الشديد (عطش حاد، قلة التبول، دوخة عند الوقوف) أو قيء مستمر",
+      "براز دموي أو حمى تتجاوز 38.5 مئوية أو أعراض عصبية مثل ازدواج الرؤية"
+    ],
+    "watch_out_signs_en": [
+      "Signs of severe dehydration (minimal urine, dizziness) or inability to keep fluids down",
+      "Bloody diarrhea, high fever (>38.5°C), or neurological signs like blurred/double vision"
+    ]
+  },
+  "Anxiety & Panic Attack": {
+    "disease_en": "Acute Anxiety & Panic Episode",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "ممارسة التنفس البطيء العميق: شهيق هادئ 4 ثوانٍ ثم زفير بطيء 6 ثوانٍ في مكان هادئ",
+      "التركيز على المحيط الملموس (تسمية 5 أشياء تراها و4 تلمسها) لتهدئة التوتر الحاد",
+      "تجنب القهوة ومشروبات الطاقة وشرب كوب ماء بارد ببطء والجلوس في وضع مريح"
+    ],
+    "home_care_tips_en": [
+      "Practice slow paced breathing: inhale gently for 4 seconds and exhale slowly for 6 seconds",
+      "Use grounding (name 5 things you see, 4 things you feel) in a calm quiet spot",
+      "Avoid caffeine and energy drinks, sip cool water slowly, and sit comfortably"
+    ],
+    "watch_out_signs_ar": [
+      "ألم صدر حقيقي ضاغط يمتد للذراع أو الفك أو إغماء (يجب استبعاد السبب القلبي أولاً)",
+      "أي أفكار لإيذاء النفس أو فقدان السيطرة الشديد (تستدعي التقييم الطبي والدعم الفوري)"
+    ],
+    "watch_out_signs_en": [
+      "Crushing chest pain radiating to arm/jaw or fainting (must rule out cardiac emergencies first)",
+      "Any thoughts of self-harm or severe distress requiring immediate medical support"
+    ]
+  },
+  "Acute Bronchitis": {
+    "disease_en": "Acute Bronchitis",
+    "is_emergency": false,
+    "home_care_tips_ar": [
+      "شرب كميات وافرة من السوائل الدافئة للمساعدة في إذابة وتخفيف البلغم",
+      "استنشاق بخار الماء الدافئ وتجنب التعرض للتدخين والأتربة والهواء البارد المباشر",
+      "الحصول على راحة كافية والنوم مع رفع الرأس قليلاً لتقليل نوبات السعال الليلي"
+    ],
+    "home_care_tips_en": [
+      "Drink plenty of warm fluids to help thin chest mucus",
+      "Use gentle steam/humidified air and avoid tobacco smoke, dust, and cold drafts",
+      "Get adequate rest and elevate your head slightly at night to ease coughing"
+    ],
+    "watch_out_signs_ar": [
+      "ضيق متزايد في التنفس أو ألم حاد بالصدر أو صفير شديد",
+      "سعال مصحوب بدم أو استمرار الحمى المرتفعة لأكثر من 3 أيام"
+    ],
+    "watch_out_signs_en": [
+      "Worsening shortness of breath, sharp chest pain, or severe wheezing",
+      "Coughing up blood or persistent high fever lasting beyond 3 days"
+    ]
+  }
+}

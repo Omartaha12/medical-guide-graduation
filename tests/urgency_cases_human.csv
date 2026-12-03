@@ -1,0 +1,36 @@
+case_id,complaint_text,language,expected_urgency,clinical_condition,notes
+1,عندي شوية حبوب وبثور خفيفة في وشي,ar,Normal,Acne vulgaris,Mild localized non-purulent pimples
+2,طفح جلدي بسيط وهرش خفيف في ايدي بقاله يومين,ar,Normal,Mild contact dermatitis,Mild skin itching without infection or systemic signs
+3,عندي حموضة خفيفة بعد الاكل بتتحسن لما بشرب مية,ar,Normal,Mild postprandial GERD,Transient mild heartburn without dysphagia or red flags
+4,حاسس بدوخة بسيطة لما بقوم فجأة من السرير,ar,Normal,Orthostatic dizziness,Mild postural dizziness without syncope
+5,الم خفيف في اسفل الظهر بعد يوم شغل طويل,ar,Normal,Mechanical lower back strain,Mild occupational strain without neurological deficits
+6,رقبتي واجعاني شوية من النوم غلط,ar,Normal,Cervical muscle spasm,Mild muscle stiffness
+7,عندي قشرة في راسي والجلد متقشر شوية,ar,Normal,Seborrheic dermatitis / dandruff,Mild scalp flakes
+8,وجع خفيف في ركبتي لما بمشي مسافة طويلة,ar,Normal,Mild knee strain / early OA,Exertional knee ache without effusion
+9,احتقان خفيف في مناخيري وعطس مع الجو البارد,ar,Normal,Allergic rhinitis / mild common cold,Mild nasal symptoms
+10,I have mild joint stiffness in my hands in the morning,en,Normal,Mild morning stiffness,Resolves quickly without swelling
+11,وجع شديد ومفاجئ في الجنب اليمين ومسمع في العانة والمغص مش بيهدى,ar,Important,Renal Colic (Nephrolithiasis),P1 fix: flank pain radiating to groin
+12,Severe right flank pain radiating to groin and lower pelvis,en,Important,Renal Colic (Nephrolithiasis),P1 fix: flank pain radiating to groin
+13,طفح جلدي منتشر ومليان صديد وبثور متقيحة وبتوجع جدا,ar,Important,Bacterial Skin Infection / Impetigo,P1 fix: pus-filled purulent skin rash
+14,Pus-filled purulent skin rash spreading across both arms,en,Important,Bacterial Skin Infection / Folliculitis,P1 fix: pus-filled purulent skin rash
+15,نزول وزن سريع جدا وبشرب مية كتير وعطشان طول الوقت ومش بشبع,ar,Important,New-onset Diabetes Mellitus / Metabolic Risk,P1 fix: rapid weight loss and excessive thirst
+16,Rapid unexplained weight loss accompanied by excessive thirst and polyuria,en,Important,New-onset Diabetes Mellitus / Metabolic Risk,P1 fix: rapid weight loss and excessive thirst
+17,سخونية شديدة مستمرة بقالها 4 ايام مع رعشة ومش بتنزل بالخافض,ar,Important,Persistent high fever (Adult),Prolonged febrile illness requiring physician workup
+18,اصفرار ملحوظ في بياض العين والجلد مع بول غامق زي الشاي,ar,Important,Acute Jaundice / Hepatitis,Hepatic dysfunction requiring urgent workup
+19,الم متزايد في اسفل البطن ناحية اليمين مع غثيان وحرارة خفيفة,ar,Important,Suspected Appendicitis,Right lower quadrant pain requiring prompt surgical eval
+20,كحة شديدة متواصلة وصعوبة في النفس بتزيد مع المجهود,ar,Important,Acute Bronchitis / Asthma exacerbation,Respiratory compromise requiring clinical evaluation
+21,الم شديد وضغط كابس على صدري مع عرق بارد وتنميل في دراعي الشمال,ar,Emergency,Acute Myocardial Infarction,Classic cardiac red flag
+22,Severe crushing retrosternal chest pain radiating to left jaw and arm,en,Emergency,Acute Myocardial Infarction,Classic acute coronary syndrome
+23,شفايفي وارمة ووشي منفوخ وحلقي بيقفل ومش قادر اتنفس خالص,ar,Emergency,Anaphylactic Shock,Airway compromise / severe allergy
+24,Sudden loss of consciousness fell to the floor and not responding,en,Emergency,Syncope / Coma / Cardiac arrest,Complete unresponsiveness
+25,ضعف مفاجئ في جانب كامل من جسمي ومش قادر احرك دراعي ولساني تقل,ar,Emergency,Acute Ischemic Stroke / CVA,Unilateral weakness with dysarthria
+26,صداع انفجاري مفاجئ شديد جدا اسوا صداع في حياتي كأن راسي بتنفجر,ar,Emergency,Subarachnoid Hemorrhage (SAH),Thunderclap explosive headache
+27,سعال شديد ومستمر مع بصاق دموي وخروج دم صريح من الفم,ar,Emergency,Massive Hemoptysis,Airway/pulmonary hemorrhage
+28,بستفرغ دم لونه اسود زي القهوة مع دوخة شديدة وهبوط حاد,ar,Emergency,Acute Upper GI Bleeding,Hematemesis / coffee-ground emesis
+29,الم شديد جدا لا يحتمل في البطن والبطن متحجرة ومشدودة زي اللوح الخشب,ar,Emergency,Acute Peritonitis / Perforated Viscus,Rigid abdomen
+30,Severe uncontrolled arterial bleeding from a deep wound that will not stop,en,Emergency,Hemorrhagic Shock,Severe external hemorrhage
+31,عندي كحة ورشح بس مفيش الم في الصدر خالص ولا ضيق تنفس,ar,Normal,Common cold with negated red flags,Negation: no chest pain or dyspnea
+32,I have an upset stomach but absolutely no vomiting blood and no black stools,en,Normal,Mild dyspepsia with negated bleeding,Negation: no GI bleed
+33,صداع خفيف مع ارهاق بس بدون تشنجات وبدون فقدان للوعي,ar,Normal,Tension headache with negated emergency,Negation: no seizures or coma
+34,I twisted my ankle walking but there is no severe bleeding and no open wound,en,Normal,Mild ankle sprain,Negation: no open injury or severe bleed
+35,لساني فيه قرحة صغيرة من سناني بس مش تقيل في الكلام ومش معوج,ar,Normal,Aphthous ulcer with negated stroke signs,Negation: no slurred speech or facial droop

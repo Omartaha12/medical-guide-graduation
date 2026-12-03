@@ -1,0 +1,50 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+.coverage
+coverage/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Node.js & Frontend build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Logs & temporary runtimes
+feedback.csv
+*.log
+.streamlit/
+scratch/
+
+# OS & Editor files
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+.idea/
+
+# Databases & patient upload directories (Strict zero-disk patient privacy)
+medical_guide.db
+backend/medical_guide.db
+backend/uploads/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files & API secrets (NEVER commit)
+.env
+backend/.env
+*.env.local
+
+# External downloaded datasets (re-fetched via ETL scripts)
+data/raw/external/

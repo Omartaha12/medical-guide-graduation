@@ -1,0 +1,23 @@
+specialty,specialty_ar,notes
+Cardiology,أمراض القلب والأوعية الدموية,Covers hypertension heart disease chest pain
+Dentistry,طب وجراحة الأسنان,Covers toothache dental cavities oral bleeding
+Dermatology,الأمراض الجلدية والتناسلية,Covers acne fungal infection psoriasis skin rash
+ENT,الأنف والأذن والحنجرة,Covers ear pain sinus issues tonsillitis vertigo
+Emergency Medicine,طب الطوارئ والحالات الحرجة,Priority for life-threat red flags and urgent ER cases
+Endocrinology,الغدد الصماء والسكري,Covers diabetes thyroid disorders metabolic symptoms
+Gastroenterology,أمراض الجهاز الهضمي والكبد,Covers peptic ulcer GERD hepatitis jaundice
+General Practice,ممارس عام / طب أسرة,Covers common cold mild viral infection general malaise
+General Surgery,الجراحة العامة,Covers hernia acute appendicitis abdominal masses
+Internal Medicine,الأمراض الباطنية العامة,Default clinical specialty for multi-system conditions
+Nephrology,أمراض وزراعة الكلى,Covers chronic kidney disease renal impairment
+Neurology,المخ والأعصاب,Covers migraine paralysis stroke neuropathy seizures
+Obstetrics & Gynecology,النساء والتوليد,Covers pregnancy women health pelvic conditions
+Oncology,علاج الأورام,Covers abnormal weight loss tumors oncology referrals
+Ophthalmology,طب وجراحة العيون,Covers vision changes eye infections cataracts
+Orthopedics,جراحة العظام والمفاصل,Covers osteoarthritis arthritis joint pain fractures
+Pediatrics,طب الأطفال وحديثي الولادة,Dedicated for infants children and toddler complaints
+Psychiatry,الطب النفسي وعلاج الإدمان,Out-of-scope conditions mental health depression
+Pulmonology,الأمراض الصدرية والجهاز التنفسي,Covers bronchial asthma pneumonia chronic cough
+Rheumatology,أمراض الروماتيزم والمناعة,Covers systemic lupus autoimmune joint inflammation
+Urology,جراحة المسالك البولية والتناسلية,Covers urinary tract infections kidney stones bladder issues
+Vascular Surgery,جراحة الأوعية الدموية,Covers varicose veins peripheral vascular swelling

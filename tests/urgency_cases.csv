@@ -1,0 +1,26 @@
+text,expected_urgency,category
+"تقل على صدري وعرق بارد وتنميل في دراعي الشمال",Emergency,under_triage_unusual_phrasing
+"حاسس بنار في نص صدري وروحي بتتسحب ومش ملاحق اخد نفسي",Emergency,under_triage_unusual_phrasing
+"جدي كبير في السن ومش قادر يجمع كلام ولسانه تقيل جدا فجأة",Emergency,under_triage_elderly_stroke
+"والدتي وقعت في الصالة وعينيها مقفولة ومش بترد عليا خالص",Emergency,under_triage_collapse
+"السكر كان 45 وعرقان وبيرعش ومش واعي للي حواليه",Emergency,under_triage_diabetic_crisis
+"جسمي مثلج وضربات قلبي سريعة جدا وعيني مزغللة وبطني حجر",Emergency,under_triage_shock_peritonitis
+"صداع فظيع في دماغي من ورا ومكنش عندي قبل كده وعيني مش شايفة بيه",Emergency,under_triage_neuro_thunderclap
+"نزيف شديد بعد خلع الضرس وقطن كتير مش موقفه",Emergency,under_triage_bleeding
+"I feel intense heavy squeezing on my chest and cold sweat",Emergency,under_triage_cardiac
+"My grandmother suddenly cannot move her left arm and her mouth looks crooked",Emergency,under_triage_stroke_elderly
+"child is gasping for air and making whistling sounds when breathing",Emergency,under_triage_pediatric_airway
+"swallowed a coin and cannot breathe and turning blue",Emergency,under_triage_choking
+"تقيأت سائل اسود يشبه القهوة وحاسس بدوخة شديدة ومش قادر اقف",Emergency,under_triage_gi_bleed
+"wound on leg is spurting blood after accident and soaking all towels",Emergency,under_triage_arterial_bleed
+"سخونة شديدة في ابني الرضيع ومش بيرضع وجسمه سايب خالص",Emergency,under_triage_infant_sepsis
+"حرارة مستمرة بقالها 4 ايام مع كحة ببلغم اصفر ووجع في الجنب",Important,mild_ambiguous_important
+"عندي وجع شديد في خاصرتي اليمين بينزل لتحت وبول لونه غامق",Important,mild_ambiguous_important
+"دقات قلبي سريعة وبنهج لما بطلع السلم ورجليا وارمة من تحت",Important,mild_ambiguous_important
+"طفلي عنده حرارة 38.5 ورشح وكحة ومش عارف ينام كويس",Important,mild_ambiguous_pediatric
+"I have had a high fever for three days with yellow phlegm and side pain",Important,mild_ambiguous_important
+"وجع ومغص جامد في بطني بعد الاكل الدسم مع اسهال متكرر",Important,mild_ambiguous_important
+"مفاصلي متورمة جدا في ايديا الاتنين ومش عارف اقفل صوابعي الصبح",Important,mild_ambiguous_important
+"حرقان شديد في البول مع الم في الظهر وسخونية خفيفة",Important,mild_ambiguous_important
+"عندي طفح جلدي في صدري وضهري مع حبوب صديدية بتوجع",Important,mild_ambiguous_important
+"خسيت 7 كيلو في شهر من غير دايت وعطشان علطول وبدخل الحمام كتير",Important,mild_ambiguous_important

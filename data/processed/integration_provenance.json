@@ -1,0 +1,396 @@
+{
+  "source_counts": {
+    "dhivyeshrk_extensive": 2551,
+    "existing_baseline": 2209,
+    "ddxplus": 1096,
+    "dux_symptom_text": 270
+  },
+  "total_unique_rows": 6126,
+  "per_disease_source": {
+    "(vertigo) Paroymsal  Positional Vertigo": {
+      "total": 137,
+      "existing_baseline": 33,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 100,
+      "dux_symptom_text": 4
+    },
+    "AIDS": {
+      "total": 139,
+      "existing_baseline": 19,
+      "ddxplus": 120,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 0
+    },
+    "Acne": {
+      "total": 28,
+      "existing_baseline": 20,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 7,
+      "dux_symptom_text": 1
+    },
+    "Acute Bronchitis": {
+      "total": 199,
+      "existing_baseline": 48,
+      "ddxplus": 50,
+      "dhivyeshrk_extensive": 101,
+      "dux_symptom_text": 0
+    },
+    "Acute Gastritis": {
+      "total": 171,
+      "existing_baseline": 51,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 120,
+      "dux_symptom_text": 0
+    },
+    "Acute Sinusitis": {
+      "total": 230,
+      "existing_baseline": 44,
+      "ddxplus": 66,
+      "dhivyeshrk_extensive": 119,
+      "dux_symptom_text": 1
+    },
+    "Acute Tonsillitis & Pharyngitis": {
+      "total": 64,
+      "existing_baseline": 48,
+      "ddxplus": 9,
+      "dhivyeshrk_extensive": 7,
+      "dux_symptom_text": 0
+    },
+    "Alcoholic hepatitis": {
+      "total": 95,
+      "existing_baseline": 39,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 55,
+      "dux_symptom_text": 1
+    },
+    "Allergy": {
+      "total": 173,
+      "existing_baseline": 19,
+      "ddxplus": 120,
+      "dhivyeshrk_extensive": 23,
+      "dux_symptom_text": 11
+    },
+    "Anxiety & Panic Attack": {
+      "total": 281,
+      "existing_baseline": 46,
+      "ddxplus": 120,
+      "dhivyeshrk_extensive": 115,
+      "dux_symptom_text": 0
+    },
+    "Arthritis": {
+      "total": 58,
+      "existing_baseline": 30,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 27,
+      "dux_symptom_text": 1
+    },
+    "Bronchial Asthma": {
+      "total": 126,
+      "existing_baseline": 28,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 94,
+      "dux_symptom_text": 4
+    },
+    "Cervical spondylosis": {
+      "total": 59,
+      "existing_baseline": 22,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 24,
+      "dux_symptom_text": 13
+    },
+    "Chicken pox": {
+      "total": 70,
+      "existing_baseline": 55,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 6,
+      "dux_symptom_text": 9
+    },
+    "Chronic cholestasis": {
+      "total": 51,
+      "existing_baseline": 48,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 3
+    },
+    "Common Cold": {
+      "total": 308,
+      "existing_baseline": 57,
+      "ddxplus": 120,
+      "dhivyeshrk_extensive": 115,
+      "dux_symptom_text": 16
+    },
+    "Conjunctivitis": {
+      "total": 130,
+      "existing_baseline": 18,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 112,
+      "dux_symptom_text": 0
+    },
+    "Dengue": {
+      "total": 78,
+      "existing_baseline": 55,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 23
+    },
+    "Diabetes ": {
+      "total": 57,
+      "existing_baseline": 49,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 8
+    },
+    "Dimorphic hemmorhoids(piles)": {
+      "total": 81,
+      "existing_baseline": 26,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 55,
+      "dux_symptom_text": 0
+    },
+    "Drug Reaction": {
+      "total": 144,
+      "existing_baseline": 25,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 117,
+      "dux_symptom_text": 2
+    },
+    "Food Poisoning": {
+      "total": 81,
+      "existing_baseline": 49,
+      "ddxplus": 31,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 1
+    },
+    "Fungal infection": {
+      "total": 26,
+      "existing_baseline": 16,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 9,
+      "dux_symptom_text": 1
+    },
+    "GERD": {
+      "total": 218,
+      "existing_baseline": 48,
+      "ddxplus": 118,
+      "dhivyeshrk_extensive": 48,
+      "dux_symptom_text": 4
+    },
+    "Gastroenteritis": {
+      "total": 145,
+      "existing_baseline": 24,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 120,
+      "dux_symptom_text": 1
+    },
+    "Gout": {
+      "total": 48,
+      "existing_baseline": 41,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 7,
+      "dux_symptom_text": 0
+    },
+    "Heart attack": {
+      "total": 261,
+      "existing_baseline": 21,
+      "ddxplus": 119,
+      "dhivyeshrk_extensive": 118,
+      "dux_symptom_text": 3
+    },
+    "Heat Exhaustion": {
+      "total": 117,
+      "existing_baseline": 53,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 63,
+      "dux_symptom_text": 1
+    },
+    "Hepatitis B": {
+      "total": 51,
+      "existing_baseline": 47,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 4
+    },
+    "Hepatitis C": {
+      "total": 33,
+      "existing_baseline": 31,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 2
+    },
+    "Hepatitis D": {
+      "total": 50,
+      "existing_baseline": 49,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 1
+    },
+    "Hepatitis E": {
+      "total": 59,
+      "existing_baseline": 55,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 4
+    },
+    "Hypertension ": {
+      "total": 48,
+      "existing_baseline": 30,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 18,
+      "dux_symptom_text": 0
+    },
+    "Hyperthyroidism": {
+      "total": 67,
+      "existing_baseline": 52,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 9,
+      "dux_symptom_text": 6
+    },
+    "Hypoglycemia": {
+      "total": 180,
+      "existing_baseline": 52,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 120,
+      "dux_symptom_text": 8
+    },
+    "Hypothyroidism": {
+      "total": 64,
+      "existing_baseline": 55,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 4,
+      "dux_symptom_text": 5
+    },
+    "Impetigo": {
+      "total": 39,
+      "existing_baseline": 27,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 12,
+      "dux_symptom_text": 0
+    },
+    "Iron Deficiency Anemia": {
+      "total": 188,
+      "existing_baseline": 52,
+      "ddxplus": 84,
+      "dhivyeshrk_extensive": 51,
+      "dux_symptom_text": 1
+    },
+    "Irritable Bowel Syndrome": {
+      "total": 121,
+      "existing_baseline": 54,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 67,
+      "dux_symptom_text": 0
+    },
+    "Jaundice": {
+      "total": 58,
+      "existing_baseline": 49,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 9
+    },
+    "Malaria": {
+      "total": 84,
+      "existing_baseline": 52,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 2,
+      "dux_symptom_text": 30
+    },
+    "Migraine": {
+      "total": 102,
+      "existing_baseline": 50,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 33,
+      "dux_symptom_text": 19
+    },
+    "Osteoarthristis": {
+      "total": 77,
+      "existing_baseline": 31,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 46,
+      "dux_symptom_text": 0
+    },
+    "Otitis Media": {
+      "total": 147,
+      "existing_baseline": 34,
+      "ddxplus": 8,
+      "dhivyeshrk_extensive": 105,
+      "dux_symptom_text": 0
+    },
+    "Paralysis (brain hemorrhage)": {
+      "total": 142,
+      "existing_baseline": 22,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 120,
+      "dux_symptom_text": 0
+    },
+    "Peptic ulcer diseae": {
+      "total": 130,
+      "existing_baseline": 32,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 97,
+      "dux_symptom_text": 1
+    },
+    "Pneumonia": {
+      "total": 317,
+      "existing_baseline": 56,
+      "ddxplus": 120,
+      "dhivyeshrk_extensive": 120,
+      "dux_symptom_text": 21
+    },
+    "Psoriasis": {
+      "total": 47,
+      "existing_baseline": 38,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 7,
+      "dux_symptom_text": 2
+    },
+    "Renal Colic & Kidney Stones": {
+      "total": 105,
+      "existing_baseline": 51,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 54,
+      "dux_symptom_text": 0
+    },
+    "Sciatica & Lumbar Disc": {
+      "total": 52,
+      "existing_baseline": 42,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 10,
+      "dux_symptom_text": 0
+    },
+    "Tuberculosis": {
+      "total": 70,
+      "existing_baseline": 51,
+      "ddxplus": 11,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 8
+    },
+    "Typhoid": {
+      "total": 89,
+      "existing_baseline": 57,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 32
+    },
+    "Urinary tract infection": {
+      "total": 121,
+      "existing_baseline": 15,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 104,
+      "dux_symptom_text": 2
+    },
+    "Varicose veins": {
+      "total": 66,
+      "existing_baseline": 50,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 10,
+      "dux_symptom_text": 6
+    },
+    "hepatitis A": {
+      "total": 44,
+      "existing_baseline": 43,
+      "ddxplus": 0,
+      "dhivyeshrk_extensive": 0,
+      "dux_symptom_text": 1
+    }
+  }
+}
