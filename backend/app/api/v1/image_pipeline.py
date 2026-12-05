@@ -8,13 +8,56 @@ from sqlalchemy.orm import Session
 from backend.app.core.database import get_db
 from backend.app.models.entities import User, ImageAnalysis
 from backend.app.services.auth_service import get_current_user_optional, get_current_user
-from backend.app.schemas.image_pipeline import ImageUploadResponse, ImageAnalysisOut
+from backend.app.schemas.image_pipeline import ImageUploadResponse, ImageAnalysisOut, RadiologyResult
 from backend.app.services.image_pipeline.pipeline_service import ImagePipelineService
 from backend.app.services.image_pipeline.sample_generator import generate_sample_image
+from backend.app.services.radiology.orchestrator import radiology_orchestrator
 
 router = APIRouter(prefix="/images", tags=["Medical Image Analysis Pipeline"])
 
 MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB limit
+ALLOWED_IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff")
+
+
+async def _read_and_validate_upload(file: UploadFile) -> bytes:
+    """Validates extension, byte size (<10MB), and PIL image integrity strictly in memory."""
+    ext = os.path.splitext(file.filename or "")[1].lower()
+    if ext not in ALLOWED_IMAGE_EXTENSIONS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"صيغة الملف '{ext}' غير مدعومة. الصيغ المدعومة هي: JPG, JPEG, PNG, WEBP, BMP, TIFF / Unsupported image format '{ext}'."
+        )
+
+    try:
+        contents = await file.read(MAX_IMAGE_SIZE_BYTES + 1024)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"خطأ في قراءة ملف الصورة / Error reading file: {exc}"
+        )
+
+    if len(contents) > MAX_IMAGE_SIZE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail="حجم الملف يتجاوز الحد الأقصى المسموح به (10 ميجابايت). يرجى اختيار صورة أصغر / File size exceeds maximum limit of 10MB."
+        )
+
+    if len(contents) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="الملف فارغ، يرجى رفع صورة صالحة / File is empty, please upload a valid image."
+        )
+
+    try:
+        with Image.open(io.BytesIO(contents)) as test_img:
+            test_img.verify()
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="ملف الصورة تالف أو غير صالح للقراءة / Invalid or corrupt image file."
+        )
+
+    return contents
 
 
 @router.post("/analyze", response_model=ImageUploadResponse, status_code=status.HTTP_201_CREATED)
@@ -30,59 +73,39 @@ async def analyze_medical_image(
     Processed strictly in-memory (io.BytesIO) to protect patient privacy and confidential health data.
     Zero disk storage of raw patient images.
     """
-    # 1. Validate extension
-    allowed_exts = [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff"]
-    ext = os.path.splitext(file.filename or "")[1].lower()
-    if ext not in allowed_exts:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"صيغة الملف '{ext}' غير مدعومة. الصيغ المدعومة هي: JPG, JPEG, PNG, WEBP, BMP, TIFF / Unsupported image format '{ext}'."
-        )
+    contents = await _read_and_validate_upload(file)
 
-    # 2. Read bytes and validate size (<10MB)
-    try:
-        contents = await file.read(MAX_IMAGE_SIZE_BYTES + 1024)
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"خطأ في قراءة ملف الصورة / Error reading file: {str(e)}"
-        )
-
-    if len(contents) > MAX_IMAGE_SIZE_BYTES:
-        raise HTTPException(
-            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-            detail="حجم الملف يتجاوز الحد الأقصى المسموح به (10 ميجابايت). يرجى اختيار صورة أصغر / File size exceeds maximum limit of 10MB."
-        )
-
-    if len(contents) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="الملف فارغ، يرجى رفع صورة صالحة / File is empty, please upload a valid image."
-        )
-
-    # 3. Guard against corrupt or spoofed non-image files
-    try:
-        with Image.open(io.BytesIO(contents)) as test_img:
-            test_img.verify()
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="ملف الصورة تالف أو غير صالح للقراءة / Invalid or corrupt image file."
-        )
-
-    # 4. Execute two-stage pipeline strictly in-memory (zero disk writing)
     try:
         service = ImagePipelineService(db)
-        result = service.process_uploaded_image(
+        return service.process_uploaded_image(
             image_input=io.BytesIO(contents),
             original_filename=file.filename or "medical_image.jpg",
             patient=patient
         )
-        return result
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Image analysis pipeline error: {str(e)}"
+        )
+
+
+@router.post("/radiology/analyze", response_model=RadiologyResult, status_code=status.HTTP_200_OK)
+async def analyze_radiology_scan(
+    file: UploadFile = File(...),
+    patient: User = Depends(get_current_user),
+):
+    """
+    Direct OOP Multi-Modality Radiology Endpoint (Flutter & Mobile Ready):
+    Routes scan strictly in-memory via RadiologyOrchestrator -> (chest_xray, brain_mri, bone_xray, unsupported)
+    and returns strongly-typed RadiologyResult JSON with Grad-CAM base64 overlay & interim guidance.
+    """
+    contents = await _read_and_validate_upload(file)
+    try:
+        return radiology_orchestrator.analyze(io.BytesIO(contents))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Radiology pipeline error: {exc}",
         )
 
 

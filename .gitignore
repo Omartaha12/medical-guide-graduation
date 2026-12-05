@@ -29,7 +29,8 @@ scratch/
 Thumbs.db
 .DS_Store
 desktop.ini
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # Databases & patient upload directories (Strict zero-disk patient privacy)

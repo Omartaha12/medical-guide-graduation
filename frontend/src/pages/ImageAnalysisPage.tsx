@@ -266,16 +266,40 @@ export default function ImageAnalysisPage() {
     const mod = analysisResult?.modality;
     const s2 = analysisResult?.stage2_result || {};
 
-    if (mod === 'Medical_Scan' && s2.status === 'screened_chest_xray') {
+    const isScreenedScan = mod === 'Medical_Scan' && (
+      s2.status === 'screened_chest_xray' ||
+      s2.status === 'screened_brain_mri' ||
+      s2.status === 'screened_bone_xray'
+    );
+    if (isScreenedScan) {
       const hasSignals = Array.isArray(s2.detected_indicators) && s2.detected_indicators.length > 0;
+      const scanTitles: Record<string, { ar: string; en: string; cleanAr: string; cleanEn: string }> = {
+        screened_chest_xray: {
+          ar: 'مؤشرات إشعاعية تستدعي تقييم استشاري الأشعة والصدر',
+          en: 'Chest X-Ray Screening Indicators Flagged',
+          cleanAr: 'فحص أشعة الصدر الاسترشادي (لا توجد عتامة حادة ظاهرة)',
+          cleanEn: 'Chest X-Ray Screened (No Acute Opacity Flagged)',
+        },
+        screened_brain_mri: {
+          ar: 'مؤشرات تباين في الرنين تستدعي تقييم استشاري المخ والأعصاب',
+          en: 'Brain MRI Structural Contrast Indicators Flagged',
+          cleanAr: 'فحص الرنين المغناطيسي المبدئي (تباين هيكلي منخفض)',
+          cleanEn: 'Brain MRI Screened (No Marked Asymmetry Flagged)',
+        },
+        screened_bone_xray: {
+          ar: 'مؤشرات قشرية أو عظمية تستدعي تقييم استشاري العظام',
+          en: 'Bone X-Ray Cortical/Density Indicators Flagged',
+          cleanAr: 'فحص أشعة العظام المبدئي (لا توجد علامة قشرية حادة ظاهرة)',
+          cleanEn: 'Bone X-Ray Screened (Orthopedic Review Advised)',
+        },
+      };
+      const titles = scanTitles[s2.status] || scanTitles.screened_chest_xray;
       return {
         category: hasSignals ? 'needs_followup' : 'chest_xray_screened',
-        title: lang === 'ar'
-          ? (hasSignals ? 'مؤشرات إشعاعية تستدعي تقييم استشاري الأشعة والصدر' : 'فحص أشعة الصدر الاسترشادي (لا توجد عتامة حادة ظاهرة)')
-          : (hasSignals ? 'Chest X-Ray Screening Indicators Flagged' : 'Chest X-Ray Screened (No Acute Opacity Flagged)'),
+        title: lang === 'ar' ? (hasSignals ? titles.ar : titles.cleanAr) : (hasSignals ? titles.en : titles.cleanEn),
         description: lang === 'ar'
-          ? (s2.screening_summary_ar || 'فحص استرشادي لأشعة الصدر — يتطلب مراجعة استشاري الأشعة.')
-          : (s2.screening_summary_en || 'Automated Chest X-Ray screening completed — formal radiologist review mandatory.'),
+          ? (s2.screening_summary_ar || 'فحص إشعاعي استرشادي — يتطلب مراجعة استشاري الأشعة.')
+          : (s2.screening_summary_en || 'Automated radiology screening completed — formal radiologist review mandatory.'),
         badgeBg: hasSignals ? 'bg-amber-50 text-amber-900 border-amber-200' : 'bg-teal-50 text-teal-800 border-teal-200',
         borderClass: hasSignals ? 'border-s-4 border-s-amber-600 border-slate-200/90' : 'border-s-4 border-s-teal-700 border-slate-200/90',
         icon: hasSignals ? <AlertCircle size={18} className="text-amber-600 shrink-0" /> : <Activity size={18} className="text-teal-700 shrink-0" />
@@ -374,7 +398,11 @@ export default function ImageAnalysisPage() {
 
   const statusInfo = analysisResult ? getOverallStatus() : null;
   const specialtyInfo = getSpecialtyDetails();
-  const isScreenedChestXRay = analysisResult?.modality === 'Medical_Scan' && analysisResult.stage2_result?.status === 'screened_chest_xray';
+  const isScreenedChestXRay =
+    analysisResult?.modality === 'Medical_Scan' &&
+    ['screened_chest_xray', 'screened_brain_mri', 'screened_bone_xray'].includes(
+      analysisResult.stage2_result?.status || ''
+    );
   const gradcamUrl = analysisResult?.stage2_result?.gradcam_overlay_base64 as string | undefined;
 
   return (
@@ -682,9 +710,25 @@ export default function ImageAnalysisPage() {
                         {/* Stage 1 Router Pill for Radiology */}
                         {analysisResult.stage2_result?.stage1_router && (
                           <span className="px-2 py-0.5 rounded font-mono text-[10.5px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                            {lang === 'ar'
-                              ? `المرحلة 1: ${analysisResult.stage2_result.stage1_router.decision === 'chest_xray' ? 'أشعة صدر' : 'مرفوضة آلياً'}`
-                              : `Stage 1: ${analysisResult.stage2_result.stage1_router.decision === 'chest_xray' ? 'Chest X-Ray' : 'Blocked (Unsupported)'}`}
+                            {(() => {
+                              const dec = analysisResult.stage2_result.stage1_router.decision;
+                              if (lang === 'ar') {
+                                return dec === 'chest_xray'
+                                  ? 'المرحلة 1: أشعة صدر'
+                                  : dec === 'brain_mri'
+                                  ? 'المرحلة 1: رنين مخ'
+                                  : dec === 'bone_xray'
+                                  ? 'المرحلة 1: أشعة عظام'
+                                  : 'المرحلة 1: مرفوضة آلياً';
+                              }
+                              return dec === 'chest_xray'
+                                ? 'Stage 1: Chest X-Ray'
+                                : dec === 'brain_mri'
+                                ? 'Stage 1: Brain MRI'
+                                : dec === 'bone_xray'
+                                ? 'Stage 1: Bone X-Ray'
+                                : 'Stage 1: Blocked (Unsupported)';
+                            })()}
                           </span>
                         )}
                       </div>

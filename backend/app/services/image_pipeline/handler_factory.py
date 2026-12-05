@@ -3,8 +3,8 @@ import numpy as np
 from backend.app.services.image_pipeline.base_processor import BaseImageProcessor
 from backend.app.services.image_pipeline.prescription_handler import PrescriptionHandler
 from backend.app.services.image_pipeline.lab_report_handler import LabReportHandler
-from backend.app.services.image_pipeline.radiology_router import RadiologyModalityRouter
-from backend.app.services.image_pipeline.chest_xray_specialist import ChestXRaySpecialist
+from backend.app.services.radiology.router import RadiologyModalityRouter
+from backend.app.services.radiology.orchestrator import radiology_orchestrator
 
 
 class UnavailableScanHandler(BaseImageProcessor):
@@ -41,12 +41,13 @@ class UnavailableScanHandler(BaseImageProcessor):
 
 class TwoStageRadiologyHandler(BaseImageProcessor):
     """
-    Hierarchical Two-Stage Medical Scan Processor (OOP Strategy):
-    - Stage 1: RadiologyModalityRouter classifies 'chest_xray' vs 'unsupported_scan'
-      (e.g., Brain MRI, Musculoskeletal Bone X-Ray, Ultrasound, Non-Chest images).
-    - Stage 2: ONLY verified 'chest_xray' images route to ChestXRaySpecialist
-      (torchxrayvision densenet121-res224-all + Grad-CAM in memory).
-    - Unsupported scans STOP at Stage 1 returning status='not_available' safely.
+    Hierarchical Multi-Modality Radiology Adapter (OOP Facade):
+    Delegates to RadiologyOrchestrator:
+      - Stage 1: RadiologyModalityRouter classifies 'chest_xray', 'brain_mri',
+        'bone_xray', or 'unsupported' strictly in memory.
+      - Stage 2: RadiologySpecialistFactory instantiates the matching
+        BaseRadiologySpecialist subclass + PyTorch Grad-CAM overlay.
+      - Unsupported scans stop cleanly at Stage 1 with status='not_available'.
     """
 
     def preprocess(self, image_input: Any) -> np.ndarray:
@@ -57,50 +58,8 @@ class TwoStageRadiologyHandler(BaseImageProcessor):
         return route_info.get("features", {})
 
     def process(self, image_input: Any) -> Dict[str, Any]:
-        # Stage 1: Modality Router Gate
-        router_res = RadiologyModalityRouter.route(image_input)
-        decision = router_res.get("decision", "unsupported_scan")
-
-        if decision != "chest_xray":
-            sub_cat = router_res.get("sub_category", "Unsupported Scan")
-            sub_cat_ar = router_res.get("sub_category_ar", "فحص غير مدعوم حاليًا")
-            sub_lower = sub_cat.lower()
-
-            if "mri" in sub_lower or "cross-sectional" in sub_lower:
-                specialty = "Neurology"
-            elif "musculoskeletal" in sub_lower or "bone" in sub_lower:
-                specialty = "Orthopedics"
-            else:
-                specialty = "Internal Medicine"
-
-            return {
-                "modality_type": "Medical_Scan",
-                "handler_strategy": "TwoStageRadiologyHandler",
-                "status": "not_available",
-                "stage1_router": router_res,
-                "detected_scan_category": sub_cat,
-                "detected_scan_category_ar": sub_cat_ar,
-                "message": (
-                    f"تحليل هذه الصورة غير متاح آليًا — تم التعرف عليها كـ ({sub_cat_ar}). "
-                    "النموذج الطبي التخصصي مُعاير حصرًا لأشعة الصدر (Chest X-Ray) فقط؛ يُرجى عرض الأشعة مباشرة على استشاري الأشعة."
-                ),
-                "message_en": (
-                    f"Automated screening not available — detected as '{sub_cat}'. "
-                    "The specialist engine is calibrated strictly for Chest X-Rays only. Please consult a qualified radiologist."
-                ),
-                "suggested_specialty": specialty,
-                "features": router_res.get("features", {}),
-                "extracted_text": "",
-                "clinical_notes": (
-                    f"أوقف نظام التوجيه الذكي (المرحلة 1) الفحص بأمان لأن نوع الصورة ({sub_cat_ar}) يقع خارج نطاق أشعة الصدر."
-                ),
-                "safety_alerts": [
-                    "لا يقدم النظام تشخيصًا لصور الرنين المغناطيسي أو أشعة العظام أو السونار — استشر طبيبك المعالج."
-                ]
-            }
-
-        # Stage 2: Dedicated Chest X-Ray Specialist + In-Memory Grad-CAM
-        return ChestXRaySpecialist.analyze(image_input, router_res)
+        radiology_res = radiology_orchestrator.analyze(image_input)
+        return radiology_res.to_stage2_dict()
 
 
 class ImageHandlerFactory:

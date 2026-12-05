@@ -74,6 +74,34 @@ class ImagePipelineService:
             "stage1_confidence": confidence,
             "stage1_features": stage1_features,
             "stage2_result": stage2_result,
+            "radiology_result": (
+                {
+                    "modality": stage2_result.get("radiology_modality", "unsupported"),
+                    "status": stage2_result.get("status", "not_available"),
+                    "confidence": float(stage2_result.get("confidence", confidence or 0.0)),
+                    "findings": stage2_result.get("findings", []),
+                    "gradcam_base64": stage2_result.get("gradcam_base64") or stage2_result.get("gradcam_overlay_base64"),
+                    "gradcam_target": stage2_result.get("gradcam_target"),
+                    "recommended_specialty": stage2_result.get("recommended_specialty") or stage2_result.get("suggested_specialty", "Internal Medicine"),
+                    "home_care_tips": stage2_result.get("home_care_tips", []),
+                    "home_care_tips_ar": stage2_result.get("home_care_tips_ar", []),
+                    "disclaimer": stage2_result.get("disclaimer") or stage2_result.get("disclaimer_en", ""),
+                    "disclaimer_ar": stage2_result.get("disclaimer_ar", ""),
+                    "specialist_model": stage2_result.get("specialist_model"),
+                    "inference_time_ms": stage2_result.get("inference_time_ms"),
+                    "summary_ar": stage2_result.get("screening_summary_ar") or stage2_result.get("message", ""),
+                    "summary_en": stage2_result.get("screening_summary_en") or stage2_result.get("message_en", ""),
+                    "overall_tier": stage2_result.get("overall_tier", ""),
+                    "overall_tier_ar": stage2_result.get("overall_tier_ar", ""),
+                    "urgency_hint": stage2_result.get("urgency_hint", "Normal"),
+                    "detected_scan_category": stage2_result.get("detected_scan_category"),
+                    "detected_scan_category_ar": stage2_result.get("detected_scan_category_ar"),
+                    "stage1_router": stage2_result.get("stage1_router", {}),
+                    "safety_alerts": stage2_result.get("safety_alerts", []),
+                }
+                if modality == "Medical_Scan"
+                else None
+            ),
             "extracted_text": record.extracted_text,
             "created_at": record.created_at
         }

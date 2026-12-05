@@ -1,0 +1,42 @@
+{
+  "folders": [
+    {
+      "name": "1. Backend (FastAPI & ML)",
+      "path": "./backend"
+    },
+    {
+      "name": "2. Frontend (React Web)",
+      "path": "./frontend"
+    },
+    {
+      "name": "3. Data & Datasets",
+      "path": "./data"
+    },
+    {
+      "name": "4. Docs",
+      "path": "./docs"
+    },
+    {
+      "name": "4. Scripts",
+      "path": "./scripts"
+    }
+  ],
+  "settings": {
+    "workbench.editor.enablePreview": false,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/frontend/dist": true,
+      "**/backend/uploads": true
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder:1. Backend (FastAPI & ML)}/../venv/Scripts/python.exe",
+    "typescript.tsdk": "${workspaceFolder:2. Frontend (React Web)}/node_modules/typescript/lib",
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/frontend/dist": true,
+      "**/data/raw/external": true,
+      "**/__pycache__": true
+    }
+  }
+}
