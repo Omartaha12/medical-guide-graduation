@@ -19,6 +19,10 @@
     {
       "name": "4. Scripts",
       "path": "./scripts"
+    },
+    {
+      "name": "5. Mobile (Flutter)",
+      "path": "./mobile"
     }
   ],
   "settings": {

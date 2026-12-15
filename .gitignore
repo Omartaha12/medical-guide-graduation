@@ -49,3 +49,13 @@ backend/.env
 
 # External downloaded datasets (re-fetched via ETL scripts)
 data/raw/external/
+
+# Flutter Mobile build & cache artifacts
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/ios/Pods/
+mobile/.packages
+

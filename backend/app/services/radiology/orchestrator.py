@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional, Union
 
 from PIL import Image
 
+from backend.app.services.radiology.chest_xray_specialist import ChestXRaySpecialist
 from backend.app.services.radiology.factory import RadiologySpecialistFactory
 from backend.app.services.radiology.router import RadiologyModalityRouter
 from backend.app.services.radiology.schemas import RadiologyResult
@@ -22,6 +23,11 @@ class RadiologyOrchestrator:
     def __init__(self, router_cls=RadiologyModalityRouter, factory_cls=RadiologySpecialistFactory) -> None:
         self.router_cls = router_cls
         self.factory_cls = factory_cls
+
+    @staticmethod
+    def warm_up() -> bool:
+        """Pre-warms the primary TorchXRayVision ChestXRaySpecialist in memory."""
+        return ChestXRaySpecialist.warm_up()
 
     @staticmethod
     def _to_memory_bytes(image_input: Union[str, bytes, io.BytesIO, Image.Image]) -> Union[bytes, Image.Image]:

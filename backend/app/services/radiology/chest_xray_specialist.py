@@ -6,6 +6,7 @@ with shared BaseRadiologySpecialist Grad-CAM & in-memory io.BytesIO pipeline.
 
 import io
 import logging
+import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -47,6 +48,7 @@ class ChestXRaySpecialist(BaseRadiologySpecialist):
 
     _model: Any = None
     _init_error: Optional[str] = None
+    _model_lock = threading.Lock()
     MODEL_WEIGHTS_NAME = "densenet121-res224-all"
 
     def __init__(self) -> None:
@@ -63,23 +65,47 @@ class ChestXRaySpecialist(BaseRadiologySpecialist):
         if cls._model is not None:
             return cls._model
 
-        try:
-            import torch
-            import torchxrayvision as xrv
+        with cls._model_lock:
+            if cls._model is not None:
+                return cls._model
 
-            model = xrv.models.DenseNet(weights=cls.MODEL_WEIGHTS_NAME)
-            model.eval()
-            for mod in model.modules():
-                if isinstance(mod, torch.nn.ReLU):
-                    mod.inplace = False
-            cls._model = model
-            cls._init_error = None
-        except Exception as exc:
-            cls._init_error = str(exc)
-            logger.error("Failed to load torchxrayvision model: %s", exc)
-            cls._model = None
+            try:
+                import torch
+                import torchxrayvision as xrv
+
+                model = xrv.models.DenseNet(weights=cls.MODEL_WEIGHTS_NAME)
+                model.eval()
+                for mod in model.modules():
+                    if isinstance(mod, torch.nn.ReLU):
+                        mod.inplace = False
+                cls._model = model
+                cls._init_error = None
+            except Exception as exc:
+                cls._init_error = str(exc)
+                logger.error("Failed to load torchxrayvision model: %s", exc)
+                cls._model = None
 
         return cls._model
+
+    @classmethod
+    def warm_up(cls) -> bool:
+        """
+        Pre-loads DenseNet121 weights and runs a zero-disk dummy forward pass in memory
+        so the first patient Chest X-Ray completes without cold-start latency.
+        """
+        model = cls.get_model()
+        if model is None:
+            return False
+        try:
+            import torch
+
+            dummy = torch.zeros((1, 1, 224, 224), dtype=torch.float32)
+            with torch.no_grad():
+                _ = model(dummy)
+            return True
+        except Exception as exc:
+            logger.warning("Radiology warm-up forward pass skipped: %s", exc)
+            return False
 
     def preprocess(self, image_bytes: Union[bytes, io.BytesIO, Image.Image]) -> Tuple[Any, np.ndarray]:
         import torch
