@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'mobile/**'
+      - '.github/workflows/build_android_apk.yml'
 
 jobs:
   build-android-apk:
@@ -28,8 +29,20 @@ jobs:
       - name: Set up Flutter SDK
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.2'
           channel: 'stable'
           cache: true
+
+      - name: Free CI disk space and accept Android SDK licenses
+        shell: bash
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/share/boost /opt/ghc /usr/share/swift || true
+          df -h
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(command -v sdkmanager || find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+          fi
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -43,8 +56,13 @@ jobs:
       - name: Build Android Release APK
         run: flutter build apk --release
 
+      - name: Verify APK output
+        shell: bash
+        run: ls -lh build/app/outputs/flutter-apk/app-release.apk
+
       - name: Upload Ebn El Nil Release APK
         uses: actions/upload-artifact@v4
         with:
           name: ebn-el-nil-android-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
