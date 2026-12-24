@@ -172,23 +172,59 @@ abstract final class ClinicalLabels {
             translateSpecialty(assessment.specialty, isArabic: false));
     final urgency = isArabic
         ? (assessment.urgencyAr ??
-            (assessment.isCriticalEmergency ? 'طوارئ عاجلة' : 'مراجعة عيادة'))
+            (assessment.isCriticalEmergency
+                ? 'طوارئ عاجلة'
+                : assessment.isUrgent
+                    ? 'فحص عاجل خلال 24 ساعة'
+                    : 'مراجعة عيادة'))
         : (assessment.urgency ??
-            (assessment.isCriticalEmergency ? 'Emergency' : 'Routine'));
+            (assessment.isCriticalEmergency
+                ? 'Emergency'
+                : assessment.isUrgent
+                    ? 'Urgent'
+                    : 'Routine'));
+
+    final localDt = assessment.createdAt.toLocal();
+    final dateStr =
+        '${localDt.year}-${localDt.month.toString().padLeft(2, '0')}-${localDt.day.toString().padLeft(2, '0')} '
+        '${localDt.hour.toString().padLeft(2, '0')}:${localDt.minute.toString().padLeft(2, '0')}';
+
+    final symptomsList = isArabic
+        ? (assessment.confirmedSymptomsAr.isNotEmpty
+            ? assessment.confirmedSymptomsAr
+            : assessment.extractedSymptomsAr)
+        : (assessment.confirmedSymptoms.isNotEmpty
+            ? assessment.confirmedSymptoms
+            : assessment.extractedSymptoms);
+    final symptomsText = assessment.rawText.trim().isNotEmpty
+        ? assessment.rawText.trim()
+        : symptomsList.join(isArabic ? '، ' : ', ');
 
     final buf = StringBuffer()
-      ..writeln(isArabic ? 'ملخص الفرز السريري — دليل طبي' : 'Clinical Triage Summary — Medical Guide')
+      ..writeln(
+        isArabic
+            ? 'ملخص الحالة الطبية للطبيب — ابن النيل'
+            : 'Clinical Summary for Doctor — Ebn El Nil',
+      )
+      ..writeln('${isArabic ? 'التاريخ' : 'Date'}: $dateStr')
+      ..writeln(
+        '${isArabic ? 'الأعراض المسجلة' : 'Reported Symptoms'}: ${symptomsText.isEmpty ? '-' : symptomsText}',
+      )
       ..writeln('${isArabic ? 'الاحتمال المبدئي' : 'Condition'}: $condition')
-      ..writeln('${isArabic ? 'التخصص الموصى به' : 'Recommended Specialty'}: $specialty')
-      ..writeln('${isArabic ? 'الأولوية' : 'Urgency'}: $urgency');
+      ..writeln(
+        '${isArabic ? 'التخصص الموصى به' : 'Recommended Specialty'}: $specialty',
+      )
+      ..writeln('${isArabic ? 'مستوى الخطورة' : 'Urgency Level'}: $urgency');
 
     final tips = assessment.localizedHomeCareTips(isArabic: isArabic);
     if (tips.isNotEmpty) {
-      buf.writeln('${isArabic ? 'إرشادات مؤقتة' : 'Temporary Care'}: ${tips.take(3).join(' | ')}');
+      buf.writeln(
+        '${isArabic ? 'إرشادات مؤقتة' : 'Temporary Care'}: ${tips.take(3).join(' | ')}',
+      );
     }
     buf.write(
       isArabic
-          ? 'تنبيه: هذا الملخص للتوجيه الاسترشادي فقط ولا يغني عن الطبيب.'
+          ? 'تنبيه: هذا الملخص للتوجيه الاسترشادي فقط ولا يغني عن الكشف الطبي.'
           : 'Disclaimer: Clinical decision support only; consult a licensed physician.',
     );
     return buf.toString();
@@ -198,17 +234,25 @@ abstract final class ClinicalLabels {
     required RadiologyResultModel result,
     required bool isArabic,
   }) {
-    final specialty = translateSpecialty(result.recommendedSpecialty, isArabic: isArabic);
+    final specialty =
+        translateSpecialty(result.recommendedSpecialty, isArabic: isArabic);
     final summary = isArabic ? result.summaryAr : result.summaryEn;
     final topFindings = result.findings
         .take(3)
-        .map((f) => '${isArabic ? f.labelAr : f.labelEn} (${(f.score * 100).toStringAsFixed(0)}%)')
+        .map((f) =>
+            '${isArabic ? f.labelAr : f.labelEn} (${(f.score * 100).toStringAsFixed(0)}%)')
         .join(', ');
 
     final buf = StringBuffer()
-      ..writeln(isArabic ? 'ملخص فحص الأشعة — دليل طبي' : 'Radiology Screening Summary — Medical Guide')
+      ..writeln(
+        isArabic
+            ? 'ملخص فحص الأشعة — ابن النيل'
+            : 'Radiology Screening Summary — Ebn El Nil',
+      )
       ..writeln('${isArabic ? 'نوع الفحص' : 'Modality'}: ${result.modality}')
-      ..writeln('${isArabic ? 'التخصص الموصى به' : 'Recommended Specialty'}: $specialty');
+      ..writeln(
+        '${isArabic ? 'التخصص الموصى به' : 'Recommended Specialty'}: $specialty',
+      );
     if (topFindings.isNotEmpty) {
       buf.writeln('${isArabic ? 'المؤشرات' : 'Indicators'}: $topFindings');
     }
@@ -224,7 +268,11 @@ abstract final class ClinicalLabels {
     required bool isArabic,
   }) {
     final buf = StringBuffer()
-      ..writeln(isArabic ? 'ملخص تحليل المستند — دليل طبي' : 'Document Analysis Summary — Medical Guide')
+      ..writeln(
+        isArabic
+            ? 'ملخص تحليل المستند — ابن النيل'
+            : 'Document Analysis Summary — Ebn El Nil',
+      )
       ..writeln('${isArabic ? 'النوع' : 'Modality'}: ${document.modality}');
     if (document.medications.isNotEmpty) {
       final meds = document.medications.take(4).map((m) => m.name).join(', ');

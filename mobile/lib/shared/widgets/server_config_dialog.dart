@@ -78,26 +78,27 @@ class _ServerConfigDialogState extends State<_ServerConfigDialog> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
 
     return Directionality(
       textDirection: isAr ? TextDirection.rtl : TextDirection.ltr,
       child: AlertDialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: p.bgCard,
+        surfaceTintColor: p.bgCard,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         ),
         title: Row(
           children: <Widget>[
-            const Icon(Icons.dns_outlined, color: AppTheme.primary, size: 20),
+            Icon(Icons.dns_outlined, color: p.primary, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 isAr ? 'إعدادات السيرفر' : 'Server URL Settings',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.textMain,
+                  color: p.textMain,
                 ),
               ),
             ),
@@ -113,9 +114,9 @@ class _ServerConfigDialogState extends State<_ServerConfigDialog> {
                 isAr
                     ? 'أدخل رابط FastAPI المحلي (مثل عنوان الشبكة المحلية Wi-Fi) أو رابط الإنتاج HTTPS:'
                     : 'Enter FastAPI backend URL (e.g., LAN Wi-Fi IP or HTTPS server):',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppTheme.textSecondary,
+                  color: p.textSecondary,
                 ),
               ),
               const SizedBox(height: 12),
@@ -123,13 +124,13 @@ class _ServerConfigDialogState extends State<_ServerConfigDialog> {
                 controller: _urlController,
                 textDirection: TextDirection.ltr,
                 keyboardType: TextInputType.url,
-                style: AppTheme.monoStyle(fontSize: 12.5),
+                style: AppTheme.monoStyle(fontSize: 12.5, color: p.textMain),
                 decoration: InputDecoration(
                   labelText: isAr ? 'رابط API الأساسي' : 'Backend Base URL',
                   hintText: 'http://192.168.1.10:8000/api/v1',
                   hintStyle: AppTheme.monoStyle(
                     fontSize: 11.5,
-                    color: AppTheme.textMuted,
+                    color: p.textMuted,
                   ),
                 ),
                 validator: (value) {
@@ -146,7 +147,7 @@ class _ServerConfigDialogState extends State<_ServerConfigDialog> {
                 '${isAr ? 'الافتراضي:' : 'Default:'} ${ApiConfig.baseUrl}',
                 style: AppTheme.monoStyle(
                   fontSize: 10.5,
-                  color: AppTheme.textMuted,
+                  color: p.textMuted,
                 ),
               ),
             ],

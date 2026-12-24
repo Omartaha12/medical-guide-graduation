@@ -74,10 +74,11 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
     final auth = context.watch<AuthController>();
 
     if (auth.isAuthenticated && auth.currentUser != null) {
-      return _buildSignedInCard(auth, isAr);
+      return _buildSignedInCard(auth, p, isAr);
     }
 
     return ClinicalCard(
@@ -94,13 +95,13 @@ class _AuthScreenState extends State<AuthScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryLight,
+                    color: p.primaryLight,
                     borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                    border: Border.all(color: AppTheme.primaryBorder),
+                    border: Border.all(color: p.primaryBorder),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.person_outline,
-                    color: AppTheme.primary,
+                    color: p.primary,
                     size: 20,
                   ),
                 ),
@@ -112,20 +113,20 @@ class _AuthScreenState extends State<AuthScreen> {
                       Text(
                         _isRegister
                             ? (isAr ? 'إنشاء حساب مريض جديد' : 'Create Patient Account')
-                            : (isAr ? 'تسجيل الدخول للمنصة' : 'Sign In to Medical Guide'),
-                        style: const TextStyle(
+                            : (isAr ? 'تسجيل الدخول للمنصة' : 'Sign In to Ebn El Nil'),
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.textMain,
+                          color: p.textMain,
                         ),
                       ),
                       Text(
                         isAr
                             ? 'احفظ سجل الأعراض والتحاليل بأمان'
                             : 'Save and review your clinical triage and imaging records',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: AppTheme.textSecondary,
+                          color: p.textSecondary,
                         ),
                       ),
                     ],
@@ -270,33 +271,33 @@ class _AuthScreenState extends State<AuthScreen> {
 
             Row(
               children: <Widget>[
-                const Expanded(child: Divider(color: AppTheme.border)),
+                Expanded(child: Divider(color: p.border)),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
                     isAr ? 'أو' : 'OR',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppTheme.textMuted,
+                      color: p.textMuted,
                     ),
                   ),
                 ),
-                const Expanded(child: Divider(color: AppTheme.border)),
+                Expanded(child: Divider(color: p.border)),
               ],
             ),
             const SizedBox(height: 10),
 
             OutlinedButton.icon(
               onPressed: auth.isLoading ? null : () => _loginDemo(auth),
-              icon: const Icon(
+              icon: Icon(
                 Icons.flash_on_outlined,
                 size: 17,
-                color: AppTheme.primary,
+                color: p.primary,
               ),
               label: Text(
                 isAr ? 'دخول تجريبي سريع' : 'Quick Demo Patient',
-                style: const TextStyle(
-                  color: AppTheme.primary,
+                style: TextStyle(
+                  color: p.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -307,7 +308,7 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  Widget _buildSignedInCard(AuthController auth, bool isAr) {
+  Widget _buildSignedInCard(AuthController auth, NilePalette p, bool isAr) {
     final user = auth.currentUser!;
     return ClinicalCard(
       padding: const EdgeInsets.all(16),
@@ -320,10 +321,10 @@ class _AuthScreenState extends State<AuthScreen> {
             children: <Widget>[
               CircleAvatar(
                 radius: 21,
-                backgroundColor: AppTheme.primaryLight,
-                child: const Icon(
+                backgroundColor: p.primaryLight,
+                child: Icon(
                   Icons.verified_user_outlined,
-                  color: AppTheme.primary,
+                  color: p.primary,
                 ),
               ),
               const SizedBox(width: 12),
@@ -333,17 +334,17 @@ class _AuthScreenState extends State<AuthScreen> {
                   children: <Widget>[
                     Text(
                       user.fullName,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textMain,
+                        color: p.textMain,
                       ),
                     ),
                     Text(
                       user.email,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppTheme.textSecondary,
+                        color: p.textSecondary,
                       ),
                     ),
                   ],
@@ -353,9 +354,9 @@ class _AuthScreenState extends State<AuthScreen> {
                 label: user.isDemo
                     ? (isAr ? 'حساب تجريبي' : 'Demo')
                     : (isAr ? 'مسجل' : 'Registered'),
-                backgroundColor: AppTheme.primaryLight,
-                foregroundColor: AppTheme.primaryHover,
-                borderColor: AppTheme.primaryBorder,
+                backgroundColor: p.primaryLight,
+                foregroundColor: p.primaryHover,
+                borderColor: p.primaryBorder,
               ),
             ],
           ),
@@ -364,7 +365,7 @@ class _AuthScreenState extends State<AuthScreen> {
             'API: ${context.read<ApiClient>().baseUrl}',
             style: AppTheme.monoStyle(
               fontSize: 10.5,
-              color: AppTheme.textMuted,
+              color: p.textMuted,
             ),
           ),
           const SizedBox(height: 12),
@@ -379,15 +380,15 @@ class _AuthScreenState extends State<AuthScreen> {
                         widget.onAuthSuccess?.call();
                       }
                     },
-              icon: const Icon(
+              icon: Icon(
                 Icons.logout,
                 size: 16,
-                color: AppTheme.crimsonText,
+                color: p.crimsonText,
               ),
               label: Text(
                 isAr ? 'تسجيل الخروج' : 'Logout',
-                style: const TextStyle(
-                  color: AppTheme.crimsonText,
+                style: TextStyle(
+                  color: p.crimsonText,
                   fontWeight: FontWeight.w700,
                 ),
               ),

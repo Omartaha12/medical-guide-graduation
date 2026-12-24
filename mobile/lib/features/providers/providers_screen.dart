@@ -58,6 +58,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
     final controller = context.watch<ProvidersController>();
 
     return SingleChildScrollView(
@@ -65,7 +66,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _buildFiltersCard(controller, isAr),
+          _buildFiltersCard(controller, p, isAr),
           if (controller.errorMessage != null) ...<Widget>[
             const SizedBox(height: 12),
             ClinicalErrorBanner(message: controller.errorMessage!),
@@ -75,10 +76,10 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
             children: <Widget>[
               Text(
                 isAr ? 'مقدمو الرعاية الطبية' : 'Healthcare Providers',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.textMain,
+                  color: p.textMain,
                 ),
               ),
               const Spacer(),
@@ -92,20 +93,20 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
           ),
           const SizedBox(height: 10),
           if (controller.isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
               child: Center(
-                child: CircularProgressIndicator(color: AppTheme.primary),
+                child: CircularProgressIndicator(color: p.primary),
               ),
             )
           else if (controller.providers.isEmpty)
             ClinicalCard(
               child: Column(
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.search_off_outlined,
                     size: 32,
-                    color: AppTheme.textMuted,
+                    color: p.textMuted,
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -113,9 +114,9 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                         ? 'لم يتم العثور على أطباء أو مستشفيات مطابقة للبحث.'
                         : 'No healthcare providers matched the selected filters.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
-                      color: AppTheme.textSecondary,
+                      color: p.textSecondary,
                     ),
                   ),
                 ],
@@ -133,7 +134,11 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
     );
   }
 
-  Widget _buildFiltersCard(ProvidersController controller, bool isAr) {
+  Widget _buildFiltersCard(
+    ProvidersController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
     return ClinicalCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -146,10 +151,10 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                   isAr
                       ? 'دليل الأطباء والمستشفيات'
                       : 'Egypt Doctors & Hospitals Directory',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
               ),
@@ -167,16 +172,16 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                         height: 14,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(
+                    : Icon(
                         Icons.my_location,
                         size: 15,
-                        color: AppTheme.primary,
+                        color: p.primary,
                       ),
                 label: Text(
                   isAr ? 'موقعي GPS' : 'Use GPS',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
-                    color: AppTheme.primary,
+                    color: p.primary,
                   ),
                 ),
               ),
@@ -188,15 +193,16 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
           TextField(
             controller: _searchController,
             textInputAction: TextInputAction.search,
+            style: TextStyle(color: p.textMain, fontSize: 13),
             onSubmitted: (val) =>
                 controller.updateSearchQuery(val, isArabic: isAr),
             decoration: InputDecoration(
               hintText: isAr
                   ? 'ابحث باسم الطبيب، العيادة، أو المنطقة...'
                   : 'Search doctor, hospital, or street...',
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 fontSize: 12.5,
-                color: AppTheme.textMuted,
+                color: p.textMuted,
               ),
               prefixIcon: const Icon(Icons.search, size: 18),
               suffixIcon: _searchController.text.isNotEmpty
@@ -221,7 +227,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                 label: Text(isAr ? 'الكل' : 'All',
                     style: const TextStyle(fontSize: 11.5)),
                 selected: controller.providerType == 'all',
-                selectedColor: AppTheme.primaryLight,
+                selectedColor: p.primaryLight,
                 onSelected: (_) =>
                     controller.setProviderType('all', isArabic: isAr),
               ),
@@ -229,7 +235,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                 label: Text(isAr ? 'عيادات خاصة' : 'Clinics',
                     style: const TextStyle(fontSize: 11.5)),
                 selected: controller.providerType == 'private_clinic',
-                selectedColor: AppTheme.primaryLight,
+                selectedColor: p.primaryLight,
                 onSelected: (_) => controller.setProviderType(
                   'private_clinic',
                   isArabic: isAr,
@@ -239,7 +245,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                 label: Text(isAr ? 'مستشفيات' : 'Hospitals',
                     style: const TextStyle(fontSize: 11.5)),
                 selected: controller.providerType == 'hospital',
-                selectedColor: AppTheme.primaryLight,
+                selectedColor: p.primaryLight,
                 onSelected: (_) =>
                     controller.setProviderType('hospital', isArabic: isAr),
               ),
@@ -247,8 +253,8 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                 label: Text(isAr ? 'طوارئ' : 'ER Only',
                     style: const TextStyle(fontSize: 11.5)),
                 selected: controller.emergencyOnly,
-                selectedColor: AppTheme.crimsonBg,
-                checkmarkColor: AppTheme.crimsonText,
+                selectedColor: p.crimsonBg,
+                checkmarkColor: p.crimsonText,
                 onSelected: (_) =>
                     controller.toggleEmergencyOnly(isArabic: isAr),
               ),
@@ -259,10 +265,10 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
           // City Presets Horizontal Strip
           Text(
             isAr ? 'المدينة / خرائط حية:' : 'City / Live OSM Region:',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
-              color: AppTheme.textSecondary,
+              color: p.textSecondary,
             ),
           ),
           const SizedBox(height: 6),
@@ -277,7 +283,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                         style: const TextStyle(fontSize: 11.5)),
                     selected: controller.selectedCity == 'all' &&
                         !controller.hasCoordinates,
-                    selectedColor: AppTheme.primaryLight,
+                    selectedColor: p.primaryLight,
                     onSelected: (_) =>
                         controller.selectCityPreset(null, isArabic: isAr),
                   ),
@@ -291,7 +297,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                         style: const TextStyle(fontSize: 11.5),
                       ),
                       selected: controller.selectedCity == preset.key,
-                      selectedColor: AppTheme.primaryLight,
+                      selectedColor: p.primaryLight,
                       onSelected: (_) =>
                           controller.selectCityPreset(preset, isArabic: isAr),
                     ),
@@ -305,10 +311,10 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
           // Specialty Filter Chips
           Text(
             isAr ? 'التخصص الطبي:' : 'Medical Specialty:',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
-              color: AppTheme.textSecondary,
+              color: p.textSecondary,
             ),
           ),
           const SizedBox(height: 6),
@@ -327,7 +333,7 @@ class _ProvidersScreenState extends State<ProvidersScreen> {
                   child: ChoiceChip(
                     label: Text(label, style: const TextStyle(fontSize: 11.5)),
                     selected: isSelected,
-                    selectedColor: AppTheme.primaryLight,
+                    selectedColor: p.primaryLight,
                     onSelected: (_) =>
                         controller.selectSpecialty(spec, isArabic: isAr),
                   ),

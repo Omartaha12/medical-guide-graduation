@@ -3,7 +3,10 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/network/api_client.dart';
+import '../../core/services/voice_input_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/theme_controller.dart';
+import '../../shared/widgets/nile_brand_widgets.dart';
 import '../../shared/widgets/server_config_dialog.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_screen.dart';
@@ -20,11 +23,13 @@ class HomeShell extends StatefulWidget {
     required this.isArabic,
     required this.onLanguageChanged,
     this.healthChecker,
+    this.voiceInputService,
   });
 
   final bool isArabic;
   final ValueChanged<bool> onLanguageChanged;
   final Future<bool> Function()? healthChecker;
+  final BaseVoiceInputService? voiceInputService;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -42,7 +47,9 @@ class _HomeShellState extends State<HomeShell> {
       if (!mounted) return;
       final apiClient = context.read<ApiClient>();
       final authController = context.read<AuthController>();
+      final themeController = context.read<ThemeController>();
 
+      await themeController.load();
       await apiClient.loadPersistedBaseUrl();
       final storedLang = await apiClient.loadPersistedLanguage();
       if (mounted) {
@@ -67,7 +74,18 @@ class _HomeShellState extends State<HomeShell> {
     });
   }
 
+  Future<void> _openServerSettings(bool isAr) async {
+    final updated = await showServerConfigDialog(
+      context,
+      isArabic: isAr,
+    );
+    if (updated && mounted) {
+      await _checkBackendHealth();
+    }
+  }
+
   void _openAuthModal(bool isAr) {
+    final p = AppTheme.of(context);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -85,9 +103,11 @@ class _HomeShellState extends State<HomeShell> {
                 top: 12,
                 bottom: MediaQuery.of(sheetCtx).viewInsets.bottom + 16,
               ),
-              decoration: const BoxDecoration(
-                color: AppTheme.bgPage,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+              decoration: BoxDecoration(
+                color: p.bgPage,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(18),
+                ),
               ),
               child: SingleChildScrollView(
                 child: AuthScreen(
@@ -122,9 +142,9 @@ class _HomeShellState extends State<HomeShell> {
     setState(() => _currentIndex = 2);
   }
 
-  Future<void> _callEmergency123() async {
+  Future<void> _dialEmergency(String number) async {
     await launchUrl(
-      Uri(scheme: 'tel', path: '123'),
+      Uri(scheme: 'tel', path: number),
       mode: LaunchMode.externalApplication,
     );
   }
@@ -132,32 +152,35 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
     final auth = context.watch<AuthController>();
+    final themeController = context.watch<ThemeController>();
 
     return Directionality(
       textDirection: isAr ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: AppTheme.bgSubtle,
+        backgroundColor: p.bgFrame,
         body: Center(
           child: Container(
             constraints: const BoxConstraints(maxWidth: AppTheme.maxPhoneWidth),
-            decoration: const BoxDecoration(
-              color: AppTheme.bgPage,
+            decoration: BoxDecoration(
+              color: p.bgPage,
               border: Border.symmetric(
-                vertical: BorderSide(color: AppTheme.border),
+                vertical: BorderSide(color: p.border),
               ),
             ),
             child: Column(
               children: <Widget>[
-                _buildTopBar(auth, isAr),
-                _buildCompactNoticeBar(isAr),
-                if (_isBackendOnline == false) _buildOfflineBanner(isAr),
+                _buildTopBar(auth, themeController, p, isAr),
+                _buildDirectEmergencyBar(p, isAr),
+                if (_isBackendOnline == false) _buildOfflineBanner(p, isAr),
                 Expanded(
                   child: IndexedStack(
                     index: _currentIndex,
                     children: <Widget>[
                       TriageScreen(
                         isArabic: isAr,
+                        voiceInputService: widget.voiceInputService,
                         onViewDoctorsForSpecialty:
                             _navigateToProvidersWithSpecialty,
                       ),
@@ -183,12 +206,12 @@ class _HomeShellState extends State<HomeShell> {
           heightFactor: 1,
           child: Container(
             constraints: const BoxConstraints(maxWidth: AppTheme.maxPhoneWidth),
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: p.bgCard,
               border: Border(
-                top: BorderSide(color: AppTheme.border),
-                left: BorderSide(color: AppTheme.border),
-                right: BorderSide(color: AppTheme.border),
+                top: BorderSide(color: p.border),
+                left: BorderSide(color: p.border),
+                right: BorderSide(color: p.border),
               ),
             ),
             child: BottomNavigationBar(
@@ -203,10 +226,10 @@ class _HomeShellState extends State<HomeShell> {
                 }
               },
               type: BottomNavigationBarType.fixed,
-              backgroundColor: Colors.white,
+              backgroundColor: p.bgCard,
               elevation: 0,
-              selectedItemColor: AppTheme.primary,
-              unselectedItemColor: AppTheme.textSecondary,
+              selectedItemColor: p.primary,
+              unselectedItemColor: p.textSecondary,
               selectedLabelStyle: const TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
@@ -241,103 +264,125 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  Widget _buildTopBar(AuthController auth, bool isAr) {
+  Widget _buildTopBar(
+    AuthController auth,
+    ThemeController themeController,
+    NilePalette p,
+    bool isAr,
+  ) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(bottom: BorderSide(color: AppTheme.border)),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      decoration: BoxDecoration(
+        color: p.bgCard,
+        border: Border(bottom: BorderSide(color: p.border)),
       ),
       child: SafeArea(
         bottom: false,
         child: Row(
           children: <Widget>[
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppTheme.primary,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.local_hospital,
-                color: Colors.white,
-                size: 18,
-              ),
-            ),
-            const SizedBox(width: 10),
+            const NileCrossLogo(size: 30),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    isAr ? 'دليل طبي' : 'Medical Guide',
-                    style: const TextStyle(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.textMain,
+                    isAr ? 'ابن النيل' : 'Ebn El Nil',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: p.textMain,
                     ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    isAr
-                        ? 'الفرز والتوجيه السريري'
-                        : 'Clinical Triage & Diagnostics',
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      color: AppTheme.textSecondary,
+                    isAr ? 'المساعد الطبي الذكي' : 'Smart Clinical Guide',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: p.textSecondary,
                     ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
             ),
+            NileThemeToggle(
+              isDark: themeController.isDark,
+              isArabic: isAr,
+              onToggle: themeController.toggleTheme,
+            ),
+            const SizedBox(width: 5),
             OutlinedButton(
               onPressed: _toggleLanguage,
               style: OutlinedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                minimumSize: const Size(42, 32),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 0),
+                minimumSize: const Size(34, 28),
+                side: BorderSide(color: p.borderStrong),
               ),
               child: Text(
                 isAr ? 'EN' : 'AR',
                 style: AppTheme.monoStyle(
-                  fontSize: 11.5,
-                  color: AppTheme.textMain,
+                  fontSize: 11,
+                  color: p.textMain,
                 ),
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 2),
+            IconButton(
+              key: const ValueKey<String>('header_server_settings_button'),
+              onPressed: () => _openServerSettings(isAr),
+              tooltip: isAr ? 'إعدادات السيرفر' : 'Server Settings',
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              icon: Icon(
+                Icons.settings_outlined,
+                size: 19,
+                color: p.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 2),
             auth.isAuthenticated
                 ? ActionChip(
-                    avatar: const Icon(
+                    avatar: Icon(
                       Icons.verified_user_outlined,
-                      size: 15,
-                      color: AppTheme.primary,
+                      size: 14,
+                      color: p.primary,
                     ),
                     label: Text(
                       isAr ? 'متصل' : 'Signed In',
-                      style: const TextStyle(
-                        fontSize: 11,
+                      style: TextStyle(
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.primaryHover,
+                        color: p.primaryHover,
                       ),
                     ),
-                    backgroundColor: AppTheme.primaryLight,
-                    side: const BorderSide(color: AppTheme.primaryBorder),
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    backgroundColor: p.primaryLight,
+                    side: BorderSide(color: p.primaryBorder),
                     onPressed: () => _openAuthModal(isAr),
                   )
                 : FilledButton.tonal(
                     onPressed:
                         auth.isLoading ? null : () => _openAuthModal(isAr),
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.primaryLight,
-                      foregroundColor: AppTheme.primaryHover,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      minimumSize: const Size(0, 32),
+                      backgroundColor: p.primaryLight,
+                      foregroundColor: p.primaryHover,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 0,
+                      ),
+                      minimumSize: const Size(0, 28),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                        side: BorderSide(color: p.primaryBorder),
+                      ),
                     ),
                     child: Text(
                       isAr ? 'تسجيل الدخول' : 'Sign In',
                       style: const TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -348,43 +393,94 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  Widget _buildCompactNoticeBar(bool isAr) {
+  /// Sleek, uncluttered direct-dial bar directly below the top header with only
+  /// 2 buttons: الإسعاف 123 and النجدة 122.
+  Widget _buildDirectEmergencyBar(NilePalette p, bool isAr) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      decoration: const BoxDecoration(
-        color: AppTheme.bgCreamAccent,
-        border: Border(bottom: BorderSide(color: AppTheme.border)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: p.bgCreamAccent,
+        border: Border(bottom: BorderSide(color: p.border)),
       ),
       child: Row(
         children: <Widget>[
-          const Icon(
-            Icons.info_outline,
-            size: 14,
-            color: AppTheme.amber,
-          ),
-          const SizedBox(width: 6),
           Expanded(
-            child: Text(
-              isAr
-                  ? 'للتوجيه الاسترشادي فقط ولا يغني عن استشارة الطبيب'
-                  : 'Decision support only — not a final medical diagnosis',
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppTheme.textSecondary,
+            child: InkWell(
+              key: const ValueKey<String>('quick_dial_123'),
+              onTap: () => _dialEmergency('123'),
+              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                decoration: BoxDecoration(
+                  color: p.crimsonBg,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                  border: Border.all(color: p.crimsonBorder),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Icon(
+                      Icons.emergency_outlined,
+                      size: 14,
+                      color: p.crimson,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        isAr ? 'الإسعاف 123' : 'Ambulance 123',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: p.crimsonText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              overflow: TextOverflow.ellipsis,
             ),
           ),
           const SizedBox(width: 8),
-          InkWell(
-            onTap: _callEmergency123,
-            child: Text(
-              isAr ? 'طوارئ: 123' : 'ER: 123',
-              style: AppTheme.monoStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.crimsonText,
+          Expanded(
+            child: InkWell(
+              key: const ValueKey<String>('quick_dial_122'),
+              onTap: () => _dialEmergency('122'),
+              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                decoration: BoxDecoration(
+                  color: p.primaryLight,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                  border: Border.all(color: p.primaryBorder),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Icon(
+                      Icons.local_police_outlined,
+                      size: 14,
+                      color: p.nileBlue,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        isAr ? 'النجدة 122' : 'Emergency 122',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: p.isDark ? p.textMain : p.nileBlue,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -393,23 +489,23 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  Widget _buildOfflineBanner(bool isAr) {
+  Widget _buildOfflineBanner(NilePalette p, bool isAr) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: const BoxDecoration(
-        color: AppTheme.crimsonBg,
-        border: Border(bottom: BorderSide(color: AppTheme.crimsonBorder)),
+      decoration: BoxDecoration(
+        color: p.crimsonBg,
+        border: Border(bottom: BorderSide(color: p.crimsonBorder)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.cloud_off_outlined,
                 size: 16,
-                color: AppTheme.crimson,
+                color: p.crimson,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -417,10 +513,10 @@ class _HomeShellState extends State<HomeShell> {
                   isAr
                       ? 'الخادم غير متصل — يرجى تشغيل FastAPI ثم المحاولة'
                       : 'Backend unreachable — check server connection',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
-                    color: AppTheme.crimsonText,
+                    color: p.crimsonText,
                   ),
                 ),
               ),
@@ -434,17 +530,9 @@ class _HomeShellState extends State<HomeShell> {
               TextButton(
                 onPressed: _checkingHealth
                     ? null
-                    : () async {
-                        final updated = await showServerConfigDialog(
-                          context,
-                          isArabic: isAr,
-                        );
-                        if (updated && mounted) {
-                          await _checkBackendHealth();
-                        }
-                      },
+                    : () => _openServerSettings(isAr),
                 style: TextButton.styleFrom(
-                  foregroundColor: AppTheme.crimsonText,
+                  foregroundColor: p.crimsonText,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   minimumSize: const Size(0, 28),
                 ),
@@ -459,7 +547,7 @@ class _HomeShellState extends State<HomeShell> {
               TextButton(
                 onPressed: _checkingHealth ? null : _checkBackendHealth,
                 style: TextButton.styleFrom(
-                  foregroundColor: AppTheme.crimsonText,
+                  foregroundColor: p.crimsonText,
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   minimumSize: const Size(0, 28),
                 ),

@@ -4,7 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:medical_guide_mobile/core/config/api_config.dart';
 import 'package:medical_guide_mobile/core/network/api_client.dart';
+import 'package:medical_guide_mobile/core/services/share_service.dart';
+import 'package:medical_guide_mobile/core/services/voice_input_service.dart';
 import 'package:medical_guide_mobile/core/storage/server_config_storage.dart';
+import 'package:medical_guide_mobile/core/storage/theme_storage.dart';
 import 'package:medical_guide_mobile/core/storage/token_storage.dart';
 import 'package:medical_guide_mobile/main.dart';
 import 'package:medical_guide_mobile/models/assessment_model.dart';
@@ -50,6 +53,86 @@ class _FakeServerConfigStorage implements BaseServerConfigStorage {
 
   @override
   Future<void> saveBaseUrl(String url) async => _savedUrl = url;
+}
+
+class _FakeThemeStorage implements BaseThemeStorage {
+  _FakeThemeStorage([this.savedDark]);
+
+  bool? savedDark;
+
+  @override
+  Future<bool?> readIsDarkMode() async => savedDark;
+
+  @override
+  Future<void> saveIsDarkMode(bool isDark) async => savedDark = isDark;
+}
+
+class _FakeShareService implements BaseShareService {
+  _FakeShareService({this.succeedNatively = false});
+
+  final bool succeedNatively;
+  String? lastText;
+  String? lastSubject;
+
+  @override
+  Future<bool> shareText({
+    required String text,
+    String? subject,
+  }) async {
+    lastText = text;
+    lastSubject = subject;
+    return succeedNatively;
+  }
+}
+
+class _FakeVoiceInputService implements BaseVoiceInputService {
+  _FakeVoiceInputService({
+    this.available = true,
+    this.simulatedSpeech = 'ألم شديد في المعدة وحموضة',
+  });
+
+  final bool available;
+  final String simulatedSpeech;
+  bool _listening = false;
+  bool? lastArabicLocaleRequested;
+  void Function(String status)? _onStatus;
+  void Function(String recognizedText, bool isFinal)? _onResult;
+
+  @override
+  bool get isListening => _listening;
+
+  @override
+  Future<bool> initialize({
+    void Function(String status)? onStatus,
+    void Function(String error)? onError,
+  }) async {
+    _onStatus = onStatus;
+    return available;
+  }
+
+  @override
+  Future<void> startListening({
+    required bool isArabic,
+    required void Function(String recognizedText, bool isFinal) onResult,
+  }) async {
+    lastArabicLocaleRequested = isArabic;
+    _listening = true;
+    _onResult = onResult;
+  }
+
+  void emitTranscript({bool isFinal = true}) {
+    _onResult?.call(simulatedSpeech, isFinal);
+    if (isFinal) {
+      _listening = false;
+      _onStatus?.call('done');
+    }
+  }
+
+  @override
+  Future<void> stopListening() async {
+    _listening = false;
+    _onStatus?.call('notListening');
+  }
 }
 
 class _FakeAuthRepository implements BaseAuthRepository {
@@ -141,6 +224,7 @@ class _FakeTriageRepository implements BaseTriageRepository {
     ),
   ];
   List<String>? lastConfirmedSymptoms;
+  String? lastSubmittedText;
 
   @override
   Future<AssessmentModel> createAssessment({
@@ -151,6 +235,7 @@ class _FakeTriageRepository implements BaseTriageRepository {
     double? patientLng,
     Map<String, dynamic>? patientContext,
   }) async {
+    lastSubmittedText = text;
     lastConfirmedSymptoms = confirmedSymptoms;
     if (text.contains('الصدر') || text.toLowerCase().contains('chest pain')) {
       return AssessmentModel(
@@ -451,7 +536,12 @@ void main() {
     });
   });
 
-  Widget buildTestApp({Future<bool> Function()? healthChecker}) {
+  Widget buildTestApp({
+    Future<bool> Function()? healthChecker,
+    _FakeThemeStorage? themeStorage,
+    BaseVoiceInputService? voiceInputService,
+    BaseShareService? shareService,
+  }) {
     final storage = _InMemoryTokenStorage();
     final serverStorage = _FakeServerConfigStorage();
     final apiClient = ApiClient(
@@ -461,6 +551,9 @@ void main() {
     return MedicalGuideMobileApp(
       apiClient: apiClient,
       serverConfigStorage: serverStorage,
+      themeStorage: themeStorage ?? _FakeThemeStorage(),
+      voiceInputService: voiceInputService ?? _FakeVoiceInputService(),
+      shareService: shareService ?? _FakeShareService(),
       authRepository: _FakeAuthRepository(),
       triageRepository: _FakeTriageRepository(),
       radiologyRepository: _FakeRadiologyRepository(),
@@ -521,16 +614,60 @@ void main() {
   });
 
   testWidgets(
-      'Symptom Triage follow-up, Copy Summary, and emergency gating work cleanly',
+      'Ebn El Nil header, 2-button Emergency Bar, Dark/Light Theme & Nile Wave render cleanly without overflow',
       (WidgetTester tester) async {
-    await tester.pumpWidget(buildTestApp());
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final themeStorage = _FakeThemeStorage(false);
+    await tester.pumpWidget(buildTestApp(themeStorage: themeStorage));
     await tester.pumpAndSettle();
 
-    expect(find.text('دليل طبي'), findsOneWidget);
+    // Branding & Header actions
+    expect(find.text('ابن النيل'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('theme_toggle_button')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('header_server_settings_button')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey<String>('nile_wave_banner')), findsOneWidget);
+
+    // Sleek 2-button Direct Emergency Bar directly below header
+    expect(find.text('الإسعاف 123'), findsOneWidget);
+    expect(find.text('النجدة 122'), findsOneWidget);
+
+    // Toggle Dark Mode and confirm persistence
+    await tester.tap(find.byKey(const ValueKey<String>('theme_toggle_button')));
+    await tester.pumpAndSettle();
+    expect(themeStorage.savedDark, isTrue);
+
+    // Tap persistent Server Settings gear icon even while backend is online
+    await tester.tap(
+      find.byKey(const ValueKey<String>('header_server_settings_button')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      'Symptom Triage follow-up, Doctor Share Summary, Copy Summary, and emergency actions work cleanly',
+      (WidgetTester tester) async {
+    final fakeShare = _FakeShareService(succeedNatively: false);
+    await tester.pumpWidget(buildTestApp(shareService: fakeShare));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ابن النيل'), findsOneWidget);
     expect(find.text('الفرز السريري الذكي للأعراض'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'حرقان في المعدة');
-    final initialAnalyze = find.text('تحليل الأعراض وتوجيه الحالة');
+    final initialAnalyze = find.text('تحليل الأعراض');
     await tester.ensureVisible(initialAnalyze);
     await tester.tap(initialAnalyze);
     await tester.pumpAndSettle();
@@ -549,12 +686,28 @@ void main() {
     expect(find.text('ارتجاع المريء'), findsOneWidget);
     expect(find.textContaining('تجنب الاستلقاء'), findsOneWidget);
 
-    // Copy Triage Report Summary button
+    // Share Summary for Doctor button (falls back cleanly to Clipboard when OS sheet unavailable)
+    lastCopiedText = null;
+    final shareBtn = find.text('مشاركة ملخص الحالة للطبيب');
+    await tester.ensureVisible(shareBtn);
+    await tester.tap(shareBtn);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(fakeShare.lastText, contains('ابن النيل'));
+    expect(fakeShare.lastText, contains('ارتجاع المريء'));
+    expect(fakeShare.lastText, contains('2026-12-10'));
+    expect(lastCopiedText, contains('ابن النيل'));
+    expect(find.text('تم نسخ ملخص الحالة للمشاركة مع الطبيب'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+
+    // Copy Report Summary button
     lastCopiedText = null;
     final copyBtn = find.text('نسخ ملخص التقرير');
     await tester.ensureVisible(copyBtn);
     await tester.tap(copyBtn);
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
     await tester.pump(const Duration(milliseconds: 250));
     expect(lastCopiedText, contains('ارتجاع المريء'));
     expect(find.text('تم نسخ ملخص التقرير الطبي بنجاح'), findsOneWidget);
@@ -562,7 +715,8 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Emergency red-flag gating suppresses home-care tips',
+  testWidgets(
+      'Emergency red-flag alert renders 1-tap Call 123, Nearest Hospital, and suppresses home-care tips',
       (WidgetTester tester) async {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
@@ -570,14 +724,56 @@ void main() {
     await tester.tap(find.text('طوارئ ألم الصدر'));
     await tester.pumpAndSettle();
 
-    final analyzeBtn = find.text('تحليل الأعراض وتوجيه الحالة');
+    final analyzeBtn = find.text('تحليل الأعراض');
     await tester.ensureVisible(analyzeBtn);
     await tester.pumpAndSettle();
     await tester.tap(analyzeBtn);
     await tester.pumpAndSettle();
 
-    expect(find.text('اتصل بالإسعاف فوراً: 123'), findsOneWidget);
+    expect(find.text('اتصل بالإسعاف 123 فوراً'), findsOneWidget);
+    expect(find.text('أقرب مستشفى طوارئ'), findsOneWidget);
     expect(find.textContaining('نصيحة مخفية للطوارئ'), findsNothing);
+  });
+
+  testWidgets(
+      'Egyptian Arabic voice input populates symptom box cleanly',
+      (WidgetTester tester) async {
+    final fakeVoice = _FakeVoiceInputService(
+      available: true,
+      simulatedSpeech: 'ألم شديد في المعدة',
+    );
+    await tester.pumpWidget(buildTestApp(voiceInputService: fakeVoice));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey<String>('voice_mic_button')));
+    await tester.pump(const Duration(milliseconds: 150));
+
+    expect(fakeVoice.lastArabicLocaleRequested, isTrue);
+    expect(
+      find.text('جاري الاستماع باللهجة المصرية... تحدّث الآن'),
+      findsOneWidget,
+    );
+
+    fakeVoice.emitTranscript(isFinal: true);
+    await tester.pumpAndSettle();
+
+    expect(find.text('ألم شديد في المعدة'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Voice input handles denied microphone permission gracefully',
+      (WidgetTester tester) async {
+    final deniedVoice = _FakeVoiceInputService(available: false);
+    await tester.pumpWidget(buildTestApp(voiceInputService: deniedVoice));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey<String>('voice_mic_button')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('تعذر تشغيل الميكروفون أو تم رفض الإذن'),
+      findsOneWidget,
+    );
   });
 
   testWidgets(
@@ -654,14 +850,14 @@ void main() {
     await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Medical Guide'), findsOneWidget);
+    expect(find.text('Ebn El Nil'), findsOneWidget);
     expect(find.text('Verified'), findsOneWidget);
     expect(find.text('Sample'), findsOneWidget);
     expect(find.text('Fee: 250 EGP'), findsOneWidget);
     expect(find.text('Maps Directions'), findsNWidgets(2));
   });
 
-  testWidgets('Body-Systems symptom dropdown appends and submits symptoms',
+  testWidgets('Body-Systems visual icon grid selects system and submits symptoms',
       (WidgetTester tester) async {
     final triageRepo = _FakeTriageRepository();
     final serverStorage = _FakeServerConfigStorage();
@@ -674,6 +870,8 @@ void main() {
       MedicalGuideMobileApp(
         apiClient: apiClient,
         serverConfigStorage: serverStorage,
+        themeStorage: _FakeThemeStorage(),
+        voiceInputService: _FakeVoiceInputService(),
         authRepository: _FakeAuthRepository(),
         triageRepository: triageRepo,
         radiologyRepository: _FakeRadiologyRepository(),
@@ -683,12 +881,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final dropdown = find.byType(DropdownButtonFormField<String>);
-    await tester.ensureVisible(dropdown);
-    await tester.tap(dropdown);
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('الجهاز التنفسي والصدر').last);
+    final respiratoryCard =
+        find.byKey(const ValueKey<String>('body_system_respiratory'));
+    await tester.ensureVisible(respiratoryCard);
+    await tester.tap(respiratoryCard);
     await tester.pumpAndSettle();
 
     final coughChip = find.text('سعال وكحة مستمرة');
@@ -698,7 +894,7 @@ void main() {
 
     expect(find.text('1 محدد'), findsOneWidget);
 
-    final analyzeBtn = find.text('تحليل الأعراض وتوجيه الحالة');
+    final analyzeBtn = find.text('تحليل الأعراض');
     await tester.ensureVisible(analyzeBtn);
     await tester.tap(analyzeBtn);
     await tester.pumpAndSettle();
@@ -770,6 +966,8 @@ void main() {
       MedicalGuideMobileApp(
         apiClient: apiClient,
         serverConfigStorage: serverStorage,
+        themeStorage: _FakeThemeStorage(),
+        voiceInputService: _FakeVoiceInputService(),
         authRepository: _FakeAuthRepository(),
         triageRepository: _FakeTriageRepository(),
         radiologyRepository: _FakeRadiologyRepository(),

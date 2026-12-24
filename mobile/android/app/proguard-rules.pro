@@ -37,3 +37,9 @@
 # OkHttp / Conscrypt optional TLS refs
 -dontwarn org.conscrypt.**
 -dontwarn okhttp3.**
+
+# Speech-to-Text, Share Plus & SharedPreferences plugins
+-keep class com.csdcorp.speech_to_text.** { *; }
+-dontwarn com.csdcorp.speech_to_text.**
+-keep class dev.fluttercommunity.plus.share.** { *; }
+-keep class io.flutter.plugins.sharedpreferences.** { *; }

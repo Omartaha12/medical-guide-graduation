@@ -38,6 +38,7 @@ class ProviderCardTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = AppTheme.of(context);
     final isClinic = provider.providerType == 'private_clinic';
     final specialtyLabel = ClinicalLabels.translateSpecialty(
       provider.specialty,
@@ -55,12 +56,10 @@ class ProviderCardTile extends StatelessWidget {
 
     return ClinicalCard(
       padding: const EdgeInsets.all(14),
-      borderColor:
-          provider.isEmergency ? AppTheme.crimsonBorder : AppTheme.border,
+      borderColor: provider.isEmergency ? p.crimsonBorder : p.border,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          // Top badges & rating
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -72,18 +71,18 @@ class ProviderCardTile extends StatelessWidget {
                     if (provider.isEmergency)
                       ClinicalBadge(
                         label: isArabic ? 'طوارئ 24 ساعة' : '24/7 ER',
-                        backgroundColor: AppTheme.crimsonBg,
-                        foregroundColor: AppTheme.crimsonText,
-                        borderColor: AppTheme.crimsonBorder,
+                        backgroundColor: p.crimsonBg,
+                        foregroundColor: p.crimsonText,
+                        borderColor: p.crimsonBorder,
                         icon: Icons.emergency_outlined,
                       ),
                     ClinicalBadge(
                       label: isClinic
                           ? (isArabic ? 'عيادة خاصة' : 'Clinic')
                           : (isArabic ? 'مستشفى' : 'Hospital'),
-                      backgroundColor: AppTheme.bgSubtle,
-                      foregroundColor: AppTheme.textSecondary,
-                      borderColor: AppTheme.border,
+                      backgroundColor: p.bgSubtle,
+                      foregroundColor: p.textSecondary,
+                      borderColor: p.border,
                       icon: isClinic
                           ? Icons.medical_services_outlined
                           : Icons.local_hospital_outlined,
@@ -93,31 +92,31 @@ class ProviderCardTile extends StatelessWidget {
                         label: isArabic
                             ? 'الكشف: ${provider.fees} ج.م'
                             : 'Fee: ${provider.fees} EGP',
-                        backgroundColor: AppTheme.primaryLight,
-                        foregroundColor: AppTheme.primaryHover,
-                        borderColor: AppTheme.primaryBorder,
+                        backgroundColor: p.primaryLight,
+                        foregroundColor: p.primaryHover,
+                        borderColor: p.primaryBorder,
                         isMono: true,
                       ),
                     if (provider.isSample)
                       ClinicalBadge(
                         label: isArabic ? 'بيانات تجريبية' : 'Sample',
-                        backgroundColor: AppTheme.amberBg,
-                        foregroundColor: AppTheme.amberText,
-                        borderColor: AppTheme.amberBorder,
+                        backgroundColor: p.amberBg,
+                        foregroundColor: p.amberText,
+                        borderColor: p.amberBorder,
                       )
                     else if (provider.source == 'live_osm')
                       ClinicalBadge(
                         label: isArabic ? 'خريطة حية' : 'Live OSM',
-                        backgroundColor: AppTheme.emeraldBg,
-                        foregroundColor: AppTheme.emeraldText,
-                        borderColor: AppTheme.emeraldBorder,
+                        backgroundColor: p.emeraldBg,
+                        foregroundColor: p.emeraldText,
+                        borderColor: p.emeraldBorder,
                       )
                     else
                       ClinicalBadge(
                         label: isArabic ? 'موثّق' : 'Verified',
-                        backgroundColor: AppTheme.emeraldBg,
-                        foregroundColor: AppTheme.emeraldText,
-                        borderColor: AppTheme.emeraldBorder,
+                        backgroundColor: p.emeraldBg,
+                        foregroundColor: p.emeraldText,
+                        borderColor: p.emeraldBorder,
                         icon: Icons.verified_outlined,
                       ),
                   ],
@@ -127,17 +126,17 @@ class ProviderCardTile extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.star_rounded,
                     size: 16,
-                    color: AppTheme.amber,
+                    color: p.amber,
                   ),
                   const SizedBox(width: 2),
                   Text(
                     provider.rating.toStringAsFixed(1),
                     style: AppTheme.monoStyle(
                       fontSize: 12,
-                      color: AppTheme.textMain,
+                      color: p.textMain,
                     ),
                   ),
                 ],
@@ -145,25 +144,23 @@ class ProviderCardTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-
-          // Facility + Specialty + Doctor Name
           Text(
             provider.facilityName.isNotEmpty
                 ? provider.facilityName
                 : provider.doctorName,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w700,
-              color: AppTheme.textMain,
+              color: p.textMain,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             specialtyLabel,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
-              color: AppTheme.primary,
+              color: p.primary,
             ),
           ),
           if (doctorDisplay.isNotEmpty &&
@@ -171,14 +168,13 @@ class ProviderCardTile extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               doctorDisplay,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
-                color: AppTheme.textSecondary,
+                color: p.textSecondary,
               ),
             ),
           ],
-
           if (provider.tagList.isNotEmpty) ...<Widget>[
             const SizedBox(height: 8),
             Wrap(
@@ -188,49 +184,45 @@ class ProviderCardTile extends StatelessWidget {
                   .map(
                     (tag) => ClinicalBadge(
                       label: tag,
-                      backgroundColor: AppTheme.bgPage,
-                      foregroundColor: AppTheme.textSecondary,
-                      borderColor: AppTheme.border,
+                      backgroundColor: p.bgPage,
+                      foregroundColor: p.textSecondary,
+                      borderColor: p.border,
                     ),
                   )
                   .toList(growable: false),
             ),
           ],
-
           if ((provider.reviewsHighlights ?? '').trim().isNotEmpty) ...<Widget>[
             const SizedBox(height: 8),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
               decoration: BoxDecoration(
-                color: AppTheme.bgPage,
+                color: p.bgPage,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: AppTheme.border),
+                border: Border.all(color: p.border),
               ),
               child: Text(
                 provider.reviewsHighlights!.trim(),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
-                  color: AppTheme.textSecondary,
+                  color: p.textSecondary,
                 ),
               ),
             ),
           ],
-
           const SizedBox(height: 10),
-          const Divider(height: 1, color: AppTheme.border),
+          Divider(height: 1, color: p.border),
           const SizedBox(height: 10),
-
-          // Address & City
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 15,
-                color: AppTheme.textMuted,
+                color: p.textMuted,
               ),
               const SizedBox(width: 6),
               Expanded(
@@ -238,21 +230,20 @@ class ProviderCardTile extends StatelessWidget {
                   cityLabel.isNotEmpty
                       ? '${provider.address} — $cityLabel'
                       : provider.address,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppTheme.textSecondary,
+                    color: p.textSecondary,
                   ),
                 ),
               ),
             ],
           ),
-
           if (provider.distanceKm != null) ...<Widget>[
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.bgSubtle,
+                color: p.bgSubtle,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
               ),
               child: Row(
@@ -262,7 +253,7 @@ class ProviderCardTile extends StatelessWidget {
                     '${provider.distanceKm!.toStringAsFixed(1)} km',
                     style: AppTheme.monoStyle(
                       fontSize: 11.5,
-                      color: AppTheme.primaryHover,
+                      color: p.primaryHover,
                     ),
                   ),
                   if (provider.estimatedDriveMinutes != null)
@@ -270,19 +261,16 @@ class ProviderCardTile extends StatelessWidget {
                       isArabic
                           ? '~${provider.estimatedDriveMinutes} دقيقة'
                           : '~${provider.estimatedDriveMinutes} min drive',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: AppTheme.textSecondary,
+                        color: p.textSecondary,
                       ),
                     ),
                 ],
               ),
             ),
           ],
-
           const SizedBox(height: 12),
-
-          // Actions: Call + Google Maps Directions
           Row(
             children: <Widget>[
               if (provider.phone.trim().isNotEmpty) ...<Widget>[
@@ -304,17 +292,17 @@ class ProviderCardTile extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () =>
                       _launchExternalUrl(context, provider.bestMapsUrl),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.directions_outlined,
                     size: 16,
-                    color: AppTheme.primary,
+                    color: p.primary,
                   ),
                   label: Text(
                     isArabic ? 'اتجاهات الخريطة' : 'Maps Directions',
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppTheme.primary,
+                      color: p.primary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

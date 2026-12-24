@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show immutable;
+import 'package:material_ui/material_ui.dart';
 
 @immutable
 class BodySystemSymptom {
@@ -21,25 +21,57 @@ class BodySystemCategory {
     required this.id,
     required this.nameAr,
     required this.nameEn,
+    required this.icon,
     required this.symptoms,
   });
 
   final String id;
   final String nameAr;
   final String nameEn;
+  final IconData icon;
   final List<BodySystemSymptom> symptoms;
 
   String localizedName({required bool isArabic}) => isArabic ? nameAr : nameEn;
 }
 
-/// Complete bilingual catalog of clinical body systems and symptom keys
-/// ported directly from `frontend/src/data/symptomsBySystem.ts`.
+/// Complete bilingual catalog of clinical body systems with visual organ icons,
+/// mapped directly to the backend's 141 canonical symptom features.
 abstract final class BodySystemsCatalog {
   static const List<BodySystemCategory> systems = <BodySystemCategory>[
     BodySystemCategory(
+      id: 'cardiac',
+      nameAr: 'القلب والأوعية',
+      nameEn: 'Heart & Vascular',
+      icon: Icons.favorite_rounded,
+      symptoms: <BodySystemSymptom>[
+        BodySystemSymptom(key: 'chest_pain', nameAr: 'ألم وضغط بالصدر', nameEn: 'Chest Pain'),
+        BodySystemSymptom(key: 'palpitations', nameAr: 'خفقان وتسارع ضربات القلب', nameEn: 'Palpitations'),
+        BodySystemSymptom(key: 'breathlessness', nameAr: 'ضيق وصعوبة في التنفس', nameEn: 'Shortness of Breath'),
+        BodySystemSymptom(key: 'sweating', nameAr: 'تعرق غزير مفاجئ', nameEn: 'Profuse Sweating'),
+        BodySystemSymptom(key: 'dizziness', nameAr: 'دوخة ودوار وعدم اتزان', nameEn: 'Dizziness'),
+        BodySystemSymptom(key: 'swollen_legs', nameAr: 'تورم الساقين والقدمين', nameEn: 'Swollen Legs'),
+      ],
+    ),
+    BodySystemCategory(
+      id: 'respiratory',
+      nameAr: 'الجهاز التنفسي والصدر',
+      nameEn: 'Lungs & Chest',
+      icon: Icons.air_rounded,
+      symptoms: <BodySystemSymptom>[
+        BodySystemSymptom(key: 'cough', nameAr: 'سعال وكحة مستمرة', nameEn: 'Persistent Cough'),
+        BodySystemSymptom(key: 'phlegm', nameAr: 'بلغم مع السعال', nameEn: 'Phlegm'),
+        BodySystemSymptom(key: 'breathlessness', nameAr: 'ضيق وصعوبة في التنفس', nameEn: 'Shortness of Breath'),
+        BodySystemSymptom(key: 'chest_pain', nameAr: 'ألم وضغط بالصدر', nameEn: 'Chest Pain'),
+        BodySystemSymptom(key: 'blood_in_sputum', nameAr: 'خروج دم مع البلغم', nameEn: 'Blood in Sputum'),
+        BodySystemSymptom(key: 'mucoid_sputum', nameAr: 'بلغم لزج ومخاطي', nameEn: 'Mucoid Sputum'),
+        BodySystemSymptom(key: 'rusty_sputum', nameAr: 'بلغم صدئ وبني اللون', nameEn: 'Rusty Sputum'),
+      ],
+    ),
+    BodySystemCategory(
       id: 'digestive',
-      nameAr: 'الجهاز الهضمي والبطن',
-      nameEn: 'Digestive & Abdomen',
+      nameAr: 'المعدة والبطن',
+      nameEn: 'Stomach & Digestive',
+      icon: Icons.local_dining_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'acidity', nameAr: 'حموضة وحرقان فم المعدة', nameEn: 'Acidity & Heartburn'),
         BodySystemSymptom(key: 'stomach_pain', nameAr: 'ألم وتقلصات في المعدة', nameEn: 'Stomach Pain'),
@@ -63,23 +95,10 @@ abstract final class BodySystemsCatalog {
       ],
     ),
     BodySystemCategory(
-      id: 'respiratory',
-      nameAr: 'الجهاز التنفسي والصدر',
-      nameEn: 'Respiratory & Chest',
-      symptoms: <BodySystemSymptom>[
-        BodySystemSymptom(key: 'cough', nameAr: 'سعال وكحة مستمرة', nameEn: 'Persistent Cough'),
-        BodySystemSymptom(key: 'phlegm', nameAr: 'بلغم مع السعال', nameEn: 'Phlegm'),
-        BodySystemSymptom(key: 'breathlessness', nameAr: 'ضيق وصعوبة في التنفس', nameEn: 'Shortness of Breath'),
-        BodySystemSymptom(key: 'chest_pain', nameAr: 'ألم وضغط بالصدر', nameEn: 'Chest Pain'),
-        BodySystemSymptom(key: 'blood_in_sputum', nameAr: 'خروج دم مع البلغم', nameEn: 'Blood in Sputum'),
-        BodySystemSymptom(key: 'mucoid_sputum', nameAr: 'بلغم لزج ومخاطي', nameEn: 'Mucoid Sputum'),
-        BodySystemSymptom(key: 'rusty_sputum', nameAr: 'بلغم صدئ وبني اللون', nameEn: 'Rusty Sputum'),
-      ],
-    ),
-    BodySystemCategory(
       id: 'neuro',
-      nameAr: 'المخ والأعصاب والصداع',
-      nameEn: 'Neurology & Headache',
+      nameAr: 'المخ والأعصاب',
+      nameEn: 'Brain & Nerves',
+      icon: Icons.psychology_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'headache', nameAr: 'صداع وألم بالرأس', nameEn: 'Headache'),
         BodySystemSymptom(key: 'dizziness', nameAr: 'دوخة ودوار وعدم اتزان', nameEn: 'Dizziness'),
@@ -94,30 +113,13 @@ abstract final class BodySystemsCatalog {
         BodySystemSymptom(key: 'blurred_and_distorted_vision', nameAr: 'تشوش وازدواجية الرؤية', nameEn: 'Blurred Vision'),
         BodySystemSymptom(key: 'anxiety', nameAr: 'قلق وتوتر عصبي وخوف', nameEn: 'Anxiety'),
         BodySystemSymptom(key: 'restlessness', nameAr: 'تململ وقلق حركي', nameEn: 'Restlessness'),
-        BodySystemSymptom(key: 'palpitations', nameAr: 'خفقان وتسارع ضربات القلب', nameEn: 'Palpitations'),
-      ],
-    ),
-    BodySystemCategory(
-      id: 'ent',
-      nameAr: 'الأنف والأذن والحنجرة',
-      nameEn: 'Ear, Nose & Throat (ENT)',
-      symptoms: <BodySystemSymptom>[
-        BodySystemSymptom(key: 'sore_throat', nameAr: 'ألم والتهاب شديد بالحلق', nameEn: 'Sore Throat'),
-        BodySystemSymptom(key: 'throat_irritation', nameAr: 'احتقان وحكة بالحلق', nameEn: 'Throat Irritation'),
-        BodySystemSymptom(key: 'patches_in_throat', nameAr: 'صديد وبقع بيضاء على اللوزتين', nameEn: 'Patches on Tonsils'),
-        BodySystemSymptom(key: 'difficulty_swallowing', nameAr: 'صعوبة وألم عند البلع', nameEn: 'Difficulty Swallowing'),
-        BodySystemSymptom(key: 'ear_pain', nameAr: 'ألم شديد في الأذن', nameEn: 'Ear Pain'),
-        BodySystemSymptom(key: 'runny_nose', nameAr: 'رشح وسيلان بالأنف', nameEn: 'Runny Nose'),
-        BodySystemSymptom(key: 'congestion', nameAr: 'انسداد واحتقان الأنف', nameEn: 'Nasal Congestion'),
-        BodySystemSymptom(key: 'continuous_sneezing', nameAr: 'عطس مستمر ومتكرر', nameEn: 'Continuous Sneezing'),
-        BodySystemSymptom(key: 'sinus_pressure', nameAr: 'ضغط وألم الجيوب الأنفية بالجبهة', nameEn: 'Sinus Pressure'),
-        BodySystemSymptom(key: 'loss_of_smell', nameAr: 'فقدان حاسة الشم', nameEn: 'Loss of Smell'),
       ],
     ),
     BodySystemCategory(
       id: 'ortho',
-      nameAr: 'العظام والمفاصل والعمود الفقري',
-      nameEn: 'Musculoskeletal & Joints',
+      nameAr: 'العظام والمفاصل',
+      nameEn: 'Bones & Joints',
+      icon: Icons.accessibility_new_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'joint_pain', nameAr: 'ألم وتيبس بالمفاصل', nameEn: 'Joint Pain'),
         BodySystemSymptom(key: 'joint_redness', nameAr: 'احمرار وسخونة حول المفصل', nameEn: 'Joint Redness'),
@@ -135,9 +137,28 @@ abstract final class BodySystemsCatalog {
       ],
     ),
     BodySystemCategory(
+      id: 'ent',
+      nameAr: 'الأنف والأذن والحلق',
+      nameEn: 'ENT & Throat',
+      icon: Icons.hearing_rounded,
+      symptoms: <BodySystemSymptom>[
+        BodySystemSymptom(key: 'sore_throat', nameAr: 'ألم والتهاب شديد بالحلق', nameEn: 'Sore Throat'),
+        BodySystemSymptom(key: 'throat_irritation', nameAr: 'احتقان وحكة بالحلق', nameEn: 'Throat Irritation'),
+        BodySystemSymptom(key: 'patches_in_throat', nameAr: 'صديد وبقع بيضاء على اللوزتين', nameEn: 'Patches on Tonsils'),
+        BodySystemSymptom(key: 'difficulty_swallowing', nameAr: 'صعوبة وألم عند البلع', nameEn: 'Difficulty Swallowing'),
+        BodySystemSymptom(key: 'ear_pain', nameAr: 'ألم شديد في الأذن', nameEn: 'Ear Pain'),
+        BodySystemSymptom(key: 'runny_nose', nameAr: 'رشح وسيلان بالأنف', nameEn: 'Runny Nose'),
+        BodySystemSymptom(key: 'congestion', nameAr: 'انسداد واحتقان الأنف', nameEn: 'Nasal Congestion'),
+        BodySystemSymptom(key: 'continuous_sneezing', nameAr: 'عطس مستمر ومتكرر', nameEn: 'Continuous Sneezing'),
+        BodySystemSymptom(key: 'sinus_pressure', nameAr: 'ضغط وألم الجيوب الأنفية بالجبهة', nameEn: 'Sinus Pressure'),
+        BodySystemSymptom(key: 'loss_of_smell', nameAr: 'فقدان حاسة الشم', nameEn: 'Loss of Smell'),
+      ],
+    ),
+    BodySystemCategory(
       id: 'derm',
-      nameAr: 'الجلدية والطفح والحساسية',
-      nameEn: 'Dermatology & Skin',
+      nameAr: 'الجلدية والطفح',
+      nameEn: 'Skin & Allergy',
+      icon: Icons.healing_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'skin_rash', nameAr: 'طفح جلدي واحمرار', nameEn: 'Skin Rash'),
         BodySystemSymptom(key: 'itching', nameAr: 'حكة وهرش جلدي', nameEn: 'Itching'),
@@ -154,8 +175,9 @@ abstract final class BodySystemsCatalog {
     ),
     BodySystemCategory(
       id: 'urinary',
-      nameAr: 'المسالك البولية والكلى',
-      nameEn: 'Urology & Kidney',
+      nameAr: 'الكلى والمسالك',
+      nameEn: 'Kidney & Urinary',
+      icon: Icons.water_drop_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'burning_micturition', nameAr: 'حرقان وألم أثناء التبول', nameEn: 'Burning Urination'),
         BodySystemSymptom(key: 'bladder_discomfort', nameAr: 'انزعاج وضغط في المثانة', nameEn: 'Bladder Discomfort'),
@@ -170,8 +192,9 @@ abstract final class BodySystemsCatalog {
     ),
     BodySystemCategory(
       id: 'general',
-      nameAr: 'أعراض عامة وحمى',
-      nameEn: 'General & Febrile',
+      nameAr: 'حمى وأعراض عامة',
+      nameEn: 'Fever & General',
+      icon: Icons.thermostat_rounded,
       symptoms: <BodySystemSymptom>[
         BodySystemSymptom(key: 'high_fever', nameAr: 'حمى وسخونية عالية (> 38.5)', nameEn: 'High Fever'),
         BodySystemSymptom(key: 'mild_fever', nameAr: 'سخونية وحمى خفيفة', nameEn: 'Mild Fever'),
@@ -187,7 +210,6 @@ abstract final class BodySystemsCatalog {
         BodySystemSymptom(key: 'loss_of_appetite', nameAr: 'فقدان تام للشهية', nameEn: 'Loss of Appetite'),
         BodySystemSymptom(key: 'excessive_hunger', nameAr: 'جوع شديد ومستمر', nameEn: 'Excessive Hunger'),
         BodySystemSymptom(key: 'swelled_lymph_nodes', nameAr: 'تورم الغدد اللمفاوية بالرقبة', nameEn: 'Swollen Lymph Nodes'),
-        BodySystemSymptom(key: 'swollen_legs', nameAr: 'تورم الساقين والقدمين', nameEn: 'Swollen Legs'),
         BodySystemSymptom(key: 'eye_redness', nameAr: 'احمرار والتهاب العينين', nameEn: 'Eye Redness'),
       ],
     ),

@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/network/api_client.dart';
+import 'core/services/share_service.dart';
+import 'core/services/voice_input_service.dart';
 import 'core/storage/server_config_storage.dart';
+import 'core/storage/theme_storage.dart';
 import 'core/storage/token_storage.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/history/history_controller.dart';
 import 'features/home/home_shell.dart';
@@ -30,6 +34,9 @@ class MedicalGuideMobileApp extends StatefulWidget {
     super.key,
     this.apiClient,
     this.serverConfigStorage,
+    this.themeStorage,
+    this.voiceInputService,
+    this.shareService,
     this.authRepository,
     this.triageRepository,
     this.radiologyRepository,
@@ -39,6 +46,9 @@ class MedicalGuideMobileApp extends StatefulWidget {
 
   final ApiClient? apiClient;
   final BaseServerConfigStorage? serverConfigStorage;
+  final BaseThemeStorage? themeStorage;
+  final BaseVoiceInputService? voiceInputService;
+  final BaseShareService? shareService;
   final BaseAuthRepository? authRepository;
   final BaseTriageRepository? triageRepository;
   final BaseRadiologyRepository? radiologyRepository;
@@ -53,6 +63,9 @@ class _MedicalGuideMobileAppState extends State<MedicalGuideMobileApp> {
   bool _isArabic = true;
 
   late final ApiClient _apiClient;
+  late final ThemeController _themeController;
+  late final BaseVoiceInputService _voiceInputService;
+  late final BaseShareService _shareService;
   late final BaseAuthRepository _authRepository;
   late final BaseTriageRepository _triageRepository;
   late final BaseRadiologyRepository _radiologyRepository;
@@ -67,6 +80,12 @@ class _MedicalGuideMobileAppState extends State<MedicalGuideMobileApp> {
           serverConfigStorage:
               widget.serverConfigStorage ?? SecureServerConfigStorage(),
         );
+    _themeController = ThemeController(
+      widget.themeStorage ?? SharedPrefsThemeStorage(),
+    );
+    _voiceInputService =
+        widget.voiceInputService ?? DeviceSpeechToTextService();
+    _shareService = widget.shareService ?? DeviceShareService();
     _authRepository =
         widget.authRepository ?? ApiAuthRepository(_apiClient);
     _triageRepository =
@@ -78,10 +97,18 @@ class _MedicalGuideMobileAppState extends State<MedicalGuideMobileApp> {
   }
 
   @override
+  void dispose() {
+    _themeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<ApiClient>.value(value: _apiClient),
+        Provider<BaseShareService>.value(value: _shareService),
+        ChangeNotifierProvider<ThemeController>.value(value: _themeController),
         ChangeNotifierProvider<AuthController>(
           create: (_) => AuthController(_authRepository),
         ),
@@ -101,19 +128,26 @@ class _MedicalGuideMobileAppState extends State<MedicalGuideMobileApp> {
           ),
         ),
       ],
-      child: MaterialApp(
-        title: 'Medical Guide | دليل طبي',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.buildTheme(isArabic: _isArabic),
-        home: HomeShell(
-          isArabic: _isArabic,
-          healthChecker: widget.healthChecker,
-          onLanguageChanged: (val) {
-            if (_isArabic != val) {
-              setState(() => _isArabic = val);
-            }
-          },
-        ),
+      child: Consumer<ThemeController>(
+        builder: (context, themeController, _) {
+          return MaterialApp(
+            title: 'ابن النيل | Ebn El Nil',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.buildLightTheme(isArabic: _isArabic),
+            darkTheme: AppTheme.buildDarkTheme(isArabic: _isArabic),
+            themeMode: themeController.themeMode,
+            home: HomeShell(
+              isArabic: _isArabic,
+              healthChecker: widget.healthChecker,
+              voiceInputService: _voiceInputService,
+              onLanguageChanged: (val) {
+                if (_isArabic != val) {
+                  setState(() => _isArabic = val);
+                }
+              },
+            ),
+          );
+        },
       ),
     );
   }

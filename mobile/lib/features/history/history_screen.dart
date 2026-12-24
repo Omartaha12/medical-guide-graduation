@@ -68,6 +68,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
     final auth = context.watch<AuthController>();
     final history = context.watch<HistoryController>();
     final apiClient = context.read<ApiClient>();
@@ -86,10 +87,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.dns_outlined,
                   size: 18,
-                  color: AppTheme.primary,
+                  color: p.primary,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -98,10 +99,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     children: <Widget>[
                       Text(
                         isAr ? 'اتصال السيرفر الحالي' : 'Active Server URL',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.textMain,
+                          color: p.textMain,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -111,7 +112,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           apiClient.baseUrl,
                           style: AppTheme.monoStyle(
                             fontSize: 11,
-                            color: AppTheme.textSecondary,
+                            color: p.textSecondary,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -130,9 +131,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   ),
                   child: Text(
                     isAr ? 'إعدادات السيرفر' : 'Server URL',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppTheme.primary,
+                      color: p.primary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -180,22 +181,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
               IconButton(
                 onPressed: history.isLoading ? null : _refresh,
                 tooltip: isAr ? 'تحديث السجل' : 'Refresh',
-                icon: const Icon(Icons.refresh, color: AppTheme.primary),
+                icon: Icon(Icons.refresh, color: p.primary),
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (history.isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 28),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
               child: Center(
-                child: CircularProgressIndicator(color: AppTheme.primary),
+                child: CircularProgressIndicator(color: p.primary),
               ),
             )
           else if (_segment == 0)
-            _buildAssessmentsList(auth, history.assessments, isAr)
+            _buildAssessmentsList(auth, history.assessments, p, isAr)
           else
-            _buildImagesList(history.images, isAr),
+            _buildImagesList(history.images, p, isAr),
         ],
       ),
     );
@@ -204,22 +205,23 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget _buildAssessmentsList(
     AuthController auth,
     List<AssessmentModel> items,
+    NilePalette p,
     bool isAr,
   ) {
     if (!auth.isAuthenticated) {
       return ClinicalCard(
         child: Column(
           children: <Widget>[
-            const Icon(Icons.lock_outline, size: 28, color: AppTheme.textMuted),
+            Icon(Icons.lock_outline, size: 28, color: p.textMuted),
             const SizedBox(height: 8),
             Text(
               isAr
                   ? 'يتطلب سجل الأعراض تسجيل الدخول بحساب المريض التجريبي.'
                   : 'Sign in with Demo Patient to view personal triage records.',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
-                color: AppTheme.textSecondary,
+                color: p.textSecondary,
               ),
             ),
           ],
@@ -234,7 +236,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               ? 'لا توجد فحوصات أعراض محفوظة حتى الآن.'
               : 'No clinical triage assessments recorded yet.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+          style: TextStyle(fontSize: 13, color: p.textSecondary),
         ),
       );
     }
@@ -267,27 +269,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ? (isAr ? 'عاجل' : 'Urgent')
                               : (isAr ? 'روتيني' : 'Routine'),
                       backgroundColor: isEmerg
-                          ? AppTheme.crimsonBg
+                          ? p.crimsonBg
                           : isUrgent
-                              ? AppTheme.amberBg
-                              : AppTheme.emeraldBg,
+                              ? p.amberBg
+                              : p.emeraldBg,
                       foregroundColor: isEmerg
-                          ? AppTheme.crimsonText
+                          ? p.crimsonText
                           : isUrgent
-                              ? AppTheme.amberText
-                              : AppTheme.emeraldText,
+                              ? p.amberText
+                              : p.emeraldText,
                       borderColor: isEmerg
-                          ? AppTheme.crimsonBorder
+                          ? p.crimsonBorder
                           : isUrgent
-                              ? AppTheme.amberBorder
-                              : AppTheme.emeraldBorder,
+                              ? p.amberBorder
+                              : p.emeraldBorder,
                     ),
                     const Spacer(),
                     Text(
                       _formatDate(a.createdAt),
                       style: AppTheme.monoStyle(
                         fontSize: 11,
-                        color: AppTheme.textMuted,
+                        color: p.textMuted,
                       ),
                     ),
                   ],
@@ -297,20 +299,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   a.rawText,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
                 if (diseaseLabel.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text(
                     '$diseaseLabel • $specialtyLabel',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.primary,
+                      color: p.primary,
                     ),
                   ),
                 ],
@@ -322,7 +324,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  Widget _buildImagesList(List<ImageUploadModel> items, bool isAr) {
+  Widget _buildImagesList(
+    List<ImageUploadModel> items,
+    NilePalette p,
+    bool isAr,
+  ) {
     if (items.isEmpty) {
       return ClinicalCard(
         child: Text(
@@ -330,7 +336,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               ? 'لا توجد تحاليل أشعة أو روشتات محفوظة حتى الآن.'
               : 'No saved imaging or OCR analyses found.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+          style: TextStyle(fontSize: 13, color: p.textSecondary),
         ),
       );
     }
@@ -348,16 +354,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   children: <Widget>[
                     ClinicalBadge(
                       label: img.modality,
-                      backgroundColor: AppTheme.primaryLight,
-                      foregroundColor: AppTheme.primaryHover,
-                      borderColor: AppTheme.primaryBorder,
+                      backgroundColor: p.primaryLight,
+                      foregroundColor: p.primaryHover,
+                      borderColor: p.primaryBorder,
                     ),
                     const Spacer(),
                     Text(
                       _formatDate(img.createdAt),
                       style: AppTheme.monoStyle(
                         fontSize: 11,
-                        color: AppTheme.textMuted,
+                        color: p.textMuted,
                       ),
                     ),
                   ],
@@ -365,10 +371,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 const SizedBox(height: 6),
                 Text(
                   img.originalFilename,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
                 if ((img.extractedText ?? '').trim().isNotEmpty) ...<Widget>[
@@ -377,9 +383,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     img.extractedText!.trim(),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppTheme.textSecondary,
+                      color: p.textSecondary,
                     ),
                   ),
                 ],

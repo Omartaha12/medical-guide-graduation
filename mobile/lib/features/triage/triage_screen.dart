@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/services/voice_input_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/theme_controller.dart';
 import '../../core/utils/clinical_labels.dart';
 import '../../models/assessment_model.dart';
 import '../../models/provider_model.dart';
 import '../../shared/widgets/clinical_widgets.dart';
+import '../../shared/widgets/nile_brand_widgets.dart';
 import '../providers/provider_card_tile.dart';
 import 'body_systems_data.dart';
 import 'triage_controller.dart';
@@ -16,22 +19,55 @@ class TriageScreen extends StatefulWidget {
     super.key,
     required this.isArabic,
     required this.onViewDoctorsForSpecialty,
+    this.voiceInputService,
   });
 
   final bool isArabic;
   final ValueChanged<String> onViewDoctorsForSpecialty;
+  final BaseVoiceInputService? voiceInputService;
 
   @override
   State<TriageScreen> createState() => _TriageScreenState();
 }
 
-class _TriageScreenState extends State<TriageScreen> {
+class _TriageScreenState extends State<TriageScreen>
+    with SingleTickerProviderStateMixin {
   final TextEditingController _textController = TextEditingController();
+  late BaseVoiceInputService _voiceService;
+  late final AnimationController _micPulseController;
+
   bool _showBodySystems = true;
   bool _showIntakeOptions = false;
+  bool _isListening = false;
+  bool _isDisposed = false;
+  String? _voiceError;
+  String _voicePrefix = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _voiceService = widget.voiceInputService ?? DeviceSpeechToTextService();
+    _micPulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant TriageScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.voiceInputService != widget.voiceInputService) {
+      _voiceService.stopListening();
+      _stopPulse();
+      _voiceService = widget.voiceInputService ?? DeviceSpeechToTextService();
+    }
+  }
 
   @override
   void dispose() {
+    _isDisposed = true;
+    _micPulseController.dispose();
+    _voiceService.stopListening();
     _textController.dispose();
     super.dispose();
   }
@@ -39,6 +75,140 @@ class _TriageScreenState extends State<TriageScreen> {
   Future<void> _callHotline(String number) async {
     final uri = Uri(scheme: 'tel', path: number);
     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> _openNearestEmergencyHospital(AssessmentModel assessment) async {
+    final sortedEmergency = assessment.recommendedProviders
+        .where((p) => p.isEmergency)
+        .toList()
+      ..sort(ProviderModel.compareByVerifiedPriority);
+    final candidate = sortedEmergency.isNotEmpty
+        ? sortedEmergency.first
+        : (assessment.recommendedProviders.isNotEmpty
+            ? assessment.recommendedProviders.first
+            : null);
+
+    final targetUrl = candidate?.bestMapsUrl ??
+        'https://www.google.com/maps/search/?api=1&query=emergency+hospital+near+me';
+    final uri = Uri.tryParse(targetUrl);
+    if (uri == null) return;
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.isArabic
+                ? 'تعذر فتح خرائط الطوارئ على هذا الجهاز.'
+                : 'Unable to open emergency maps on this device.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _toggleVoiceInput(
+    TriageController controller,
+    bool isAr,
+  ) async {
+    if (_isListening) {
+      await _voiceService.stopListening();
+      _stopPulse();
+      return;
+    }
+
+    setState(() {
+      _voiceError = null;
+      _voicePrefix = _textController.text.trim();
+    });
+
+    final available = await _voiceService.initialize(
+      onStatus: (status) {
+        if (_isDisposed || !mounted) return;
+        if (status == 'done' || status == 'notListening') {
+          _stopPulse();
+        }
+      },
+      onError: (errMsg) {
+        if (_isDisposed || !mounted) return;
+        _stopPulse();
+        setState(() {
+          _voiceError = _friendlyVoiceError(errMsg, isAr);
+        });
+      },
+    );
+
+    if (_isDisposed || !mounted) return;
+    if (!available) {
+      setState(() {
+        _voiceError = isAr
+            ? 'تعذر تشغيل الميكروفون أو تم رفض الإذن. يمكنك كتابة الأعراض يدوياً.'
+            : 'Voice input unavailable or microphone permission denied. Please type symptoms.';
+      });
+      return;
+    }
+
+    setState(() => _isListening = true);
+    _micPulseController.repeat(reverse: true);
+
+    try {
+      await _voiceService.startListening(
+        isArabic: isAr,
+        onResult: (words, isFinal) {
+          if (_isDisposed || !mounted) return;
+          final cleanWords = words.trim();
+          if (cleanWords.isNotEmpty) {
+            final sep = isAr ? '، ' : ', ';
+            final combined = _voicePrefix.isEmpty
+                ? cleanWords
+                : '$_voicePrefix$sep$cleanWords';
+            _textController.value = TextEditingValue(
+              text: combined,
+              selection: TextSelection.collapsed(offset: combined.length),
+            );
+            controller.setSymptomText(combined);
+          }
+          if (isFinal) {
+            _stopPulse();
+          }
+        },
+      );
+    } catch (_) {
+      if (_isDisposed || !mounted) return;
+      _stopPulse();
+      setState(() {
+        _voiceError = isAr
+            ? 'حدث خطأ أثناء التسجيل الصوتي. يرجى المحاولة أو الكتابة.'
+            : 'Voice recording failed. Please try again or type manually.';
+      });
+    }
+  }
+
+  void _stopPulse() {
+    if (_isDisposed) return;
+    if (_micPulseController.isAnimating) {
+      _micPulseController.stop();
+      _micPulseController.value = 0.0;
+    }
+    if (mounted && _isListening) {
+      setState(() => _isListening = false);
+    }
+  }
+
+  String _friendlyVoiceError(String raw, bool isAr) {
+    final lower = raw.toLowerCase();
+    if (lower.contains('permission')) {
+      return isAr
+          ? 'تم رفض إذن الميكروفون. فعّل إذن التسجيل الصوتي من إعدادات التطبيق.'
+          : 'Microphone permission denied. Enable audio permission in settings.';
+    }
+    if (lower.contains('no_match') || lower.contains('timeout')) {
+      return isAr
+          ? 'لم يتم سماع كلام واضح. اضغط الميكروفون وتحدث مرة أخرى.'
+          : 'No speech detected. Tap the microphone and try speaking clearly.';
+    }
+    return isAr
+        ? 'تعذر إتمام الإدخال الصوتي حالياً. يمكنك كتابة الأعراض يدوياً.'
+        : 'Voice recognition unavailable right now. Please type symptoms.';
   }
 
   int _differentialWeight(String? level, int rank, int total) {
@@ -56,15 +226,22 @@ class _TriageScreenState extends State<TriageScreen> {
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isArabic;
+    final p = AppTheme.of(context);
     final controller = context.watch<TriageController>();
+    final themeController = context.watch<ThemeController>();
     final assessment = controller.assessment;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _buildInputCard(controller, isAr),
+          NileWaveBanner(
+            isArabic: isAr,
+            isDark: themeController.isDark,
+          ),
+          const SizedBox(height: 12),
+          _buildInputCard(controller, p, isAr),
           if (controller.errorMessage != null) ...<Widget>[
             const SizedBox(height: 12),
             ClinicalErrorBanner(message: controller.errorMessage!),
@@ -74,12 +251,12 @@ class _TriageScreenState extends State<TriageScreen> {
             ClinicalCard(
               child: Row(
                 children: <Widget>[
-                  const SizedBox(
+                  SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      color: AppTheme.primary,
+                      color: p.primary,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -88,9 +265,10 @@ class _TriageScreenState extends State<TriageScreen> {
                       isAr
                           ? 'جاري تحليل الأعراض ومطابقتها سريرياً...'
                           : 'Evaluating symptoms with calibrated triage model...',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
+                        color: p.textMain,
                       ),
                     ),
                   ),
@@ -101,21 +279,26 @@ class _TriageScreenState extends State<TriageScreen> {
           if (assessment != null) ...<Widget>[
             const SizedBox(height: 14),
             if (assessment.status == 'safety_alert')
-              _buildCrisisAlertCard(controller, isAr)
+              _buildCrisisAlertCard(controller, p, isAr)
             else if (assessment.status == 'emergency_alert')
-              _buildEmergencyCard(assessment, controller, isAr)
+              _buildEmergencyCard(assessment, controller, p, isAr)
             else if (assessment.status == 'more_symptoms_needed')
-              _buildFollowUpCard(assessment, controller, isAr)
+              _buildFollowUpCard(assessment, controller, p, isAr)
             else
-              _buildDossierCard(assessment, controller, isAr),
+              _buildDossierCard(assessment, controller, p, isAr),
           ],
         ],
       ),
     );
   }
 
-  Widget _buildInputCard(TriageController controller, bool isAr) {
+  Widget _buildInputCard(
+    TriageController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
     return ClinicalCard(
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -124,14 +307,14 @@ class _TriageScreenState extends State<TriageScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryLight,
+                  color: p.primaryLight,
                   borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                  border: Border.all(color: AppTheme.primaryBorder),
+                  border: Border.all(color: p.primaryBorder),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.health_and_safety_outlined,
-                  color: AppTheme.primary,
-                  size: 20,
+                  color: p.primary,
+                  size: 19,
                 ),
               ),
               const SizedBox(width: 10),
@@ -140,20 +323,22 @@ class _TriageScreenState extends State<TriageScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      isAr ? 'الفرز السريري الذكي للأعراض' : 'Clinical Symptom Triage',
-                      style: const TextStyle(
-                        fontSize: 15.5,
+                      isAr
+                          ? 'الفرز السريري الذكي للأعراض'
+                          : 'Clinical Symptom Triage',
+                      style: TextStyle(
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textMain,
+                        color: p.textMain,
                       ),
                     ),
                     Text(
                       isAr
-                          ? 'صف ما تشعر به بالعربية أو الإنجليزية للحصول على توجيه مبدئي دقيق'
-                          : 'Describe symptoms in Arabic or English for clinical triage routing',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textSecondary,
+                          ? 'اكتب الأعراض أو اضغط الميكروفون للتحدث باللهجة المصرية'
+                          : 'Type symptoms or tap the mic for voice input',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: p.textSecondary,
                       ),
                     ),
                   ],
@@ -161,25 +346,103 @@ class _TriageScreenState extends State<TriageScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
+
+          // Symptom Input with Integrated Egyptian Arabic Voice Mic
           TextField(
             controller: _textController,
             maxLines: 3,
             minLines: 2,
-            onChanged: controller.setSymptomText,
+            onChanged: (val) {
+              controller.setSymptomText(val);
+              setState(() {});
+            },
+            style: TextStyle(color: p.textMain, fontSize: 13.5),
             decoration: InputDecoration(
               hintText: isAr
                   ? 'مثال: عندي صداع ودوخة وحرقان في المعدة من الصبح...'
                   : 'e.g., severe burning stomach pain and acid reflux after eating...',
-              hintStyle: const TextStyle(
-                fontSize: 12.5,
-                color: AppTheme.textMuted,
+              hintStyle: TextStyle(
+                fontSize: 12,
+                color: p.textMuted,
+              ),
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (_textController.text.isNotEmpty)
+                    IconButton(
+                      onPressed: controller.isLoading
+                          ? null
+                          : () {
+                              _textController.clear();
+                              controller.setSymptomText('');
+                              setState(() {});
+                            },
+                      tooltip: isAr ? 'مسح' : 'Clear',
+                      icon: Icon(Icons.close, size: 17, color: p.textMuted),
+                    ),
+                  _buildMicSuffixButton(controller, p, isAr),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 10),
 
-          // Quick Example Chips
+          if (_isListening) ...<Widget>[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              decoration: BoxDecoration(
+                color: p.crimsonBg,
+                borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                border: Border.all(color: p.crimsonBorder),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Icon(Icons.graphic_eq, size: 16, color: p.crimson),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      isAr
+                          ? 'جاري الاستماع باللهجة المصرية... تحدّث الآن'
+                          : 'Listening... speak your symptoms clearly',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: p.crimsonText,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => _toggleVoiceInput(controller, isAr),
+                    style: TextButton.styleFrom(
+                      foregroundColor: p.crimsonText,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      minimumSize: const Size(0, 26),
+                    ),
+                    child: Text(
+                      isAr ? 'إيقاف' : 'Stop',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+
+          if (_voiceError != null) ...<Widget>[
+            const SizedBox(height: 8),
+            ClinicalErrorBanner(
+              message: _voiceError!,
+              onDismiss: () => setState(() => _voiceError = null),
+            ),
+          ],
+
+          const SizedBox(height: 8),
+
+          // Quick Symptom Example Chips
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -188,31 +451,58 @@ class _TriageScreenState extends State<TriageScreen> {
               return ActionChip(
                 label: Text(
                   label,
-                  style: const TextStyle(
-                    fontSize: 11.5,
+                  style: TextStyle(
+                    fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
-                backgroundColor: AppTheme.bgSubtle,
-                side: const BorderSide(color: AppTheme.border),
+                backgroundColor: p.bgSubtle,
+                side: BorderSide(color: p.border),
                 onPressed: controller.isLoading
                     ? null
                     : () {
                         final text = preset['text']!;
                         _textController.text = text;
                         controller.setSymptomText(text);
+                        setState(() {});
                       },
               );
             }).toList(growable: false),
           ),
+
           const SizedBox(height: 12),
 
-          // Body-Systems Symptom Dropdown & Interactive Picker
-          _buildBodySystemsSection(controller, isAr),
+          // Primary Full-Width CTA directly below input & quick chips (above the fold)
+          SizedBox(
+            width: double.infinity,
+            height: 44,
+            child: FilledButton.icon(
+              key: const ValueKey<String>('analyze_symptoms_cta'),
+              onPressed: controller.isLoading
+                  ? null
+                  : () => controller.analyzeSymptoms(
+                        text: _textController.text,
+                        isArabic: isAr,
+                      ),
+              icon: const Icon(Icons.medical_information_outlined, size: 18),
+              label: Text(
+                isAr ? 'تحليل الأعراض' : 'Analyze Symptoms',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 14),
+
+          // Body Systems Visual Organ Cards Grid
+          _buildBodySystemsSection(controller, p, isAr),
           const SizedBox(height: 10),
 
-          // Collapsible Patient Profile Controls
+          // Collapsible Intake Profile Controls
           InkWell(
             onTap: () =>
                 setState(() => _showIntakeOptions = !_showIntakeOptions),
@@ -220,34 +510,30 @@ class _TriageScreenState extends State<TriageScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                color: AppTheme.bgPage,
+                color: p.bgPage,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: AppTheme.border),
+                border: Border.all(color: p.border),
               ),
               child: Row(
                 children: <Widget>[
-                  const Icon(
-                    Icons.tune,
-                    size: 16,
-                    color: AppTheme.primary,
-                  ),
+                  Icon(Icons.tune, size: 16, color: p.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       isAr
                           ? 'بيانات المريض المبدئية (العمر، الشدة، المدة)'
                           : 'Intake Profile (Age, Sex, Duration, Severity)',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppTheme.textSecondary,
+                        color: p.textSecondary,
                       ),
                     ),
                   ),
                   Icon(
                     _showIntakeOptions ? Icons.expand_less : Icons.expand_more,
                     size: 18,
-                    color: AppTheme.textSecondary,
+                    color: p.textSecondary,
                   ),
                 ],
               ),
@@ -259,9 +545,9 @@ class _TriageScreenState extends State<TriageScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppTheme.bgPage,
+                color: p.bgPage,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: AppTheme.border),
+                border: Border.all(color: p.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -273,27 +559,32 @@ class _TriageScreenState extends State<TriageScreen> {
                       _choicePill(
                         label: isAr ? 'بالغ' : 'Adult',
                         selected: controller.ageGroup == 'adult',
+                        p: p,
                         onTap: () => controller.updateIntake(ageGroup: 'adult'),
                       ),
                       _choicePill(
                         label: isAr ? 'طفل' : 'Child',
                         selected: controller.ageGroup == 'child',
+                        p: p,
                         onTap: () => controller.updateIntake(ageGroup: 'child'),
                       ),
                       _choicePill(
                         label: isAr ? 'كبير سن' : 'Elderly',
                         selected: controller.ageGroup == 'elderly',
+                        p: p,
                         onTap: () =>
                             controller.updateIntake(ageGroup: 'elderly'),
                       ),
                       _choicePill(
                         label: isAr ? 'ذكر' : 'Male',
                         selected: controller.sex == 'male',
+                        p: p,
                         onTap: () => controller.updateIntake(sex: 'male'),
                       ),
                       _choicePill(
                         label: isAr ? 'أنثى' : 'Female',
                         selected: controller.sex == 'female',
+                        p: p,
                         onTap: () => controller.updateIntake(sex: 'female'),
                       ),
                     ],
@@ -305,9 +596,10 @@ class _TriageScreenState extends State<TriageScreen> {
                         isAr
                             ? 'شدة الأعراض: ${controller.severity}/10'
                             : 'Severity: ${controller.severity}/10',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
+                          color: p.textMain,
                         ),
                       ),
                       Expanded(
@@ -316,7 +608,7 @@ class _TriageScreenState extends State<TriageScreen> {
                           min: 1,
                           max: 10,
                           divisions: 9,
-                          activeColor: AppTheme.primary,
+                          activeColor: p.primary,
                           onChanged: (v) =>
                               controller.updateIntake(severity: v.round()),
                         ),
@@ -327,48 +619,83 @@ class _TriageScreenState extends State<TriageScreen> {
               ),
             ),
           ],
-
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: controller.isLoading
-                  ? null
-                  : () => controller.analyzeSymptoms(
-                        text: _textController.text,
-                        isArabic: isAr,
-                      ),
-              icon: const Icon(Icons.search, size: 18),
-              label: Text(
-                isAr ? 'تحليل الأعراض وتوجيه الحالة' : 'Analyze Symptoms',
-              ),
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildCrisisAlertCard(TriageController controller, bool isAr) {
+  Widget _buildMicSuffixButton(
+    TriageController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
+    return AnimatedBuilder(
+      animation: _micPulseController,
+      builder: (context, child) {
+        final scale =
+            _isListening ? 1.0 + (_micPulseController.value * 0.16) : 1.0;
+        return Transform.scale(
+          scale: scale,
+          child: Container(
+            margin: const EdgeInsetsDirectional.only(end: 6),
+            decoration: _isListening
+                ? BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: p.crimsonBg,
+                    border: Border.all(color: p.crimson, width: 1.4),
+                  )
+                : BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: p.primaryLight,
+                  ),
+            child: IconButton(
+              key: const ValueKey<String>('voice_mic_button'),
+              onPressed: controller.isLoading
+                  ? null
+                  : () => _toggleVoiceInput(controller, isAr),
+              tooltip: _isListening
+                  ? (isAr ? 'إيقاف التسجيل' : 'Stop Listening')
+                  : (isAr
+                      ? 'إدخال صوتي باللهجة المصرية'
+                      : 'Egyptian Arabic Voice Input'),
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: EdgeInsets.zero,
+              icon: Icon(
+                _isListening ? Icons.mic : Icons.mic_none_rounded,
+                size: 20,
+                color: _isListening ? p.crimson : p.primary,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCrisisAlertCard(
+    TriageController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
     return ClinicalCard(
-      color: AppTheme.amberBg,
-      borderColor: AppTheme.amberBorder,
+      color: p.amberBg,
+      borderColor: p.amberBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(Icons.support_agent, color: AppTheme.amberText),
+              Icon(Icons.support_agent, color: p.amberText),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   isAr
                       ? 'دعم فوري متاح — لست وحدك'
                       : 'Immediate Support Available — You Are Not Alone',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
               ),
@@ -379,7 +706,7 @@ class _TriageScreenState extends State<TriageScreen> {
             isAr
                 ? 'يرجى التواصل فوراً مع خط الدعم النفسي السري في مصر أو خدمة الإسعاف والطوارئ.'
                 : 'Please contact confidential mental health crisis support or emergency medical services right away.',
-            style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+            style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),
           const SizedBox(height: 12),
           Row(
@@ -388,7 +715,8 @@ class _TriageScreenState extends State<TriageScreen> {
                 child: FilledButton.icon(
                   onPressed: () => _callHotline('16328'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF1D4ED8),
+                    backgroundColor: const Color(0xFF0D4F6B),
+                    foregroundColor: Colors.white,
                   ),
                   icon: const Icon(Icons.phone, size: 16),
                   label: Text(isAr ? 'الدعم: 16328' : 'Support: 16328'),
@@ -399,7 +727,8 @@ class _TriageScreenState extends State<TriageScreen> {
                 child: FilledButton.icon(
                   onPressed: () => _callHotline('123'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.crimson,
+                    backgroundColor: p.crimson,
+                    foregroundColor: Colors.white,
                   ),
                   icon: const Icon(Icons.emergency, size: 16),
                   label: Text(isAr ? 'الإسعاف: 123' : 'Ambulance: 123'),
@@ -417,21 +746,70 @@ class _TriageScreenState extends State<TriageScreen> {
     );
   }
 
+  Widget _buildRedFlagBannerActions(
+    AssessmentModel assessment,
+    NilePalette p,
+    bool isAr,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            key: const ValueKey<String>('emergency_call_123_btn'),
+            onPressed: () => _callHotline('123'),
+            style: FilledButton.styleFrom(
+              backgroundColor: p.crimson,
+              foregroundColor: Colors.white,
+            ),
+            icon: const Icon(Icons.phone_in_talk, size: 17),
+            label: Text(
+              isAr ? 'اتصل بالإسعاف 123 فوراً' : 'Call Ambulance 123 Now',
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            key: const ValueKey<String>('nearest_er_hospital_btn'),
+            onPressed: () => _openNearestEmergencyHospital(assessment),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: p.bgCard,
+              foregroundColor: p.crimsonText,
+              side: BorderSide(color: p.crimsonBorder),
+            ),
+            icon: Icon(Icons.local_hospital_rounded, size: 17, color: p.crimson),
+            label: Text(
+              isAr ? 'أقرب مستشفى طوارئ' : 'Nearest Emergency Hospital',
+              style: TextStyle(
+                color: p.crimsonText,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildEmergencyCard(
     AssessmentModel assessment,
     TriageController controller,
+    NilePalette p,
     bool isAr,
   ) {
     final sortedEmergency = assessment.recommendedProviders
-        .where((p) => p.isEmergency)
+        .where((prov) => prov.isEmergency)
         .toList()
       ..sort(ProviderModel.compareByVerifiedPriority);
     final emergencyFacilities =
         sortedEmergency.take(3).toList(growable: false);
 
     return ClinicalCard(
-      color: AppTheme.crimsonBg,
-      borderColor: AppTheme.crimsonBorder,
+      color: p.crimsonBg,
+      borderColor: p.crimsonBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -440,7 +818,7 @@ class _TriageScreenState extends State<TriageScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppTheme.crimson,
+                  color: p.crimson,
                   borderRadius: BorderRadius.circular(AppTheme.radiusSm),
                 ),
                 child: const Icon(
@@ -458,17 +836,17 @@ class _TriageScreenState extends State<TriageScreen> {
                       isAr ? 'إنذار طوارئ عاجل' : 'CRITICAL RED-FLAG EMERGENCY',
                       style: AppTheme.monoStyle(
                         fontSize: 10.5,
-                        color: AppTheme.crimsonText,
+                        color: p.crimsonText,
                       ),
                     ),
                     Text(
                       isAr
                           ? 'توجه فوراً لأقرب قسم طوارئ'
                           : 'Seek Immediate Emergency Care',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.crimsonText,
+                        color: p.crimsonText,
                       ),
                     ),
                   ],
@@ -482,16 +860,16 @@ class _TriageScreenState extends State<TriageScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: p.bgCard,
                 borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: AppTheme.crimsonBorder),
+                border: Border.all(color: p.crimsonBorder),
               ),
               child: Text(
                 assessment.emergencyInstructions!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: AppTheme.textMain,
+                  color: p.textMain,
                 ),
               ),
             )
@@ -500,38 +878,39 @@ class _TriageScreenState extends State<TriageScreen> {
               isAr
                   ? 'الأعراض المدخلة قد تشير إلى حالة طبية طارئة. لا تنتظر ولا تعتمد على الرعاية المنزلية.'
                   : 'Entered symptoms suggest a potentially urgent condition. Do not delay emergency evaluation.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
-                color: AppTheme.crimsonText,
+                color: p.crimsonText,
               ),
             ),
           const SizedBox(height: 12),
+          _buildRedFlagBannerActions(assessment, p, isAr),
+          const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: () => _callHotline('123'),
-              style: FilledButton.styleFrom(backgroundColor: AppTheme.crimson),
-              icon: const Icon(Icons.phone_in_talk, size: 17),
-              label: Text(
-                isAr ? 'اتصل بالإسعاف فوراً: 123' : 'Call Ambulance Now: 123',
+            child: ShareDoctorSummaryButton(
+              summaryText: ClinicalLabels.formatTriageSummary(
+                assessment: assessment,
+                isArabic: isAr,
               ),
+              isArabic: isAr,
             ),
           ),
           if (emergencyFacilities.isNotEmpty) ...<Widget>[
             const SizedBox(height: 14),
             Text(
               isAr ? 'أقرب مستشفيات الطوارئ:' : 'Nearest Emergency Hospitals:',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.crimsonText,
+                color: p.crimsonText,
               ),
             ),
             const SizedBox(height: 8),
             ...emergencyFacilities.map(
-              (p) => Padding(
+              (prov) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: ProviderCardTile(provider: p, isArabic: isAr),
+                child: ProviderCardTile(provider: prov, isArabic: isAr),
               ),
             ),
           ],
@@ -549,6 +928,7 @@ class _TriageScreenState extends State<TriageScreen> {
   Widget _buildFollowUpCard(
     AssessmentModel assessment,
     TriageController controller,
+    NilePalette p,
     bool isAr,
   ) {
     final answers = controller.followUpAnswers;
@@ -558,21 +938,17 @@ class _TriageScreenState extends State<TriageScreen> {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
-                Icons.quiz_outlined,
-                color: AppTheme.primary,
-                size: 20,
-              ),
+              Icon(Icons.quiz_outlined, color: p.primary, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   isAr
                       ? 'أسئلة استيضاحية لتضييق الاحتمالات'
                       : 'Clinical Follow-Up Questions',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
               ),
@@ -589,21 +965,21 @@ class _TriageScreenState extends State<TriageScreen> {
             isAr
                 ? 'أجب بنعم أو لا لتأكيد الأعراض الإضافية قبل التوجيه النهائي:'
                 : 'Select Yes or No for each symptom to refine triage accuracy:',
-            style: const TextStyle(fontSize: 12.5, color: AppTheme.textSecondary),
+            style: TextStyle(fontSize: 12.5, color: p.textSecondary),
           ),
           const SizedBox(height: 12),
           ...assessment.followUpQuestions.map((q) {
             final current = answers[q.symptom];
             final borderColor = current == true
-                ? AppTheme.emerald
+                ? p.emerald
                 : current == false
-                    ? AppTheme.borderStrong
-                    : AppTheme.border;
+                    ? p.borderStrong
+                    : p.border;
             final bgColor = current == true
-                ? AppTheme.emeraldBg
+                ? p.emeraldBg
                 : current == false
-                    ? AppTheme.bgSubtle
-                    : Colors.white;
+                    ? p.bgSubtle
+                    : p.bgPage;
 
             return Container(
               margin: const EdgeInsets.only(bottom: 10),
@@ -618,10 +994,10 @@ class _TriageScreenState extends State<TriageScreen> {
                 children: <Widget>[
                   Text(
                     q.localizedQuestion(isArabic: isAr),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.textMain,
+                      color: p.textMain,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -632,16 +1008,13 @@ class _TriageScreenState extends State<TriageScreen> {
                           onPressed: () =>
                               controller.toggleFollowUpAnswer(q.symptom, true),
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: current == true
-                                ? AppTheme.emerald
-                                : Colors.white,
-                            foregroundColor: current == true
-                                ? Colors.white
-                                : AppTheme.emeraldText,
+                            backgroundColor:
+                                current == true ? p.emerald : p.bgCard,
+                            foregroundColor:
+                                current == true ? Colors.white : p.emeraldText,
                             side: BorderSide(
-                              color: current == true
-                                  ? AppTheme.emerald
-                                  : AppTheme.emeraldBorder,
+                              color:
+                                  current == true ? p.emerald : p.emeraldBorder,
                             ),
                           ),
                           icon: const Icon(Icons.thumb_up_outlined, size: 14),
@@ -654,15 +1027,15 @@ class _TriageScreenState extends State<TriageScreen> {
                           onPressed: () =>
                               controller.toggleFollowUpAnswer(q.symptom, false),
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: current == false
-                                ? AppTheme.textMain
-                                : Colors.white,
+                            backgroundColor:
+                                current == false ? p.nileBlue : p.bgCard,
                             foregroundColor: current == false
                                 ? Colors.white
-                                : AppTheme.textSecondary,
-                            side: const BorderSide(color: AppTheme.borderStrong),
+                                : p.textSecondary,
+                            side: BorderSide(color: p.borderStrong),
                           ),
-                          icon: const Icon(Icons.thumb_down_outlined, size: 14),
+                          icon:
+                              const Icon(Icons.thumb_down_outlined, size: 14),
                           label: Text(isAr ? 'لا' : 'No'),
                         ),
                       ),
@@ -705,10 +1078,12 @@ class _TriageScreenState extends State<TriageScreen> {
   Widget _buildDossierCard(
     AssessmentModel assessment,
     TriageController controller,
+    NilePalette p,
     bool isAr,
   ) {
     final isUrgent = assessment.isUrgent;
     final isEmerg = assessment.isCriticalEmergency;
+    final hasRedFlag = isEmerg || isUrgent;
     final specialtyKey = assessment.specialty ?? 'Internal Medicine';
     final specialtyDisplay = isAr
         ? (assessment.specialtyDisplayAr ??
@@ -731,22 +1106,89 @@ class _TriageScreenState extends State<TriageScreen> {
     final precautions = assessment.localizedPrecautions(isArabic: isAr);
     final homeTips = assessment.localizedHomeCareTips(isArabic: isAr);
     final watchSigns = assessment.localizedWatchOutSigns(isArabic: isAr);
+    final summaryText = ClinicalLabels.formatTriageSummary(
+      assessment: assessment,
+      isArabic: isAr,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        // Prominent Red Flag Emergency Card at the top when high urgency / red flags detected
+        if (hasRedFlag) ...<Widget>[
+          ClinicalCard(
+            color: p.crimsonBg,
+            borderColor: p.crimsonBorder,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: p.crimson,
+                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                      ),
+                      child: const Icon(
+                        Icons.warning_amber_rounded,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            isAr
+                                ? (isEmerg
+                                    ? 'تنبيه طوارئ: أعراض خطورة عالية'
+                                    : 'حالة تستدعي تقييماً طبياً عاجلاً')
+                                : (isEmerg
+                                    ? 'RED-FLAG EMERGENCY ALERT'
+                                    : 'URGENT CLINICAL EVALUATION'),
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: p.crimsonText,
+                            ),
+                          ),
+                          Text(
+                            isAr
+                                ? 'لا تؤجل الفحص الطبي أو التوجه للطوارئ عند اشتداد الأعراض.'
+                                : 'Do not delay urgent medical evaluation or emergency care.',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: p.crimsonText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                _buildRedFlagBannerActions(assessment, p, isAr),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+
         // Urgency Strip
         ClinicalCard(
           color: isEmerg
-              ? AppTheme.crimsonBg
+              ? p.crimsonBg
               : isUrgent
-                  ? AppTheme.amberBg
-                  : AppTheme.emeraldBg,
+                  ? p.amberBg
+                  : p.emeraldBg,
           borderColor: isEmerg
-              ? AppTheme.crimsonBorder
+              ? p.crimsonBorder
               : isUrgent
-                  ? AppTheme.amberBorder
-                  : AppTheme.emeraldBorder,
+                  ? p.amberBorder
+                  : p.emeraldBorder,
           child: Row(
             children: <Widget>[
               Icon(
@@ -756,10 +1198,10 @@ class _TriageScreenState extends State<TriageScreen> {
                         ? Icons.warning_amber_rounded
                         : Icons.check_circle_outline,
                 color: isEmerg
-                    ? AppTheme.crimson
+                    ? p.crimson
                     : isUrgent
-                        ? AppTheme.amber
-                        : AppTheme.emerald,
+                        ? p.amber
+                        : p.emerald,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -782,10 +1224,10 @@ class _TriageScreenState extends State<TriageScreen> {
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
                         color: isEmerg
-                            ? AppTheme.crimsonText
+                            ? p.crimsonText
                             : isUrgent
-                                ? AppTheme.amberText
-                                : AppTheme.emeraldText,
+                                ? p.amberText
+                                : p.emeraldText,
                       ),
                     ),
                     if ((assessment.confidenceLevel ?? '').isNotEmpty)
@@ -793,9 +1235,9 @@ class _TriageScreenState extends State<TriageScreen> {
                         isAr
                             ? 'مستوى الثقة: ${assessment.confidenceLevelAr ?? assessment.confidenceLevel}'
                             : 'Confidence: ${assessment.confidenceLevel}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: AppTheme.textSecondary,
+                          color: p.textSecondary,
                         ),
                       ),
                   ],
@@ -804,14 +1246,14 @@ class _TriageScreenState extends State<TriageScreen> {
               IconButton(
                 onPressed: controller.clearResult,
                 tooltip: isAr ? 'فحص جديد' : 'New Check',
-                icon: const Icon(Icons.refresh, size: 18),
+                icon: Icon(Icons.refresh, size: 18, color: p.textMain),
               ),
             ],
           ),
         ),
         const SizedBox(height: 12),
 
-        // Primary Impression & Specialty CTA
+        // Primary Impression, Specialty CTA & Share Summary for Doctor
         ClinicalCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -820,16 +1262,16 @@ class _TriageScreenState extends State<TriageScreen> {
                 isAr ? 'الاحتمال السريري الأول' : 'PRIMARY CLINICAL IMPRESSION',
                 style: AppTheme.monoStyle(
                   fontSize: 10.5,
-                  color: AppTheme.textMuted,
+                  color: p.textMuted,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 topDiseaseTitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.textMain,
+                  color: p.textMain,
                 ),
               ),
               if (isAr && (assessment.top1DiseaseEn ?? '').isNotEmpty)
@@ -837,7 +1279,7 @@ class _TriageScreenState extends State<TriageScreen> {
                   assessment.top1DiseaseEn!,
                   style: AppTheme.monoStyle(
                     fontSize: 11.5,
-                    color: AppTheme.textSecondary,
+                    color: p.textSecondary,
                   ),
                 ),
               const SizedBox(height: 10),
@@ -847,9 +1289,9 @@ class _TriageScreenState extends State<TriageScreen> {
                 children: <Widget>[
                   ClinicalBadge(
                     label: specialtyDisplay,
-                    backgroundColor: AppTheme.primaryLight,
-                    foregroundColor: AppTheme.primaryHover,
-                    borderColor: AppTheme.primaryBorder,
+                    backgroundColor: p.primaryLight,
+                    foregroundColor: p.primaryHover,
+                    borderColor: p.primaryBorder,
                     icon: Icons.medical_services_outlined,
                   ),
                   ClinicalBadge(
@@ -862,10 +1304,10 @@ class _TriageScreenState extends State<TriageScreen> {
                 const SizedBox(height: 12),
                 Text(
                   description,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.5,
-                    color: AppTheme.textSecondary,
+                    color: p.textSecondary,
                   ),
                 ),
               ],
@@ -886,11 +1328,16 @@ class _TriageScreenState extends State<TriageScreen> {
               const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
+                child: ShareDoctorSummaryButton(
+                  summaryText: summaryText,
+                  isArabic: isAr,
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
                 child: CopySummaryButton(
-                  summaryText: ClinicalLabels.formatTriageSummary(
-                    assessment: assessment,
-                    isArabic: isAr,
-                  ),
+                  summaryText: summaryText,
                   isArabic: isAr,
                 ),
               ),
@@ -907,10 +1354,10 @@ class _TriageScreenState extends State<TriageScreen> {
               children: <Widget>[
                 Text(
                   isAr ? 'الاحتمالات التفريقية (Top-3)' : 'Differential Candidates',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textMain,
+                    color: p.textMain,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -931,9 +1378,10 @@ class _TriageScreenState extends State<TriageScreen> {
                             Expanded(
                               child: Text(
                                 '#${i + 1} ${candidate.localizedName(isArabic: isAr)}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
+                                  color: p.textMain,
                                 ),
                               ),
                             ),
@@ -941,7 +1389,7 @@ class _TriageScreenState extends State<TriageScreen> {
                               '$pct%',
                               style: AppTheme.monoStyle(
                                 fontSize: 11.5,
-                                color: AppTheme.primaryHover,
+                                color: p.primaryHover,
                               ),
                             ),
                           ],
@@ -952,10 +1400,8 @@ class _TriageScreenState extends State<TriageScreen> {
                           child: LinearProgressIndicator(
                             value: pct / 100.0,
                             minHeight: 6,
-                            backgroundColor: AppTheme.bgSubtle,
-                            valueColor: const AlwaysStoppedAnimation<Color>(
-                              AppTheme.primary,
-                            ),
+                            backgroundColor: p.bgSubtle,
+                            valueColor: AlwaysStoppedAnimation<Color>(p.primary),
                           ),
                         ),
                       ],
@@ -968,7 +1414,9 @@ class _TriageScreenState extends State<TriageScreen> {
         ],
 
         // Precautions + Home Care (strictly suppressed if emergency)
-        if (precautions.isNotEmpty || homeTips.isNotEmpty || watchSigns.isNotEmpty) ...<Widget>[
+        if (precautions.isNotEmpty ||
+            homeTips.isNotEmpty ||
+            watchSigns.isNotEmpty) ...<Widget>[
           const SizedBox(height: 12),
           ClinicalCard(
             child: Column(
@@ -977,10 +1425,10 @@ class _TriageScreenState extends State<TriageScreen> {
                 if (precautions.isNotEmpty) ...<Widget>[
                   Text(
                     isAr ? 'الاحتياطات والتوصيات' : 'Clinical Precautions',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.textMain,
+                      color: p.textMain,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -990,19 +1438,19 @@ class _TriageScreenState extends State<TriageScreen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Text(
+                          Text(
                             '• ',
                             style: TextStyle(
-                              color: AppTheme.primary,
+                              color: p.primary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           Expanded(
                             child: Text(
                               tip,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
-                                color: AppTheme.textSecondary,
+                                color: p.textSecondary,
                               ),
                             ),
                           ),
@@ -1017,9 +1465,9 @@ class _TriageScreenState extends State<TriageScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryLight,
+                      color: p.primaryLight,
                       borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                      border: Border.all(color: AppTheme.primaryBorder),
+                      border: Border.all(color: p.primaryBorder),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1028,10 +1476,10 @@ class _TriageScreenState extends State<TriageScreen> {
                           isAr
                               ? 'إرشادات مبدئية لحين زيارة الطبيب'
                               : 'Temporary Home-Care Guidance',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: AppTheme.primaryHover,
+                            color: p.primaryHover,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -1040,9 +1488,9 @@ class _TriageScreenState extends State<TriageScreen> {
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Text(
                               '• $tip',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
-                                color: AppTheme.textMain,
+                                color: p.textMain,
                               ),
                             ),
                           ),
@@ -1057,9 +1505,9 @@ class _TriageScreenState extends State<TriageScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppTheme.amberBg,
+                      color: p.amberBg,
                       borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                      border: Border.all(color: AppTheme.amberBorder),
+                      border: Border.all(color: p.amberBorder),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1068,19 +1516,19 @@ class _TriageScreenState extends State<TriageScreen> {
                           isAr
                               ? 'علامات إنذار تستدعي الطوارئ'
                               : 'Watch-Out Signs (Seek Immediate ER Care)',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppTheme.amberText,
+                            color: p.amberText,
                           ),
                         ),
                         const SizedBox(height: 4),
                         ...watchSigns.map(
                           (sign) => Text(
                             '• $sign',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
-                              color: AppTheme.textMain,
+                              color: p.textMain,
                             ),
                           ),
                         ),
@@ -1097,10 +1545,10 @@ class _TriageScreenState extends State<TriageScreen> {
           const SizedBox(height: 12),
           Text(
             isAr ? 'مقدمو الرعاية المقترحون' : 'Recommended Providers Nearby',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: AppTheme.textMain,
+              color: p.textMain,
             ),
           ),
           const SizedBox(height: 8),
@@ -1121,16 +1569,20 @@ class _TriageScreenState extends State<TriageScreen> {
     );
   }
 
-  Widget _buildBodySystemsSection(TriageController controller, bool isAr) {
+  Widget _buildBodySystemsSection(
+    TriageController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
     final activeSystem = controller.selectedSystem;
     final selectedKeys = controller.selectedSystemSymptoms;
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.bgPage,
+        color: p.bgPage,
         borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-        border: Border.all(color: AppTheme.border),
+        border: Border.all(color: p.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1139,21 +1591,17 @@ class _TriageScreenState extends State<TriageScreen> {
             onTap: () => setState(() => _showBodySystems = !_showBodySystems),
             child: Row(
               children: <Widget>[
-                const Icon(
-                  Icons.category_outlined,
-                  size: 16,
-                  color: AppTheme.primary,
-                ),
+                Icon(Icons.category_outlined, size: 16, color: p.primary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     isAr
                         ? 'أجهزة الجسم واختيار الأعراض'
                         : 'Body Systems & Symptom Picker',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.textMain,
+                      color: p.textMain,
                     ),
                   ),
                 ),
@@ -1162,9 +1610,9 @@ class _TriageScreenState extends State<TriageScreen> {
                     label: isAr
                         ? '${selectedKeys.length} محدد'
                         : '${selectedKeys.length} selected',
-                    backgroundColor: AppTheme.primaryLight,
-                    foregroundColor: AppTheme.primaryHover,
-                    borderColor: AppTheme.primaryBorder,
+                    backgroundColor: p.primaryLight,
+                    foregroundColor: p.primaryHover,
+                    borderColor: p.primaryBorder,
                     isMono: true,
                   ),
                   const SizedBox(width: 6),
@@ -1172,49 +1620,80 @@ class _TriageScreenState extends State<TriageScreen> {
                 Icon(
                   _showBodySystems ? Icons.expand_less : Icons.expand_more,
                   size: 18,
-                  color: AppTheme.textSecondary,
+                  color: p.textSecondary,
                 ),
               ],
             ),
           ),
           if (_showBodySystems) ...<Widget>[
             const SizedBox(height: 10),
-            DropdownButtonFormField<String>(
-              initialValue: activeSystem.id,
-              isExpanded: true,
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: Colors.white,
-                labelText: isAr ? 'اختر الجهاز الطبي' : 'Select Body System',
-                labelStyle: const TextStyle(
-                  fontSize: 12,
-                  color: AppTheme.textSecondary,
-                ),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: BodySystemsCatalog.systems.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                childAspectRatio: 0.86,
               ),
-              items: BodySystemsCatalog.systems
-                  .map(
-                    (sys) => DropdownMenuItem<String>(
-                      value: sys.id,
-                      child: Text(
-                        sys.localizedName(isArabic: isAr),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppTheme.textMain,
-                        ),
+              itemBuilder: (context, index) {
+                final sys = BodySystemsCatalog.systems[index];
+                final isSelected = sys.id == activeSystem.id;
+                return InkWell(
+                  key: ValueKey<String>('body_system_${sys.id}'),
+                  onTap: controller.isLoading
+                      ? null
+                      : () => controller.selectBodySystem(sys.id),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected ? p.primaryLight : p.bgCard,
+                      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                      border: Border.all(
+                        color: isSelected ? p.primary : p.border,
+                        width: isSelected ? 1.6 : 1.0,
                       ),
                     ),
-                  )
-                  .toList(growable: false),
-              onChanged: controller.isLoading
-                  ? null
-                  : (id) {
-                      if (id != null) controller.selectBodySystem(id);
-                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: isSelected ? p.primary : p.bgSubtle,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            sys.icon,
+                            size: 18,
+                            color: isSelected ? Colors.white : p.nileBlue,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          sys.localizedName(isArabic: isAr),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            height: 1.2,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w600,
+                            color: isSelected ? p.primaryHover : p.textMain,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -1230,17 +1709,14 @@ class _TriageScreenState extends State<TriageScreen> {
                       fontSize: 11.5,
                       fontWeight:
                           isSelected ? FontWeight.w700 : FontWeight.w500,
-                      color: isSelected
-                          ? AppTheme.primaryHover
-                          : AppTheme.textMain,
+                      color: isSelected ? p.primaryHover : p.textMain,
                     ),
                   ),
-                  backgroundColor: Colors.white,
-                  selectedColor: AppTheme.primaryLight,
-                  checkmarkColor: AppTheme.primary,
+                  backgroundColor: p.bgCard,
+                  selectedColor: p.primaryLight,
+                  checkmarkColor: p.primary,
                   side: BorderSide(
-                    color:
-                        isSelected ? AppTheme.primary : AppTheme.borderStrong,
+                    color: isSelected ? p.primary : p.borderStrong,
                   ),
                   onSelected: controller.isLoading
                       ? null
@@ -1260,13 +1736,17 @@ class _TriageScreenState extends State<TriageScreen> {
   Widget _choicePill({
     required String label,
     required bool selected,
+    required NilePalette p,
     required VoidCallback onTap,
   }) {
     return ChoiceChip(
-      label: Text(label, style: const TextStyle(fontSize: 11.5)),
+      label: Text(
+        label,
+        style: TextStyle(fontSize: 11.5, color: p.textMain),
+      ),
       selected: selected,
-      selectedColor: AppTheme.primaryLight,
-      checkmarkColor: AppTheme.primary,
+      selectedColor: p.primaryLight,
+      checkmarkColor: p.primary,
       onSelected: (_) => onTap(),
     );
   }
