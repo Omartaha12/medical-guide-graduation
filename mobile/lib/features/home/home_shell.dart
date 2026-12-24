@@ -171,7 +171,7 @@ class _HomeShellState extends State<HomeShell> {
             ),
             child: Column(
               children: <Widget>[
-                _buildTopBar(auth, themeController, p, isAr),
+                _buildWaveTopHeader(auth, themeController, p, isAr),
                 _buildDirectEmergencyBar(p, isAr),
                 if (_isBackendOnline == false) _buildOfflineBanner(p, isAr),
                 Expanded(
@@ -207,7 +207,7 @@ class _HomeShellState extends State<HomeShell> {
           child: Container(
             constraints: const BoxConstraints(maxWidth: AppTheme.maxPhoneWidth),
             decoration: BoxDecoration(
-              color: p.bgCard,
+              color: p.isDark ? const Color(0xFF081824) : p.bgCard,
               border: Border(
                 top: BorderSide(color: p.border),
                 left: BorderSide(color: p.border),
@@ -226,9 +226,9 @@ class _HomeShellState extends State<HomeShell> {
                 }
               },
               type: BottomNavigationBarType.fixed,
-              backgroundColor: p.bgCard,
+              backgroundColor: p.isDark ? const Color(0xFF081824) : p.bgCard,
               elevation: 0,
-              selectedItemColor: p.primary,
+              selectedItemColor: p.isDark ? p.aquaAccent : p.primary,
               unselectedItemColor: p.textSecondary,
               selectedLabelStyle: const TextStyle(
                 fontSize: 11.5,
@@ -264,158 +264,171 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  Widget _buildTopBar(
+  /// Mockup-faithful unified curved Nile Wave Header containing the app icon,
+  /// title (`ابن النيل` / `دليل طبي`), Day/Night toggle, EN/AR pill, gear icon,
+  /// and auth shortcut.
+  Widget _buildWaveTopHeader(
     AuthController auth,
     ThemeController themeController,
     NilePalette p,
     bool isAr,
   ) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-      decoration: BoxDecoration(
-        color: p.bgCard,
-        border: Border(bottom: BorderSide(color: p.border)),
-      ),
+    return NileWaveHeader(
+      isDark: themeController.isDark,
       child: SafeArea(
         bottom: false,
-        child: Row(
-          children: <Widget>[
-            const NileCrossLogo(size: 30),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    isAr ? 'ابن النيل' : 'Ebn El Nil',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
+          child: Row(
+            children: <Widget>[
+              const NileCrossLogo(size: 36),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      isAr ? 'ابن النيل' : 'Ebn El Nil',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        height: 1.15,
+                        color: p.textMain,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      isAr ? 'دليل طبي' : 'Medical Guide',
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w500,
+                        color: p.textSecondary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              NileThemeToggle(
+                isDark: themeController.isDark,
+                isArabic: isAr,
+                onToggle: themeController.toggleTheme,
+              ),
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: _toggleLanguage,
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  height: 28,
+                  padding: const EdgeInsets.symmetric(horizontal: 7),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: p.bgCard.withValues(alpha: p.isDark ? 0.72 : 0.90),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: p.borderStrong),
+                  ),
+                  child: Text(
+                    isAr ? 'EN' : 'AR',
+                    style: AppTheme.monoStyle(
+                      fontSize: 10.5,
                       color: p.textMain,
                     ),
-                    overflow: TextOverflow.ellipsis,
                   ),
-                  Text(
-                    isAr ? 'المساعد الطبي الذكي' : 'Smart Clinical Guide',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: p.textSecondary,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                ),
               ),
-            ),
-            NileThemeToggle(
-              isDark: themeController.isDark,
-              isArabic: isAr,
-              onToggle: themeController.toggleTheme,
-            ),
-            const SizedBox(width: 5),
-            OutlinedButton(
-              onPressed: _toggleLanguage,
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 0),
-                minimumSize: const Size(34, 28),
-                side: BorderSide(color: p.borderStrong),
-              ),
-              child: Text(
-                isAr ? 'EN' : 'AR',
-                style: AppTheme.monoStyle(
-                  fontSize: 11,
+              IconButton(
+                key: const ValueKey<String>('header_server_settings_button'),
+                onPressed: () => _openServerSettings(isAr),
+                tooltip: isAr ? 'إعدادات السيرفر' : 'Server Settings',
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+                icon: Icon(
+                  Icons.settings_outlined,
+                  size: 18,
                   color: p.textMain,
                 ),
               ),
-            ),
-            const SizedBox(width: 2),
-            IconButton(
-              key: const ValueKey<String>('header_server_settings_button'),
-              onPressed: () => _openServerSettings(isAr),
-              tooltip: isAr ? 'إعدادات السيرفر' : 'Server Settings',
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              icon: Icon(
-                Icons.settings_outlined,
-                size: 19,
-                color: p.textSecondary,
-              ),
-            ),
-            const SizedBox(width: 2),
-            auth.isAuthenticated
-                ? ActionChip(
-                    avatar: Icon(
-                      Icons.verified_user_outlined,
-                      size: 14,
-                      color: p.primary,
-                    ),
-                    label: Text(
-                      isAr ? 'متصل' : 'Signed In',
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        color: p.primaryHover,
+              auth.isAuthenticated
+                  ? InkWell(
+                      onTap: () => _openAuthModal(isAr),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        height: 28,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: p.primaryLight,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: p.primaryBorder),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(
+                              Icons.verified_user_outlined,
+                              size: 13,
+                              color: p.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              isAr ? 'متصل' : 'Signed In',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                                color: p.primaryHover,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : InkWell(
+                      onTap: auth.isLoading ? null : () => _openAuthModal(isAr),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        height: 28,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: p.primaryLight,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: p.primaryBorder),
+                        ),
+                        child: Text(
+                          isAr ? 'تسجيل الدخول' : 'Sign In',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            color: p.primaryHover,
+                          ),
+                        ),
                       ),
                     ),
-                    padding: EdgeInsets.zero,
-                    visualDensity: VisualDensity.compact,
-                    backgroundColor: p.primaryLight,
-                    side: BorderSide(color: p.primaryBorder),
-                    onPressed: () => _openAuthModal(isAr),
-                  )
-                : FilledButton.tonal(
-                    onPressed:
-                        auth.isLoading ? null : () => _openAuthModal(isAr),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: p.primaryLight,
-                      foregroundColor: p.primaryHover,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 0,
-                      ),
-                      minimumSize: const Size(0, 28),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                        side: BorderSide(color: p.primaryBorder),
-                      ),
-                    ),
-                    child: Text(
-                      isAr ? 'تسجيل الدخول' : 'Sign In',
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  /// Sleek, uncluttered direct-dial bar directly below the top header with only
-  /// 2 buttons: الإسعاف 123 and النجدة 122.
+  /// Sleek 2-button emergency bar directly below the Nile wave header matching
+  /// the mockup card radius and clean spacing (`الإسعاف 123` & `النجدة 122`).
   Widget _buildDirectEmergencyBar(NilePalette p, bool isAr) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: p.bgCreamAccent,
-        border: Border(bottom: BorderSide(color: p.border)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 2),
       child: Row(
         children: <Widget>[
           Expanded(
             child: InkWell(
               key: const ValueKey<String>('quick_dial_123'),
               onTap: () => _dialEmergency('123'),
-              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
                   color: p.crimsonBg,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                   border: Border.all(color: p.crimsonBorder),
                 ),
                 child: Row(
@@ -423,10 +436,10 @@ class _HomeShellState extends State<HomeShell> {
                   children: <Widget>[
                     Icon(
                       Icons.emergency_outlined,
-                      size: 14,
+                      size: 15,
                       color: p.crimson,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 5),
                     Flexible(
                       child: Text(
                         isAr ? 'الإسعاف 123' : 'Ambulance 123',
@@ -449,13 +462,13 @@ class _HomeShellState extends State<HomeShell> {
             child: InkWell(
               key: const ValueKey<String>('quick_dial_122'),
               onTap: () => _dialEmergency('122'),
-              borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color: p.primaryLight,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+                  color: p.isDark ? p.bgCard : p.bgCard,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                   border: Border.all(color: p.primaryBorder),
                 ),
                 child: Row(
@@ -463,10 +476,10 @@ class _HomeShellState extends State<HomeShell> {
                   children: <Widget>[
                     Icon(
                       Icons.local_police_outlined,
-                      size: 14,
+                      size: 15,
                       color: p.nileBlue,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 5),
                     Flexible(
                       child: Text(
                         isAr ? 'النجدة 122' : 'Emergency 122',
@@ -491,11 +504,13 @@ class _HomeShellState extends State<HomeShell> {
 
   Widget _buildOfflineBanner(NilePalette p, bool isAr) {
     return Container(
+      margin: const EdgeInsets.fromLTRB(14, 6, 14, 0),
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: p.crimsonBg,
-        border: Border(bottom: BorderSide(color: p.crimsonBorder)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        border: Border.all(color: p.crimsonBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -528,9 +543,8 @@ class _HomeShellState extends State<HomeShell> {
             spacing: 4,
             children: <Widget>[
               TextButton(
-                onPressed: _checkingHealth
-                    ? null
-                    : () => _openServerSettings(isAr),
+                onPressed:
+                    _checkingHealth ? null : () => _openServerSettings(isAr),
                 style: TextButton.styleFrom(
                   foregroundColor: p.crimsonText,
                   padding: const EdgeInsets.symmetric(horizontal: 8),

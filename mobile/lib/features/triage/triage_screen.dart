@@ -4,12 +4,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/services/voice_input_service.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/theme_controller.dart';
 import '../../core/utils/clinical_labels.dart';
 import '../../models/assessment_model.dart';
 import '../../models/provider_model.dart';
 import '../../shared/widgets/clinical_widgets.dart';
-import '../../shared/widgets/nile_brand_widgets.dart';
 import '../providers/provider_card_tile.dart';
 import 'body_systems_data.dart';
 import 'triage_controller.dart';
@@ -228,19 +226,13 @@ class _TriageScreenState extends State<TriageScreen>
     final isAr = widget.isArabic;
     final p = AppTheme.of(context);
     final controller = context.watch<TriageController>();
-    final themeController = context.watch<ThemeController>();
     final assessment = controller.assessment;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 18),
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          NileWaveBanner(
-            isArabic: isAr,
-            isDark: themeController.isDark,
-          ),
-          const SizedBox(height: 12),
           _buildInputCard(controller, p, isAr),
           if (controller.errorMessage != null) ...<Widget>[
             const SizedBox(height: 12),
@@ -287,6 +279,10 @@ class _TriageScreenState extends State<TriageScreen>
             else
               _buildDossierCard(assessment, controller, p, isAr),
           ],
+          const SizedBox(height: 16),
+          _buildBodySystemsSection(controller, p, isAr),
+          const SizedBox(height: 12),
+          _buildIntakeOptionsCard(controller, p, isAr),
         ],
       ),
     );
@@ -298,53 +294,32 @@ class _TriageScreenState extends State<TriageScreen>
     bool isAr,
   ) {
     return ClinicalCard(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: p.primaryLight,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                  border: Border.all(color: p.primaryBorder),
-                ),
-                child: Icon(
-                  Icons.health_and_safety_outlined,
-                  color: p.primary,
-                  size: 19,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      isAr
-                          ? 'الفرز السريري الذكي للأعراض'
-                          : 'Clinical Symptom Triage',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: p.textMain,
-                      ),
-                    ),
-                    Text(
-                      isAr
-                          ? 'اكتب الأعراض أو اضغط الميكروفون للتحدث باللهجة المصرية'
-                          : 'Type symptoms or tap the mic for voice input',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: p.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          Text(
+            isAr
+                ? 'الفرز السريري الذكي للأعراض'
+                : 'Clinical Symptom Triage',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 16.5,
+              fontWeight: FontWeight.w700,
+              color: p.textMain,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            isAr
+                ? 'اكتب الأعراض أو اضغط الميكروفون للتحدث باللهجة المصرية'
+                : 'Type your symptoms or tap the mic for voice input',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 11.5,
+              height: 1.35,
+              color: p.textSecondary,
+            ),
           ),
           const SizedBox(height: 12),
 
@@ -440,15 +415,24 @@ class _TriageScreenState extends State<TriageScreen>
             ),
           ],
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
 
-          // Quick Symptom Example Chips
+          // Quick Symptom Example Chips (mockup pill tags)
           Wrap(
-            spacing: 6,
-            runSpacing: 6,
+            alignment: WrapAlignment.center,
+            spacing: 7,
+            runSpacing: 7,
             children: TriageController.quickExamples.map((preset) {
               final label = isAr ? preset['labelAr']! : preset['labelEn']!;
               return ActionChip(
+                shape: StadiumBorder(
+                  side: BorderSide(color: p.border),
+                ),
+                backgroundColor: p.isDark
+                    ? const Color(0xFF132E40)
+                    : const Color(0xFFEEF6F8),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                visualDensity: VisualDensity.compact,
                 label: Text(
                   label,
                   style: TextStyle(
@@ -457,8 +441,6 @@ class _TriageScreenState extends State<TriageScreen>
                     color: p.textMain,
                   ),
                 ),
-                backgroundColor: p.bgSubtle,
-                side: BorderSide(color: p.border),
                 onPressed: controller.isLoading
                     ? null
                     : () {
@@ -471,156 +453,204 @@ class _TriageScreenState extends State<TriageScreen>
             }).toList(growable: false),
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
 
-          // Primary Full-Width CTA directly below input & quick chips (above the fold)
-          SizedBox(
-            width: double.infinity,
-            height: 44,
-            child: FilledButton.icon(
-              key: const ValueKey<String>('analyze_symptoms_cta'),
-              onPressed: controller.isLoading
-                  ? null
-                  : () => controller.analyzeSymptoms(
-                        text: _textController.text,
-                        isArabic: isAr,
-                      ),
-              icon: const Icon(Icons.medical_information_outlined, size: 18),
-              label: Text(
-                isAr ? 'تحليل الأعراض' : 'Analyze Symptoms',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
+          // Primary Full-Width Gradient CTA directly below input & quick chips (above the fold)
+          Opacity(
+            opacity: controller.isLoading ? 0.65 : 1.0,
+            child: Container(
+              height: 48,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: p.isDark
+                      ? const <Color>[Color(0xFF0C7484), Color(0xFF14B8A6)]
+                      : const <Color>[Color(0xFF0D4F6B), Color(0xFF0F766E)],
+                  begin: AlignmentDirectional.centerStart,
+                  end: AlignmentDirectional.centerEnd,
+                ),
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: (p.isDark
+                            ? const Color(0xFF14B8A6)
+                            : const Color(0xFF0F766E))
+                        .withValues(alpha: 0.28),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  key: const ValueKey<String>('analyze_symptoms_cta'),
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: controller.isLoading
+                      ? null
+                      : () => controller.analyzeSymptoms(
+                            text: _textController.text,
+                            isArabic: isAr,
+                          ),
+                  child: Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        const Icon(
+                          Icons.monitor_heart_outlined,
+                          size: 19,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          isAr ? 'تحليل الأعراض' : 'Analyze Symptoms',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(
+                          Icons.medical_services_outlined,
+                          size: 17,
+                          color: Colors.white70,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
 
-          const SizedBox(height: 14),
-
-          // Body Systems Visual Organ Cards Grid
-          _buildBodySystemsSection(controller, p, isAr),
-          const SizedBox(height: 10),
-
-          // Collapsible Intake Profile Controls
-          InkWell(
-            onTap: () =>
-                setState(() => _showIntakeOptions = !_showIntakeOptions),
-            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: p.bgPage,
-                borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: p.border),
-              ),
-              child: Row(
-                children: <Widget>[
-                  Icon(Icons.tune, size: 16, color: p.primary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
+  Widget _buildIntakeOptionsCard(
+    TriageController controller,
+    NilePalette p,
+    bool isAr,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        InkWell(
+          onTap: () =>
+              setState(() => _showIntakeOptions = !_showIntakeOptions),
+          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+              color: p.bgCard,
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+              border: Border.all(color: p.border),
+            ),
+            child: Row(
+              children: <Widget>[
+                Icon(Icons.tune, size: 16, color: p.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    isAr
+                        ? 'بيانات المريض المبدئية (العمر، الشدة، المدة)'
+                        : 'Intake Profile (Age, Sex, Duration, Severity)',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: p.textSecondary,
+                    ),
+                  ),
+                ),
+                Icon(
+                  _showIntakeOptions ? Icons.expand_less : Icons.expand_more,
+                  size: 18,
+                  color: p.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (_showIntakeOptions) ...<Widget>[
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: p.bgCard,
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+              border: Border.all(color: p.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    _choicePill(
+                      label: isAr ? 'بالغ' : 'Adult',
+                      selected: controller.ageGroup == 'adult',
+                      p: p,
+                      onTap: () => controller.updateIntake(ageGroup: 'adult'),
+                    ),
+                    _choicePill(
+                      label: isAr ? 'طفل' : 'Child',
+                      selected: controller.ageGroup == 'child',
+                      p: p,
+                      onTap: () => controller.updateIntake(ageGroup: 'child'),
+                    ),
+                    _choicePill(
+                      label: isAr ? 'كبير سن' : 'Elderly',
+                      selected: controller.ageGroup == 'elderly',
+                      p: p,
+                      onTap: () =>
+                          controller.updateIntake(ageGroup: 'elderly'),
+                    ),
+                    _choicePill(
+                      label: isAr ? 'ذكر' : 'Male',
+                      selected: controller.sex == 'male',
+                      p: p,
+                      onTap: () => controller.updateIntake(sex: 'male'),
+                    ),
+                    _choicePill(
+                      label: isAr ? 'أنثى' : 'Female',
+                      selected: controller.sex == 'female',
+                      p: p,
+                      onTap: () => controller.updateIntake(sex: 'female'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: <Widget>[
+                    Text(
                       isAr
-                          ? 'بيانات المريض المبدئية (العمر، الشدة، المدة)'
-                          : 'Intake Profile (Age, Sex, Duration, Severity)',
+                          ? 'شدة الأعراض: ${controller.severity}/10'
+                          : 'Severity: ${controller.severity}/10',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: p.textSecondary,
+                        color: p.textMain,
                       ),
                     ),
-                  ),
-                  Icon(
-                    _showIntakeOptions ? Icons.expand_less : Icons.expand_more,
-                    size: 18,
-                    color: p.textSecondary,
-                  ),
-                ],
-              ),
+                    Expanded(
+                      child: Slider(
+                        value: controller.severity.toDouble(),
+                        min: 1,
+                        max: 10,
+                        divisions: 9,
+                        activeColor: p.primary,
+                        onChanged: (v) =>
+                            controller.updateIntake(severity: v.round()),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-
-          if (_showIntakeOptions) ...<Widget>[
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: p.bgPage,
-                borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-                border: Border.all(color: p.border),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
-                      _choicePill(
-                        label: isAr ? 'بالغ' : 'Adult',
-                        selected: controller.ageGroup == 'adult',
-                        p: p,
-                        onTap: () => controller.updateIntake(ageGroup: 'adult'),
-                      ),
-                      _choicePill(
-                        label: isAr ? 'طفل' : 'Child',
-                        selected: controller.ageGroup == 'child',
-                        p: p,
-                        onTap: () => controller.updateIntake(ageGroup: 'child'),
-                      ),
-                      _choicePill(
-                        label: isAr ? 'كبير سن' : 'Elderly',
-                        selected: controller.ageGroup == 'elderly',
-                        p: p,
-                        onTap: () =>
-                            controller.updateIntake(ageGroup: 'elderly'),
-                      ),
-                      _choicePill(
-                        label: isAr ? 'ذكر' : 'Male',
-                        selected: controller.sex == 'male',
-                        p: p,
-                        onTap: () => controller.updateIntake(sex: 'male'),
-                      ),
-                      _choicePill(
-                        label: isAr ? 'أنثى' : 'Female',
-                        selected: controller.sex == 'female',
-                        p: p,
-                        onTap: () => controller.updateIntake(sex: 'female'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: <Widget>[
-                      Text(
-                        isAr
-                            ? 'شدة الأعراض: ${controller.severity}/10'
-                            : 'Severity: ${controller.severity}/10',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: p.textMain,
-                        ),
-                      ),
-                      Expanded(
-                        child: Slider(
-                          value: controller.severity.toDouble(),
-                          min: 1,
-                          max: 10,
-                          divisions: 9,
-                          activeColor: p.primary,
-                          onChanged: (v) =>
-                              controller.updateIntake(severity: v.round()),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
         ],
-      ),
+      ],
     );
   }
 
@@ -1569,6 +1599,51 @@ class _TriageScreenState extends State<TriageScreen>
     );
   }
 
+  ({Color iconColor, Color wellBg}) _organVisualStyle(
+    String id,
+    NilePalette p,
+  ) {
+    if (p.isDark) {
+      return switch (id) {
+        'cardiac' || 'respiratory' => (
+            iconColor: const Color(0xFF22D3EE),
+            wellBg: const Color(0xFF103346),
+          ),
+        'digestive' || 'general' => (
+            iconColor: const Color(0xFF2DD4BF),
+            wellBg: const Color(0xFF0E333E),
+          ),
+        'neuro' || 'urinary' => (
+            iconColor: const Color(0xFF38BDF8),
+            wellBg: const Color(0xFF102E46),
+          ),
+        _ => (
+            iconColor: const Color(0xFF34D399),
+            wellBg: const Color(0xFF0F353A),
+          ),
+      };
+    }
+
+    return switch (id) {
+      'cardiac' || 'respiratory' => (
+          iconColor: const Color(0xFFE11D48),
+          wellBg: const Color(0xFFFFF1F2),
+        ),
+      'digestive' || 'general' => (
+          iconColor: const Color(0xFFD97706),
+          wellBg: const Color(0xFFFEF3C7),
+        ),
+      'neuro' || 'urinary' => (
+          iconColor: const Color(0xFF0284C7),
+          wellBg: const Color(0xFFE0F2FE),
+        ),
+      _ => (
+          iconColor: const Color(0xFF0F766E),
+          wellBg: const Color(0xFFCCFBF1),
+        ),
+    };
+  }
+
   Widget _buildBodySystemsSection(
     TriageController controller,
     NilePalette p,
@@ -1577,29 +1652,23 @@ class _TriageScreenState extends State<TriageScreen>
     final activeSystem = controller.selectedSystem;
     final selectedKeys = controller.selectedSystemSymptoms;
 
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: p.bgPage,
-        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-        border: Border.all(color: p.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          InkWell(
-            onTap: () => setState(() => _showBodySystems = !_showBodySystems),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        InkWell(
+          onTap: () => setState(() => _showBodySystems = !_showBodySystems),
+          borderRadius: BorderRadius.circular(10),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
             child: Row(
               children: <Widget>[
-                Icon(Icons.category_outlined, size: 16, color: p.primary),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     isAr
-                        ? 'أجهزة الجسم واختيار الأعراض'
-                        : 'Body Systems & Symptom Picker',
+                        ? 'أجهزة الجسم وأعضاء الإنسان'
+                        : 'Human Body Systems',
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: p.textMain,
                     ),
@@ -1619,90 +1688,123 @@ class _TriageScreenState extends State<TriageScreen>
                 ],
                 Icon(
                   _showBodySystems ? Icons.expand_less : Icons.expand_more,
-                  size: 18,
+                  size: 20,
                   color: p.textSecondary,
                 ),
               ],
             ),
           ),
-          if (_showBodySystems) ...<Widget>[
-            const SizedBox(height: 10),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: BodySystemsCatalog.systems.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                childAspectRatio: 0.86,
-              ),
-              itemBuilder: (context, index) {
-                final sys = BodySystemsCatalog.systems[index];
-                final isSelected = sys.id == activeSystem.id;
-                return InkWell(
-                  key: ValueKey<String>('body_system_${sys.id}'),
-                  onTap: controller.isLoading
-                      ? null
-                      : () => controller.selectBodySystem(sys.id),
-                  borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isSelected ? p.primaryLight : p.bgCard,
-                      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-                      border: Border.all(
-                        color: isSelected ? p.primary : p.border,
-                        width: isSelected ? 1.6 : 1.0,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: isSelected ? p.primary : p.bgSubtle,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            sys.icon,
-                            size: 18,
-                            color: isSelected ? Colors.white : p.nileBlue,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          sys.localizedName(isArabic: isAr),
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            height: 1.2,
-                            fontWeight:
-                                isSelected ? FontWeight.w700 : FontWeight.w600,
-                            color: isSelected ? p.primaryHover : p.textMain,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
+        ),
+        if (_showBodySystems) ...<Widget>[
+          const SizedBox(height: 8),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: BodySystemsCatalog.systems.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
+              childAspectRatio: 0.84,
             ),
-            const SizedBox(height: 10),
-            Wrap(
+            itemBuilder: (context, index) {
+              final sys = BodySystemsCatalog.systems[index];
+              final isSelected = sys.id == activeSystem.id;
+              final visual = _organVisualStyle(sys.id, p);
+              return InkWell(
+                key: ValueKey<String>('body_system_${sys.id}'),
+                onTap: controller.isLoading
+                    ? null
+                    : () => controller.selectBodySystem(sys.id),
+                borderRadius: BorderRadius.circular(16),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isSelected ? p.primaryLight : p.bgCard,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isSelected
+                          ? (p.isDark ? p.aquaAccent : p.primary)
+                          : p.border,
+                      width: isSelected ? 1.6 : 1.0,
+                    ),
+                    boxShadow: p.isDark
+                        ? null
+                        : <BoxShadow>[
+                            BoxShadow(
+                              color: p.nileBlue.withValues(alpha: 0.05),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: isSelected ? p.primary : visual.wellBg,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? Colors.transparent
+                                : visual.iconColor.withValues(
+                                    alpha: p.isDark ? 0.35 : 0.18,
+                                  ),
+                          ),
+                        ),
+                        child: Icon(
+                          sys.icon,
+                          size: 22,
+                          color: isSelected ? Colors.white : visual.iconColor,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        sys.localizedName(isArabic: isAr),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10.8,
+                          height: 1.2,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w600,
+                          color: isSelected ? p.primaryHover : p.textMain,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: p.bgCard,
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+              border: Border.all(color: p.border),
+            ),
+            child: Wrap(
               spacing: 6,
               runSpacing: 6,
               children: activeSystem.symptoms.map((sym) {
                 final isSelected = selectedKeys.contains(sym.key);
                 return FilterChip(
                   selected: isSelected,
+                  shape: StadiumBorder(
+                    side: BorderSide(
+                      color: isSelected ? p.primary : p.borderStrong,
+                    ),
+                  ),
                   label: Text(
                     sym.localizedName(isArabic: isAr),
                     style: TextStyle(
@@ -1712,12 +1814,9 @@ class _TriageScreenState extends State<TriageScreen>
                       color: isSelected ? p.primaryHover : p.textMain,
                     ),
                   ),
-                  backgroundColor: p.bgCard,
+                  backgroundColor: p.bgSubtle,
                   selectedColor: p.primaryLight,
                   checkmarkColor: p.primary,
-                  side: BorderSide(
-                    color: isSelected ? p.primary : p.borderStrong,
-                  ),
                   onSelected: controller.isLoading
                       ? null
                       : (_) {
@@ -1727,9 +1826,9 @@ class _TriageScreenState extends State<TriageScreen>
                 );
               }).toList(growable: false),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 

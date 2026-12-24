@@ -2,13 +2,11 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/app_theme.dart';
-
-/// Minimalist Nile Delta medical cross emblem rendered natively in vector graphics.
+/// Displays the official attached "دلتا الشفاء / ابن النيل" square app icon asset.
 class NileCrossLogo extends StatelessWidget {
   const NileCrossLogo({
     super.key,
-    this.size = 34,
+    this.size = 38,
   });
 
   final double size;
@@ -19,92 +17,29 @@ class NileCrossLogo extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[Color(0xFF0D4F6B), Color(0xFF0F766E)],
-        ),
-        borderRadius: BorderRadius.circular(size * 0.26),
-        border: Border.all(
-          color: const Color(0xFF5EEAD4).withValues(alpha: 0.4),
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(size * 0.24),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF0D4F6B).withValues(alpha: 0.28),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
-      child: CustomPaint(
-        painter: _NileCrossPainter(),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        'assets/images/ebn_el_nil_icon.png',
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => const ColoredBox(
+          color: Color(0xFF071E26),
+          child: Icon(Icons.local_hospital, color: Color(0xFF5EEAD4)),
+        ),
       ),
     );
   }
 }
 
-class _NileCrossPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.width;
-    final cx = s * 0.5;
-    final cy = s * 0.44;
-    final armLen = s * 0.24;
-    final halfW = s * 0.088;
-    final cr = Radius.circular(s * 0.045);
-
-    final crossPaint = Paint()..color = const Color(0xFFF6FAFB);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(cx - halfW, cy - armLen, cx + halfW, cy + armLen),
-        cr,
-      ),
-      crossPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(cx - armLen, cy - halfW, cx + armLen, cy + halfW),
-        cr,
-      ),
-      crossPaint,
-    );
-
-    final wave1 = Path();
-    final wave2 = Path();
-    const steps = 20;
-    final x0 = s * 0.16;
-    final x1 = s * 0.84;
-    for (var i = 0; i <= steps; i++) {
-      final u = i / steps;
-      final x = x0 + (x1 - x0) * u;
-      final y1 = s * 0.69 + math.sin(u * math.pi * 2) * s * 0.045;
-      final y2 = s * 0.79 + math.sin(u * math.pi * 2 + 0.7) * s * 0.038;
-      if (i == 0) {
-        wave1.moveTo(x, y1);
-        wave2.moveTo(x, y2);
-      } else {
-        wave1.lineTo(x, y1);
-        wave2.lineTo(x, y2);
-      }
-    }
-
-    canvas.drawPath(
-      wave1,
-      Paint()
-        ..color = const Color(0xFF5EEAD4)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = s * 0.055,
-    );
-    canvas.drawPath(
-      wave2,
-      Paint()
-        ..color = const Color(0xFF38BDF8)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = s * 0.042,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Sleek animated Sun / Moon theme toggle pill for the top clinical header.
+/// Sleek glassmorphic Sun / Moon capsule toggle matching the approved mockup.
 class NileThemeToggle extends StatelessWidget {
   const NileThemeToggle({
     super.key,
@@ -120,11 +55,12 @@ class NileThemeToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final trackColor =
-        isDark ? const Color(0xFF102A40) : const Color(0xFFE0F2F7);
-    final borderColor =
-        isDark ? const Color(0xFF285774) : const Color(0xFF99E2E8);
+        isDark ? const Color(0xFF0B2232) : const Color(0xFFE3F4F7);
+    final borderColor = isDark
+        ? const Color(0xFF286079)
+        : const Color(0xFF9ADAD4);
     final thumbColor =
-        isDark ? const Color(0xFF193C5A) : const Color(0xFFFFFFFF);
+        isDark ? const Color(0xFF14384E) : const Color(0xFFFFFFFF);
 
     return Tooltip(
       message: isDark
@@ -137,7 +73,7 @@ class NileThemeToggle extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 280),
           curve: Curves.easeOutCubic,
-          width: 48,
+          width: 52,
           height: 28,
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
@@ -145,38 +81,68 @@ class NileThemeToggle extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: borderColor),
           ),
-          child: AnimatedAlign(
-            duration: const Duration(milliseconds: 280),
-            curve: Curves.easeOutCubic,
-            alignment: isDark ? Alignment.centerRight : Alignment.centerLeft,
-            child: Container(
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                color: thumbColor,
-                shape: BoxShape.circle,
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: (isDark
-                            ? const Color(0xFF38BDF8)
-                            : const Color(0xFFF59E0B))
-                        .withValues(alpha: 0.35),
-                    blurRadius: 6,
+          child: Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Icon(
+                      Icons.wb_sunny_rounded,
+                      size: 11,
+                      color: isDark
+                          ? const Color(0xFF47697B)
+                          : const Color(0xFFF59E0B),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Icon(
+                      Icons.nights_stay_rounded,
+                      size: 11,
+                      color: isDark
+                          ? const Color(0xFF38BDF8)
+                          : const Color(0xFF7B9DAA),
+                    ),
                   ),
                 ],
               ),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                child: Icon(
-                  isDark ? Icons.nights_stay_rounded : Icons.wb_sunny_rounded,
-                  key: ValueKey<bool>(isDark),
-                  size: 13,
-                  color: isDark
-                      ? const Color(0xFF38BDF8)
-                      : const Color(0xFFD97706),
+              AnimatedAlign(
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOutCubic,
+                alignment: isDark ? Alignment.centerRight : Alignment.centerLeft,
+                child: Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: thumbColor,
+                    shape: BoxShape.circle,
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: (isDark
+                                ? const Color(0xFF22D3EE)
+                                : const Color(0xFFF59E0B))
+                            .withValues(alpha: 0.45),
+                        blurRadius: 7,
+                      ),
+                    ],
+                  ),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: Icon(
+                      isDark ? Icons.nights_stay_rounded : Icons.wb_sunny_rounded,
+                      key: ValueKey<bool>(isDark),
+                      size: 13,
+                      color: isDark
+                          ? const Color(0xFF38BDF8)
+                          : const Color(0xFFF59E0B),
+                    ),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -184,23 +150,23 @@ class NileThemeToggle extends StatelessWidget {
   }
 }
 
-/// Decorative compact Nile River wave banner that smoothly ripples and morphs
-/// between sunlit Nile cyan/teal (Light) and calm midnight-blue glow (Dark).
-class NileWaveBanner extends StatefulWidget {
-  const NileWaveBanner({
+/// Unified curved Nile Wave Header wrapping the top branding & controls
+/// directly, matching both Light Mode and Dark Mode mockup headers.
+class NileWaveHeader extends StatefulWidget {
+  const NileWaveHeader({
     super.key,
-    required this.isArabic,
     required this.isDark,
+    required this.child,
   });
 
-  final bool isArabic;
   final bool isDark;
+  final Widget child;
 
   @override
-  State<NileWaveBanner> createState() => _NileWaveBannerState();
+  State<NileWaveHeader> createState() => _NileWaveHeaderState();
 }
 
-class _NileWaveBannerState extends State<NileWaveBanner>
+class _NileWaveHeaderState extends State<NileWaveHeader>
     with SingleTickerProviderStateMixin {
   late final AnimationController _rippleController;
 
@@ -214,7 +180,7 @@ class _NileWaveBannerState extends State<NileWaveBanner>
   }
 
   @override
-  void didUpdateWidget(covariant NileWaveBanner oldWidget) {
+  void didUpdateWidget(covariant NileWaveHeader oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isDark != widget.isDark) {
       _rippleController.forward(from: 0.0);
@@ -229,97 +195,52 @@ class _NileWaveBannerState extends State<NileWaveBanner>
 
   @override
   Widget build(BuildContext context) {
-    final isAr = widget.isArabic;
     final darkTarget = widget.isDark ? 1.0 : 0.0;
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: darkTarget, end: darkTarget),
       duration: const Duration(milliseconds: 450),
       curve: Curves.easeInOutCubic,
-      builder: (context, nightFactor, child) {
-        final topColor = Color.lerp(
-          const Color(0xFF0D4F6B),
-          const Color(0xFF07131E),
+      builder: (context, nightFactor, _) {
+        final topBg = Color.lerp(
+          const Color(0xFFF3F9FB),
+          const Color(0xFF061520),
           nightFactor,
         )!;
-        final bottomColor = Color.lerp(
-          const Color(0xFF0F766E),
-          const Color(0xFF0E2A3D),
-          nightFactor,
-        )!;
-        final borderColor = Color.lerp(
-          const Color(0xFF2DD4BF).withValues(alpha: 0.35),
-          const Color(0xFF38BDF8).withValues(alpha: 0.35),
+        final bottomBg = Color.lerp(
+          const Color(0xFFE3F3F6),
+          const Color(0xFF0C2A3B),
           nightFactor,
         )!;
 
-        return Container(
-          key: const ValueKey<String>('nile_wave_banner'),
-          height: 74,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: <Color>[topColor, bottomColor],
+        return ClipRect(
+          child: Container(
+            key: const ValueKey<String>('nile_wave_banner'),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[topBg, bottomBg],
+              ),
             ),
-            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-            border: Border.all(color: borderColor),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              AnimatedBuilder(
-                animation: _rippleController,
-                builder: (context, _) {
-                  return CustomPaint(
-                    painter: _NileWaveHeaderPainter(
-                      phase: _rippleController.value * math.pi * 1.4,
-                      nightFactor: nightFactor,
-                    ),
-                  );
-                },
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                child: Row(
-                  children: <Widget>[
-                    const NileCrossLogo(size: 36),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            isAr
-                                ? 'ابن النيل • رعاية طبية ذكية'
-                                : 'Ebn El Nil • Smart Clinical Guide',
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            isAr
-                                ? 'فرز سريري فوري بالصوت والنص لأقرب رعاية في مصر'
-                                : 'Instant voice & text triage routed to nearby Egyptian care',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.white.withValues(alpha: 0.86),
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+            child: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: AnimatedBuilder(
+                    animation: _rippleController,
+                    builder: (context, _) {
+                      return CustomPaint(
+                        painter: _MockupNileWavePainter(
+                          phase: _rippleController.value * math.pi * 1.25,
+                          nightFactor: nightFactor,
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
+                widget.child,
+              ],
+            ),
           ),
         );
       },
@@ -327,8 +248,8 @@ class _NileWaveBannerState extends State<NileWaveBanner>
   }
 }
 
-class _NileWaveHeaderPainter extends CustomPainter {
-  _NileWaveHeaderPainter({
+class _MockupNileWavePainter extends CustomPainter {
+  _MockupNileWavePainter({
     required this.phase,
     required this.nightFactor,
   });
@@ -341,76 +262,83 @@ class _NileWaveHeaderPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    final fillWave1 = Path()..moveTo(0, h);
-    final fillWave2 = Path()..moveTo(0, h);
-    final glowStroke = Path();
+    final primaryWave = Path();
+    final secondaryWave = Path();
+    final fillTail = Path()..moveTo(0, h);
 
-    const samples = 48;
-    for (var i = 0; i <= samples; i++) {
-      final u = i / samples;
+    const steps = 60;
+    for (var i = 0; i <= steps; i++) {
+      final u = i / steps;
       final x = w * u;
-      final y1 = h * 0.68 +
-          math.sin(u * math.pi * 2.5 + phase) * 5.0 +
-          math.cos(u * math.pi * 1.2 - phase * 0.5) * 2.0;
+      // Graceful asymmetrical sweeping curve matching the mockup banner
+      final y1 = h * 0.72 -
+          math.sin(u * math.pi * 1.65 + phase * 0.35) * (h * 0.16) +
+          math.cos(u * math.pi * 2.4) * (h * 0.04);
       final y2 = h * 0.80 +
-          math.sin(u * math.pi * 3.0 + phase + 1.1) * 4.0;
-      fillWave1.lineTo(x, y1);
-      fillWave2.lineTo(x, y2);
+          math.sin(u * math.pi * 1.85 + 0.9 + phase * 0.25) * (h * 0.12);
+
       if (i == 0) {
-        glowStroke.moveTo(x, y1);
+        primaryWave.moveTo(x, y1);
+        secondaryWave.moveTo(x, y2);
       } else {
-        glowStroke.lineTo(x, y1);
+        primaryWave.lineTo(x, y1);
+        secondaryWave.lineTo(x, y2);
       }
+      fillTail.lineTo(x, y1);
     }
 
-    fillWave1
-      ..lineTo(w, h)
-      ..close();
-    fillWave2
+    fillTail
       ..lineTo(w, h)
       ..close();
 
-    final dayAqua = const Color(0xFF5EEAD4);
-    final nightCyan = const Color(0xFF22D3EE);
-    final waveColor1 = Color.lerp(
-      dayAqua.withValues(alpha: 0.16),
-      nightCyan.withValues(alpha: 0.14),
+    final ribbonFill = Color.lerp(
+      const Color(0xFF99E6E0).withValues(alpha: 0.28),
+      const Color(0xFF14B8A6).withValues(alpha: 0.14),
       nightFactor,
     )!;
-    final waveColor2 = Color.lerp(
-      const Color(0xFF99F6E4).withValues(alpha: 0.22),
-      const Color(0xFF38BDF8).withValues(alpha: 0.18),
+    canvas.drawPath(fillTail, Paint()..color = ribbonFill);
+
+    final glowColor = Color.lerp(
+      const Color(0xFF2DD4BF).withValues(alpha: 0.25),
+      const Color(0xFF22D3EE).withValues(alpha: 0.50),
       nightFactor,
     )!;
-
-    canvas.drawPath(fillWave1, Paint()..color = waveColor1);
-    canvas.drawPath(fillWave2, Paint()..color = waveColor2);
-
-    if (nightFactor > 0.05) {
-      canvas.drawPath(
-        glowStroke,
-        Paint()
-          ..color = nightCyan.withValues(alpha: 0.45 * nightFactor)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.0
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-      );
-    }
     canvas.drawPath(
-      glowStroke,
+      primaryWave,
+      Paint()
+        ..color = glowColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6.5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+    );
+
+    canvas.drawPath(
+      primaryWave,
       Paint()
         ..color = Color.lerp(
-          dayAqua.withValues(alpha: 0.45),
-          const Color(0xFF67E8F9).withValues(alpha: 0.65),
+          const Color(0xFF14B8A6).withValues(alpha: 0.55),
+          const Color(0xFF67E8F9).withValues(alpha: 0.78),
           nightFactor,
         )!
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
+        ..strokeWidth = 2.0,
+    );
+
+    canvas.drawPath(
+      secondaryWave,
+      Paint()
+        ..color = Color.lerp(
+          const Color(0xFF0EA5A4).withValues(alpha: 0.28),
+          const Color(0xFF38BDF8).withValues(alpha: 0.36),
+          nightFactor,
+        )!
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _NileWaveHeaderPainter oldDelegate) {
+  bool shouldRepaint(covariant _MockupNileWavePainter oldDelegate) {
     return oldDelegate.phase != phase || oldDelegate.nightFactor != nightFactor;
   }
 }

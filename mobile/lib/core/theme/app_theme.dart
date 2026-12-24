@@ -1,7 +1,7 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Adaptive Nile Blue & Medical Teal color tokens for Light and Dark modes.
+/// Adaptive Nile Blue & Medical Teal color tokens matching the approved Ebn El Nil UI mockup.
 @immutable
 class NilePalette extends ThemeExtension<NilePalette> {
   const NilePalette({
@@ -72,17 +72,17 @@ class NilePalette extends ThemeExtension<NilePalette> {
 
   static const NilePalette light = NilePalette(
     isDark: false,
-    bgPage: Color(0xFFF6FAFB),
-    bgFrame: Color(0xFFE9F2F5),
-    bgCreamAccent: Color(0xFFFDFBF7),
+    bgPage: Color(0xFFF3F9FB),
+    bgFrame: Color(0xFFE5F0F4),
+    bgCreamAccent: Color(0xFFF7FBFD),
     bgCard: Color(0xFFFFFFFF),
-    bgSubtle: Color(0xFFECF4F6),
-    bgSubtleHover: Color(0xFFDAE9EE),
+    bgSubtle: Color(0xFFECF5F8),
+    bgSubtleHover: Color(0xFFD9EAEF),
     nileBlue: Color(0xFF0D4F6B),
     primary: Color(0xFF0F766E),
-    primaryHover: Color(0xFF0D5C56),
-    primaryLight: Color(0xFFECFEFC),
-    primaryBorder: Color(0xFF99F6E4),
+    primaryHover: Color(0xFF0C5C56),
+    primaryLight: Color(0xFFE8FAF8),
+    primaryBorder: Color(0xFF99EAE2),
     aquaAccent: Color(0xFF2DD4BF),
     amber: Color(0xFFD97706),
     amberText: Color(0xFFB45309),
@@ -96,46 +96,46 @@ class NilePalette extends ThemeExtension<NilePalette> {
     emeraldText: Color(0xFF047857),
     emeraldBg: Color(0xFFECFDF5),
     emeraldBorder: Color(0xFFA7F3D0),
-    textMain: Color(0xFF0A2535),
-    textSecondary: Color(0xFF476475),
-    textMuted: Color(0xFF7B95A6),
-    border: Color(0xFFD7E6EC),
-    borderStrong: Color(0xFFB8D0DA),
-    shadowColor: Color(0x0A0D4F6B),
+    textMain: Color(0xFF0B2C3A),
+    textSecondary: Color(0xFF4A6A78),
+    textMuted: Color(0xFF7B97A5),
+    border: Color(0xFFDCECF0),
+    borderStrong: Color(0xFFBCD4DC),
+    shadowColor: Color(0x120D4F6B),
   );
 
   static const NilePalette dark = NilePalette(
     isDark: true,
-    bgPage: Color(0xFF0A1622),
-    bgFrame: Color(0xFF060E16),
-    bgCreamAccent: Color(0xFF0F2030),
-    bgCard: Color(0xFF112233),
-    bgSubtle: Color(0xFF162B3F),
-    bgSubtleHover: Color(0xFF1E3750),
+    bgPage: Color(0xFF06141E),
+    bgFrame: Color(0xFF040C13),
+    bgCreamAccent: Color(0xFF091B28),
+    bgCard: Color(0xFF0E2230),
+    bgSubtle: Color(0xFF132E40),
+    bgSubtleHover: Color(0xFF1A3D54),
     nileBlue: Color(0xFF38BDF8),
     primary: Color(0xFF14B8A6),
     primaryHover: Color(0xFF2DD4BF),
-    primaryLight: Color(0xFF10303C),
-    primaryBorder: Color(0xFF1E5666),
+    primaryLight: Color(0xFF113342),
+    primaryBorder: Color(0xFF1F5A6E),
     aquaAccent: Color(0xFF22D3EE),
     amber: Color(0xFFF59E0B),
     amberText: Color(0xFFFCD34D),
-    amberBg: Color(0xFF271D0E),
+    amberBg: Color(0xFF261C0E),
     amberBorder: Color(0xFF78350F),
     crimson: Color(0xFFEF4444),
     crimsonText: Color(0xFFFCA5A5),
-    crimsonBg: Color(0xFF2A1216),
+    crimsonBg: Color(0xFF2B141A),
     crimsonBorder: Color(0xFF7F1D1D),
     emerald: Color(0xFF10B981),
     emeraldText: Color(0xFF6EE7B7),
-    emeraldBg: Color(0xFF0D2820),
+    emeraldBg: Color(0xFF0C261F),
     emeraldBorder: Color(0xFF065F46),
-    textMain: Color(0xFFECF6FA),
-    textSecondary: Color(0xFFA0BAC9),
-    textMuted: Color(0xFF6D8B9D),
-    border: Color(0xFF1D3549),
-    borderStrong: Color(0xFF2B4B66),
-    shadowColor: Color(0x33000000),
+    textMain: Color(0xFFECF7FA),
+    textSecondary: Color(0xFF9FC0CE),
+    textMuted: Color(0xFF6A8A9C),
+    border: Color(0xFF1A3F54),
+    borderStrong: Color(0xFF27546E),
+    shadowColor: Color(0x40000000),
   );
 
   @override
@@ -185,18 +185,17 @@ class NilePalette extends ThemeExtension<NilePalette> {
 
 /// Editorial Nile Blue & Medical Teal clinical design system.
 abstract final class AppTheme {
-  // Light baseline constants preserved for const / static callers.
-  static const Color bgPage = Color(0xFFF6FAFB);
-  static const Color bgCreamAccent = Color(0xFFFDFBF7);
+  static const Color bgPage = Color(0xFFF3F9FB);
+  static const Color bgCreamAccent = Color(0xFFF7FBFD);
   static const Color bgCard = Color(0xFFFFFFFF);
-  static const Color bgSubtle = Color(0xFFECF4F6);
-  static const Color bgSubtleHover = Color(0xFFDAE9EE);
+  static const Color bgSubtle = Color(0xFFECF5F8);
+  static const Color bgSubtleHover = Color(0xFFD9EAEF);
 
   static const Color nileBlue = Color(0xFF0D4F6B);
   static const Color primary = Color(0xFF0F766E);
-  static const Color primaryHover = Color(0xFF0D5C56);
-  static const Color primaryLight = Color(0xFFECFEFC);
-  static const Color primaryBorder = Color(0xFF99F6E4);
+  static const Color primaryHover = Color(0xFF0C5C56);
+  static const Color primaryLight = Color(0xFFE8FAF8);
+  static const Color primaryBorder = Color(0xFF99EAE2);
   static const Color aquaAccent = Color(0xFF2DD4BF);
 
   static const Color amber = Color(0xFFD97706);
@@ -214,16 +213,16 @@ abstract final class AppTheme {
   static const Color emeraldBg = Color(0xFFECFDF5);
   static const Color emeraldBorder = Color(0xFFA7F3D0);
 
-  static const Color textMain = Color(0xFF0A2535);
-  static const Color textSecondary = Color(0xFF476475);
-  static const Color textMuted = Color(0xFF7B95A6);
-  static const Color border = Color(0xFFD7E6EC);
-  static const Color borderStrong = Color(0xFFB8D0DA);
+  static const Color textMain = Color(0xFF0B2C3A);
+  static const Color textSecondary = Color(0xFF4A6A78);
+  static const Color textMuted = Color(0xFF7B97A5);
+  static const Color border = Color(0xFFDCECF0);
+  static const Color borderStrong = Color(0xFFBCD4DC);
 
   static const double maxPhoneWidth = 480.0;
-  static const double radiusSm = 8.0;
-  static const double radiusMd = 12.0;
-  static const double radiusLg = 16.0;
+  static const double radiusSm = 10.0;
+  static const double radiusMd = 14.0;
+  static const double radiusLg = 18.0;
 
   static NilePalette of(BuildContext context) {
     return Theme.of(context).extension<NilePalette>() ?? NilePalette.light;
@@ -232,8 +231,8 @@ abstract final class AppTheme {
   static BoxDecoration cardDecoration({
     Color color = bgCard,
     Color borderColor = border,
-    Color shadowColor = const Color(0x0A0D4F6B),
-    double radius = radiusMd,
+    Color shadowColor = const Color(0x120D4F6B),
+    double radius = radiusLg,
     bool elevated = true,
   }) {
     return BoxDecoration(
@@ -244,8 +243,8 @@ abstract final class AppTheme {
           ? <BoxShadow>[
               BoxShadow(
                 color: shadowColor,
-                blurRadius: 8,
-                offset: const Offset(0, 2),
+                blurRadius: 14,
+                offset: const Offset(0, 4),
               ),
             ]
           : null,
@@ -310,28 +309,29 @@ abstract final class AppTheme {
       extensions: <ThemeExtension<dynamic>>[palette],
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: palette.bgPage,
+        fillColor: palette.isDark ? const Color(0xFF091823) : const Color(0xFFF7FBFD),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: palette.borderStrong),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: palette.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: BorderSide(color: palette.borderStrong),
+          borderRadius: BorderRadius.circular(radiusMd),
+          borderSide: BorderSide(color: palette.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(radiusSm),
+          borderRadius: BorderRadius.circular(radiusMd),
           borderSide: BorderSide(color: palette.primary, width: 1.5),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: palette.primary,
-          foregroundColor: palette.isDark ? const Color(0xFF04221F) : Colors.white,
+          foregroundColor:
+              palette.isDark ? const Color(0xFF04221F) : Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusSm),
+            borderRadius: BorderRadius.circular(radiusMd),
           ),
           textStyle: const TextStyle(
             fontSize: 13.5,
@@ -344,7 +344,7 @@ abstract final class AppTheme {
           foregroundColor: palette.textMain,
           side: BorderSide(color: palette.borderStrong),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusSm),
+            borderRadius: BorderRadius.circular(radiusMd),
           ),
           textStyle: const TextStyle(
             fontSize: 13,

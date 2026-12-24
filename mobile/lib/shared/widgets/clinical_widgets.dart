@@ -138,6 +138,7 @@ class ClinicalCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.color,
     this.borderColor,
+    this.radius = AppTheme.radiusLg,
     this.elevated = true,
   });
 
@@ -145,6 +146,7 @@ class ClinicalCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final Color? color;
   final Color? borderColor;
+  final double radius;
   final bool elevated;
 
   @override
@@ -156,6 +158,7 @@ class ClinicalCard extends StatelessWidget {
         color: color ?? p.bgCard,
         borderColor: borderColor ?? p.border,
         shadowColor: p.shadowColor,
+        radius: radius,
         elevated: elevated,
       ),
       child: child,
