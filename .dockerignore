@@ -1,0 +1,55 @@
+# Version control & editor metadata
+.git/
+.github/
+.vscode/
+.idea/
+medical-guide.code-workspace
+
+# Frontend Web, Flutter Mobile, Docs, Tests, Notebooks, Scripts & Local Launchers
+frontend/
+mobile/
+docs/
+tests/
+notebooks/
+legacy/
+scripts/
+scratch/
+*.md
+*.bat
+run_project.py
+app.py
+
+# Python caches & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.deepeval/
+.venv/
+venv/
+env/
+
+# Environment secrets & local runtime DBs / uploads (NEVER bake into public Space image)
+.env
+.env.*
+*.env.local
+backend/.env
+backend/.env.*
+*.db
+*.sqlite
+*.sqlite3
+medical_guide.db
+backend/medical_guide.db
+backend/uploads/
+uploads/
+*.log
+feedback.csv
+
+# Exclude bulky / external raw files while keeping clinical Symptom-severity reference CSVs
+data/archive.zip
+data/Tabibak_Doctors_Dataset.xlsx
+data/raw/*
+!data/raw/Symptom-severity/
+data/raw/Symptom-severity/*.ipynb
+data/raw/Symptom-severity/dataset.csv
